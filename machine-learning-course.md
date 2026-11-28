@@ -331,7 +331,7 @@ Using zero-one loss:
 | Women survive | `[1, 0, 1, 0]` | 2 | $2/4=0.50$ |
 | First class survives | `[1, 1, 0, 0]` | 0 | $0/4=0$ |
 
-On these four rows, the class rule is perfect. It would be a serious mistake to conclude that passenger class perfectly predicts survival in the full dataset or in any other maritime disaster. The example was constructed to make the arithmetic visible. Four selected observations cannot establish a general rule, and an association would not by itself establish causation.
+The class rule gets all four selected passengers right. To estimate its accuracy on other passengers, we need fresh observations.
 
 > **Stop and think.** If we examined twenty candidate rules and reported only the best one on these same four passengers, would its zero loss be strong evidence?
 >
@@ -377,9 +377,9 @@ The program prints one accuracy for each named model. Do not copy fixed values i
 
 This comparison is not yet a complete model assessment. One split can be lucky, accuracy may not reflect the costs of errors, two features omit important information, and the test set should not be inspected repeatedly while changing the model. Chapters 2 and 4 repair these weaknesses.
 
-The code also does not prove that sex or class caused survival. A predictive model learns associations in recorded data. Causal claims require a different question, design, and set of assumptions.
+The tree learns an association between passenger class and survival. A causal question asks how the same passenger’s chance of survival would have changed under a different ticket class. Comparing class averages alone mixes that possible effect with other differences between passengers.
 
-> **Key takeaway.** “Learned from data” does not mean “true in every setting,” “causal,” or “free from human choices.” It means that some internal rule was estimated using examples.
+> **Key takeaway.** In the hand-written rule, we chose the split. In the fitted tree, the algorithm chose it from labelled examples.
 
 ## 1.5 Where Machine Learning Goes Wrong
 
@@ -732,7 +732,7 @@ It lies one training standard deviation above the training mean. A value of 15 b
 
 Scaling is important for methods based on distances, margins, or gradient optimization, including k-NN, SVM, k-means, and many neural networks. Without it, a feature measured in thousands can dominate a feature measured between zero and one. Decision trees compare one feature at a time and generally do not require scaling.
 
-> **Warning.** Scaling does not make a feature valid, causal, normally distributed, or free from outliers. It only changes its numerical representation.
+> **Warning.** Standardizing age changes its units. An extreme age can still be an outlier after scaling.
 
 ### Splitting data according to the claim
 
@@ -882,7 +882,7 @@ This test score is illustrative, not a license to tune repeatedly on `X_test`. A
 
 ### What the output means
 
-The logistic pipeline correctly classifies more held-out passengers than the majority baseline on this split. It does not prove that the model is fair, causal, stable across time, or ready for another population. It also does not reveal whether one type of error matters more than another. Chapter 4 develops those questions.
+The logistic model gets more held-out passengers right than the majority baseline. Of the survivors the baseline missed, how many does the logistic model recover? Compare each model’s predictions with `y_test` for those passengers.
 
 ## 2.5 How Data Pipelines Fail
 
@@ -1235,7 +1235,7 @@ For $x=[2,1]$, $y=1$, $w=[0,0]$, and $b=0$, the initial probability is 0.5 and t
 
 ## 3.4 Linear Models on Housing and Titanic
 
-California Housing and Titanic make the two linear-model tasks tangible. California Housing has a continuous target, median house value, so it supports regression and forces us to discuss target units and residuals. Titanic has a binary target, recorded survival, plus mixed numerical and categorical inputs, so it supports logistic probabilities while reusing Chapter 2's leakage-safe preprocessing. Neither dataset licenses causal claims or deployment to a different place, time, or population.
+California Housing and Titanic make the two linear-model tasks tangible. California Housing has a continuous target, median house value, so it supports regression and forces us to discuss target units and residuals. Titanic has a binary target, recorded survival, plus mixed numerical and categorical inputs, so it supports logistic probabilities while reusing Chapter 2's leakage-safe preprocessing.
 
 The examples assume the distributed course environment and its dataset manifest. California Housing must have 20,640 rows, eight documented numerical features, and target unit `$100,000`; Titanic must be the pinned 891-row `mstz/titanic` teaching snapshot with the asserted columns. The assertions deliberately stop execution if those assumptions change. `SEED=42` fixes row membership; it does not eliminate sampling uncertainty.
 
@@ -1500,7 +1500,7 @@ Linear models expose the whole supervised-learning mechanism: represented featur
 
 > **Key takeaway.** L2 usually shrinks coefficients smoothly, while L1 can produce exact zeros. Scale before penalizing and select strength with validation evidence.
 
-> **Key takeaway.** A transparent baseline can reveal curvature, interactions, leakage, instability, and weak signal, but its coefficients do not establish causation.
+> **Key takeaway.** Plot residuals against a predictor. A curved pattern can reveal structure that a straight line missed.
 
 ### Mini-glossary
 
@@ -1984,7 +1984,7 @@ A building operator predicts tomorrow's electricity consumption in kWh at 18:00.
 
 ## 4.8 What an Honest Score Can Claim
 
-An honest score is a conditional statement: under a named dataset revision, split, pipeline, threshold, metric, and set of assumptions, the frozen procedure behaved this way on these held-out cases. It does not prove causal effects, fairness, safety, future stability, or transfer to another population. Those claims require their own evidence.
+A test score measures the frozen pipeline on the cases represented by the test split, using the stated metric and decision threshold. For example, an MAE of 12 kWh on the latest month tells the building operator the average size of that month’s errors. To estimate winter performance, evaluate on held-out winter periods.
 
 ### Key takeaways
 
@@ -2490,7 +2490,7 @@ Produce a short **nonlinear model comparison** containing:
 - [ ] The tree search is bounded and preserves rejected configurations.
 - [ ] Forest diversity includes bootstrap rows and random candidate features.
 - [ ] Boosting learning rate and stopping iteration are treated as selected hyperparameters.
-- [ ] Importance is computed on held-out data and not described as causality.
+- [ ] Report the change in held-out score after shuffling a feature. Identify any correlated feature that could supply similar information.
 - [ ] The final test remains unopened until one complete procedure is frozen.
 
 ### Fictitious example
@@ -2512,7 +2512,7 @@ Choose a **single controlled tree** when a short decision path has genuine opera
 
 ### What you should remember
 
-> **Key takeaway.** Trees learn nonlinear rules as greedy sequences of feature questions; immediate impurity gain does not guarantee a globally optimal or causal tree.
+> **Key takeaway.** A tree chooses the best available split at each node. A different first split could lead to a better tree several levels down.
 
 > **Key takeaway.** Gini and entropy are zero for pure nodes, and split gain subtracts size-weighted child impurity from parent impurity.
 
@@ -2522,7 +2522,7 @@ Choose a **single controlled tree** when a short decision path has genuine opera
 
 > **Key takeaway.** Boosting fits sequential loss-reducing corrections; learning rate, tree size, iteration count, and development-only early stopping belong to one selection protocol.
 
-> **Key takeaway.** Prefer held-out permutation importance to training impurity importance for model reliance, but interpret neither as causality.
+> **Key takeaway.** A drop in held-out score after shuffling a feature shows how much the fitted model relied on it under that permutation.
 
 ### Mini-glossary
 
@@ -3593,7 +3593,7 @@ On standardized scikit-learn Wine, two components explain about **55%** cumulati
 
 A point can look isolated in a two-dimensional PCA plot because it is extreme along PC1 or PC2, yet another point can be unusual mainly in discarded components and appear ordinary in the plot. Conversely, a projection can make separated high-dimensional points overlap. PCA's squared reconstruction error, $\lVert a_i-V_kV_k^Ta_i\rVert_2^2$, can itself be an anomaly score, but it detects deviations from a fitted linear subspace rather than every form of fraud, fault, or novelty.
 
-> **Warning.** High variance means numerically variable under the chosen representation. It does not mean important, legitimate, causal, safe, or relevant to a target.
+> **Key takeaway.** PCA ranks directions by variance. A rare event can still be easiest to detect along a low-variance direction.
 
 ## 8.4 PCA on Wine and Anomalies in FinBench
 
@@ -4512,7 +4512,6 @@ Vectors $a$ and $b$ point partly in the same direction; $a$ and $c$ point in exa
 - A single vector for a word can merge different senses such as a river “bank” and financial “bank”; contextual encoders reduce but do not eliminate ambiguity.
 - Nearest neighbours can change across model versions, languages, prompts, image crops, or normalization choices.
 - High-dimensional embeddings can be anisotropic, with vectors concentrated in a few directions, so raw cosine values may not be comparable across models or populations.
-- A high cosine does not imply synonymy, causation, factual correctness, fairness, or safe interchangeability.
 - Vector arithmetic analogies sometimes reveal regularities but are inconsistent: one celebrated relation does not prove that all concepts obey linear equations.
 
 The map analogy fails especially for negation and role. “The valve is open” and “the valve is not open” share most words and may be close even though an operator must act differently; “dog bites person” and “person bites dog” contain the same tokens but reverse the event. Evaluate retrieval or downstream decisions on task-specific examples rather than accepting plausible neighbours as validation.
@@ -4766,7 +4765,7 @@ Embeddings can compress complex inputs into useful numerical coordinates, and pr
 
 > **Key takeaway.** An embedding gives each object $d$ numerical coordinates; dimensions are model features, not automatically named concepts.
 
-> **Key takeaway.** Nearby vectors can encode useful similarity, but cosine measures direction and cannot establish truth, causation, fairness, or safe equivalence.
+> **Key takeaway.** Cosine similarity measures the angle between vectors. For retrieval, test whether the nearest examples preserve distinctions that matter for the task, such as an open versus a closed valve.
 
 > **Key takeaway.** Feature extraction freezes the encoder and learns a task head; fine-tuning updates some or all encoder parameters.
 
@@ -5207,7 +5206,7 @@ Trustworthy machine learning begins with a valid use and target, not an explanat
 
 ### What you should remember
 
-> **Key takeaway.** A good aggregate score is necessary evidence for many uses, but it cannot establish understanding, fairness, robustness, privacy, or accountability.
+> **Key takeaway.** Break down the aggregate score by group and report the number of examples behind each error rate. A large gap in a small group deserves a closer look.
 
 > **Key takeaway.** Coefficients, permutation importance, PDP, SHAP, and LIME describe fitted behavior under assumptions; none establishes causality.
 
