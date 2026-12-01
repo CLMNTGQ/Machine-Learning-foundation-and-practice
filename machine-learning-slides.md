@@ -1374,7 +1374,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![selection et test final](images/ml/illustrations/selection-et-test-final/portraits-travail--36-selection-et-test-final--cdb223366024.jpg)
+![Hyperparameter tuning controls and trial curves](images/ml/illustrations/slide-artwork/101-hyperparameter-tuning.jpg)
 
 ## 6.8 Hyperparameter tuning
 
@@ -1392,7 +1392,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![data scientist](images/generic/metiers/data-scientist/metiers--02-data-scientist--4d0acf9a6c2a.jpg)
+![Oceanographer comparing thermal imagery, an acoustic trace, and tabular data](images/ml/illustrations/slide-artwork/102-which-model-first.jpg)
 
 ## 6.9 Which model first?
 
@@ -1564,7 +1564,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![k means vs dbscan](images/ml/illustrations/k-means-vs-dbscan/deftech--21-k-means-vs-dbscan--0684b1177092.jpg)
+![Scientific buoys arranged in three loose groups](images/ml/illustrations/slide-artwork/116-choosing-k.jpg)
 
 ## 7.6 Choosing $k$
 
@@ -1604,7 +1604,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![k means vs dbscan](images/ml/illustrations/k-means-vs-dbscan/deftech--21-k-means-vs-dbscan--0684b1177092.jpg)
+![Two dense patches of bioluminescent plankton and isolated points](images/ml/illustrations/slide-artwork/119-dbscan.jpg)
 
 ## 7.9 DBSCAN
 
@@ -1633,7 +1633,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![k means vs dbscan](images/ml/illustrations/k-means-vs-dbscan/deftech--21-k-means-vs-dbscan--0684b1177092.jpg)
+![Three microstructure clusters outlined in amber](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
 ## 7.11 Which clustering algorithm?
 
@@ -1783,7 +1783,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: concept image-right -->
 
-![embeddings](images/ml/illustrations/embeddings/deftech--27-embeddings--ace4503931fe.jpg)
+![Similar satellite photographs placed next to one another](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
 
 ## 8.8 t-SNE and UMAP
 
