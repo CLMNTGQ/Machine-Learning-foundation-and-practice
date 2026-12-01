@@ -37,7 +37,7 @@ jobs:
           node-version: '22'
       - name: Render slides
         run: >
-          npx --yes @marp-team/marp-cli@4.0.3
+          npx --yes @marp-team/marp-cli@4.4.0
           --html --theme-set deftech3.css
           --output machine-learning.html
           -- machine-learning-slides.md
