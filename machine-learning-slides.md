@@ -1319,7 +1319,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![k nearest neighbours](images/ml/illustrations/k-nearest-neighbours/deftech--18-k-nearest-neighbours--23c63beef6e3.jpg)
+![Spectral distances between stars at a research observatory](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
 
 ## 6.4 The curse of dimensionality
 
@@ -1331,7 +1331,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![support vector machines](images/ml/illustrations/support-vector-machines/deftech--19-support-vector-machines--92461d0e71a1.jpg)
+![Support vectors on a propulsion test console](images/ml/illustrations/support-vector-machines/propulsion-support-vectors.jpg)
 
 ## 6.5 Support vector machines
 
@@ -1347,7 +1347,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![support vector machines](images/ml/illustrations/support-vector-machines/deftech--19-support-vector-machines--92461d0e71a1.jpg)
+![Soft margins compared in a launch control room](images/ml/illustrations/support-vector-machines/launch-control-soft-margin.jpg)
 
 ## 6.6 Soft margin and the parameter C
 
@@ -1359,7 +1359,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![kernel intuition](images/ml/illustrations/kernel-intuition/deftech--20-kernel-intuition--adbf58e881cd.jpg)
+![Optical projection of a nonlinear feature map](images/ml/illustrations/kernel-intuition/photonics-kernel.jpg)
 
 ## 6.7 The kernel trick
 
