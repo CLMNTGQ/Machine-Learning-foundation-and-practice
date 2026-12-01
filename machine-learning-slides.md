@@ -36,6 +36,15 @@ style: |
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Course access QR code on the flight deck](images/course-access-flight-deck.jpg)
+
+---
+
 <!-- _class: full-width -->
 ## Course map
 
