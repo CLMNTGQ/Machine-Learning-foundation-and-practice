@@ -419,7 +419,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: concept image-right -->
 
-![data scientist](images/generic/metiers/data-scientist/metiers--02-data-scientist--4d0acf9a6c2a.jpg)
+![Naval engineer inspecting anomalous sensor observations](images/ml/illustrations/slide-artwork/32-look-at-the-data-first.jpg)
 
 ## 2.3 Look at the data first
 
@@ -534,7 +534,7 @@ Where is the leak? What does it change?
 
 <!-- _class: concept image-right -->
 
-![data engineer](images/generic/metiers/data-engineer/metiers--03-data-engineer--fdcd274cb95c.jpg)
+![Aerospace engineer deriving features from orbital telemetry](images/ml/illustrations/slide-artwork/39-feature-engineering.jpg)
 
 ## 2.10 Feature engineering
 
@@ -709,7 +709,7 @@ Minimise $L(w) = (w-3)^2$, start at $w_0 = 0$, $\eta = 0.1$
 
 <!-- _class: concept image-right -->
 
-![mini lots et epoques](images/ml/illustrations/mini-lots-et-epoques/portraits-travail--51-mini-lots-et-epoques--652abea33241.jpg)
+![Telemetry cartridges arranged individually and in groups](images/ml/illustrations/slide-artwork/52-batch-stochastic-mini-batch.jpg)
 
 ## 3.8 Batch, stochastic, mini-batch
 
@@ -854,7 +854,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 <!-- _class: concept image-right -->
 
-![overfitting](images/ml/illustrations/overfitting/deftech--11-overfitting--edb7519a3998.jpg)
+![Three different fits to satellite measurements](images/ml/illustrations/slide-artwork/63-polynomial-degree.jpg)
 
 ## 4.4 Question: which polynomial degree?
 
@@ -869,7 +869,7 @@ Predict the **validation error** curve, then run it.
 
 <!-- _class: concept image-right -->
 
-![sous et surajustement](images/ml/illustrations/sous-et-surajustement/portraits-travail--37-sous-et-surajustement--199df06da561.jpg)
+![Three inertial calibration targets showing different patterns of bias and spread](images/ml/illustrations/slide-artwork/64-bias-and-variance.jpg)
 
 ## 4.5 Bias and variance
 
@@ -995,7 +995,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![roc](images/ml/illustrations/roc/portraits-spatiaux--30-roc--be61e59470b2.jpg)
+![Aerospace engineer adjusting a detection threshold beside two performance curves](images/ml/illustrations/slide-artwork/72-roc-precision-recall.jpg)
 
 ## 4.13 ROC and precision–recall
 
@@ -1025,7 +1025,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![desequilibre des classes](images/ml/illustrations/class-imbalance-and-metrics/recadrages-verticaux--13-class-imbalance-and-metrics--c130e5c63da6.jpg)
+![A few amber inspection sockets among many violet ones](images/ml/illustrations/slide-artwork/74-imbalanced-classes.jpg)
 
 ## 4.15 Imbalanced classes
 
@@ -1040,7 +1040,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![desequilibre des classes](images/ml/illustrations/cross-validation/recadrages-verticaux--14-cross-validation--b7c49fc3f5cd.jpg)
+![One sonar data pack set apart from four others](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
 
 ## 4.16 Cross validation
 
@@ -1118,7 +1118,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![impurete de gini](images/ml/illustrations/impurete-de-gini/portraits-travail--39-impurete-de-gini--68829597eecd.jpg)
+![A single-colour and a mixed tray of calibration coupons](images/ml/illustrations/slide-artwork/82-impurity.jpg)
 
 ## 5.3 Impurity
 
@@ -1131,7 +1131,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![impurete de gini](images/ml/illustrations/impurete-de-gini/portraits-travail--39-impurete-de-gini--68829597eecd.jpg)
+![Three optical sorting trays showing the parent node and both child nodes](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
 
 ## 5.4 Worked example: a Gini split
 
@@ -1163,7 +1163,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![bagging vs boosting](images/ml/illustrations/bagging-vs-boosting/deftech--17-bagging-vs-boosting--38efcb6ed50e.jpg)
+![Naval telemetry observation cards sampled into several packs](images/ml/illustrations/slide-artwork/85-bagging.jpg)
 
 ## 5.6 Bagging
 
@@ -1191,7 +1191,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![gradient boosting](images/ml/illustrations/gradient-boosting/portraits-travail--42-gradient-boosting--030c75cf4158.jpg)
+![Technician adjusting successive corrections on an optical bench](images/ml/illustrations/slide-artwork/87-boosting.jpg)
 
 ## 5.8 Boosting
 
@@ -1206,7 +1206,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![bagging vs boosting](images/ml/illustrations/bagging-vs-boosting/deftech--17-bagging-vs-boosting--38efcb6ed50e.jpg)
+![Independent imaging sensors above sequential corrective optics](images/ml/illustrations/slide-artwork/88-random-forest-vs-gradient-boosting.jpg)
 
 ## 5.9 Random forest vs gradient boosting
 
@@ -1223,7 +1223,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![importance par permutation](images/ml/illustrations/importance-par-permutation/portraits-travail--43-importance-par-permutation--cd405ca1bf6d.jpg)
+![Naval engineer shuffling one column of sensor observation cards](images/ml/illustrations/slide-artwork/89-feature-importance.jpg)
 
 ## 5.10 Feature importance
 
