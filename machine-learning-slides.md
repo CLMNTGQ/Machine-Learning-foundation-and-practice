@@ -419,7 +419,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: concept image-right -->
 
-![Naval engineer inspecting anomalous sensor observations](images/ml/illustrations/slide-artwork/32-look-at-the-data-first.jpg)
+![Engineers reviewing a telemetry table, a missing interval and an outlier](images/ml/illustrations/slide-artwork/32-look-at-the-data-first.jpg)
 
 ## 2.3 Look at the data first
 
@@ -995,7 +995,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![Aerospace engineer adjusting a detection threshold beside two performance curves](images/ml/illustrations/slide-artwork/72-roc-precision-recall.jpg)
+![ROC and precision–recall curves with an adjustable decision threshold](images/ml/illustrations/slide-artwork/72-roc-precision-recall.jpg)
 
 ## 4.13 ROC and precision–recall
 
@@ -1040,7 +1040,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![One sonar data pack set apart from four others](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
+![Five folds with a different validation fold highlighted in each row](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
 
 ## 4.16 Cross validation
 
@@ -1392,7 +1392,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![Oceanographer comparing thermal imagery, an acoustic trace, and tabular data](images/ml/illustrations/slide-artwork/102-which-model-first.jpg)
+![Engineer comparing tabular telemetry, an acoustic trace and a thermal image](images/ml/illustrations/slide-artwork/102-which-model-first.jpg)
 
 ## 6.9 Which model first?
 
@@ -1783,7 +1783,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: concept image-right -->
 
-![Similar satellite photographs placed next to one another](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
+![Two low-dimensional views of clustered data with local neighbours highlighted](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
 
 ## 8.8 t-SNE and UMAP
 
@@ -1907,7 +1907,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 <!-- _class: concept image-right -->
 
-![kernel intuition](images/ml/illustrations/kernel-intuition/deftech--20-kernel-intuition--adbf58e881cd.jpg)
+![Optical bench illustrating linear and nonlinear response curves](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
 
 ## 9.4 Why non-linearity?
 
@@ -1923,7 +1923,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 <!-- _class: concept image-right -->
 
-![neurone et activation](images/ml/illustrations/neurone-et-activation/portraits-travail--48-neurone-et-activation--9c57d907d551.jpg)
+![Optical bench with a projected point and a displayed response curve](images/ml/illustrations/slide-artwork/144-activations-and-outputs.jpg)
 
 ## 9.5 Activations and outputs
 
@@ -2434,7 +2434,7 @@ Record exactly:
 
 <!-- _class: concept image-right -->
 
-![devops engineer](images/generic/metiers/devops-engineer/metiers--07-devops-engineer--5547a43661c5.jpg)
+![A sensor regression test detects a unit conversion error and blocks release](images/ml/illustrations/slide-artwork/183-code-quality.jpg)
 
 ## 12.3 Code quality
 
