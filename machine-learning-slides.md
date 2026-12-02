@@ -308,7 +308,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 - **60–80 %** of the time goes into data
 - The cycle is **iterative**: evaluation sends you back to the data
 
-![Diagram of ml lifecycle](images/mlops/schemas/ml-lifecycle/deftech--01-ml-lifecycle--1ca23a176ee6.png)
+![Six stages of an ML project with feedback to preparation and collection](images/ml/schemas/ml-lifecycle/22-ml-lifecycle.png)
 
 ---
 
@@ -563,6 +563,8 @@ model.score(X_test, y_test)
 - Preprocessing is **re-fitted** inside cross-validation
 - Compare with a **baseline** (`DummyClassifier`)
 
+![Fit preprocessing on training rows and reuse it on validation rows](images/ml/schemas/preprocessing-pipeline/40-preprocessing-pipeline.png)
+
 ---
 
 <!-- _class: full-width accent-band -->
@@ -735,7 +737,7 @@ $$\hat p = \sigma(w^\top x + b), \qquad \sigma(z) = \frac{1}{1+e^{-z}}$$
 - Output = a **probability**
 - Predict class 1 if $\hat p \ge 0.5$ (the **threshold** can change)
 
-![Diagram of logistic regression threshold](images/ml/schemas/logistic-regression-threshold/deftech--07-logistic-regression-threshold--bfbd3d7336d2.png)
+![A probability of 0.66 gives different classes at thresholds 0.50 and 0.75](images/ml/schemas/logistic-regression-threshold/53-logistic-regression-threshold.png)
 
 ---
 
@@ -948,16 +950,9 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ## 4.10 The confusion matrix
 
-| | Predicted +  | Predicted − |
-|---|---|---|
-| **Actually +** | TP | FN |
-| **Actually −** | FP | TN |
+- **F1** balances precision and recall
 
-- **Precision** = TP / (TP + FP)
-- **Recall** = TP / (TP + FN)
-- **F1** balances both
-
-![class imbalance and metrics](images/ml/schemas/class-imbalance-and-metrics/deftech--13-class-imbalance-and-metrics--d625e07cacb6.png)
+![Actual classes in rows and predictions in columns, with precision and recall formulas](images/ml/schemas/confusion-matrix/69-confusion-matrix.png)
 
 ---
 
@@ -973,7 +968,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - Precision 0.80, recall 0.67, F1 0.73
 - "Always healthy": accuracy **0.94**, recall **0**
 
-![Diagram of class imbalance and metrics](images/ml/schemas/class-imbalance-and-metrics/deftech--13-class-imbalance-and-metrics--d625e07cacb6.png)
+![Among 1,000 patients the model identifies 40 of 60 cases; always predicting healthy identifies none](images/ml/schemas/accuracy-and-recall/70-accuracy-and-recall.png)
 
 > Accuracy hides the problem
 
@@ -1034,7 +1029,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - **Resample** the training folds only
 - Tune the **threshold**
 
-![Diagram of class imbalance and metrics](images/ml/schemas/class-imbalance-and-metrics/deftech--13-class-imbalance-and-metrics--d625e07cacb6.png)
+![Resample training rows only and evaluate at the original prevalence](images/ml/schemas/imbalanced-classes/74-imbalanced-classes.png)
 
 ---
 
@@ -1384,7 +1379,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 | **Random search** | Many hyperparameters |
 | **Bayesian optimisation** | Expensive models |
 
-![Diagram of cross validation](images/ml/schemas/cross-validation/deftech--14-cross-validation--b99c35e63905.png)
+![Grid, random and Bayesian search with 16 evaluations each](images/ml/schemas/hyperparameter-tuning/101-hyperparameter-tuning.png)
 
 > Cross-validate on the training data; the test set stays untouched.
 
@@ -1610,7 +1605,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - Finds **arbitrary shapes**, flags **outliers**
 - Weak when **densities vary**
 
-![Diagram of k means vs dbscan](images/ml/schemas/k-means-vs-dbscan/deftech--21-k-means-vs-dbscan--96e6c52fa8f7.png)
+![Core, border and noise points with epsilon 0.65 and min_samples 4](images/ml/schemas/dbscan/119-dbscan.png)
 
 ---
 
@@ -1640,7 +1635,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 | **Outliers** | Sensitive | Detected | Sensitive |
 | **Output** | Hard labels | Labels + noise | Probabilities |
 
-![k means vs dbscan](images/ml/schemas/k-means-vs-dbscan/deftech--21-k-means-vs-dbscan--96e6c52fa8f7.png)
+![Centroids, density clusters with noise, and Gaussian mixture components](images/ml/schemas/clustering-algorithms/121-clustering-algorithms.png)
 
 ---
 
