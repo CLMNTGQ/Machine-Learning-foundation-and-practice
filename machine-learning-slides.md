@@ -1434,9 +1434,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
-<!-- _class: concept image-right -->
-
-![machine learning engineer](images/generic/metiers/machine-learning-engineer/metiers--04-machine-learning-engineer--28b23eecc003.jpg)
+<!-- _class: concept -->
 
 ## Homework
 
@@ -1455,9 +1453,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
-<!-- _class: concept image-right -->
-
-![data scientist](images/generic/metiers/data-scientist/metiers--02-data-scientist--4d0acf9a6c2a.jpg)
+<!-- _class: concept -->
 
 ## Recap quiz: Day 1
 
