@@ -1434,7 +1434,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
-<!-- _class: concept -->
+<!-- _class: full-width accent-band -->
 
 ## Homework
 
@@ -1453,7 +1453,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
-<!-- _class: concept -->
+<!-- _class: full-width accent-band -->
 
 ## Recap quiz: Day 1
 
