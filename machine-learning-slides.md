@@ -881,6 +881,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - **Variance**: model too sensitive to the training set
 - **Noise**: cannot be removed
 
+![Predictions at a fixed input show bias and variation across training samples.](images/ml/schemas/bias-and-variance/64-bias-and-variance.png)
+
 > Proof in Annex C
 
 ---
@@ -1195,6 +1197,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - Add it with a small **learning rate**
 - Reduces mainly **bias**
 
+![With a learning rate of 0.1, a tree output of 5 moves the prediction from 20 to 20.5.](images/ml/schemas/boosting-update/87-boosting-update.png)
+
 > Needs early stopping
 
 ---
@@ -1349,6 +1353,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - Real data is rarely separable
 - **Large C**: few violations tolerated, risk of overfitting
 - **Small C**: wider, more tolerant margin
+
+![Two linear SVMs fitted to identical points show how C changes the margin.](images/ml/schemas/soft-margin/99-soft-margin.png)
 
 ---
 
@@ -1620,6 +1626,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 - **Soft** assignments: a probability per cluster
 - Fitted by **EM**, number of components by **BIC**
 
+![Two overlapping Gaussian components assign posterior probabilities to one observation.](images/ml/schemas/gaussian-mixture/120-gaussian-mixture.png)
+
 ---
 
 <!-- _class: concept image-right -->
@@ -1728,6 +1736,8 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 - Eigenvalues: **4** and **2**
 - First component $(1,1)/\sqrt2$ explains $4/6 \approx 67\,\%$
 
+![Principal directions of the covariance ellipse have variances 4 and 2.](images/ml/schemas/pca-covariance/129-pca-covariance.png)
+
 > Proof in Annex E
 
 ---
@@ -1741,6 +1751,8 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 - Keep **90–95 %** of the cumulative explained variance
 - or look at the **elbow** of the scree plot
 - Wine: **2** components explain about **55 %**, **8** reach 90 %
+
+![Individual and cumulative explained variance for standardised Wine data.](images/ml/schemas/pca-components/130-pca-components.png)
 
 ---
 
@@ -1891,6 +1903,8 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 - **Layers** of neurons, output of one = input of the next
 - $a^{(1)} = \varphi(W^{(1)}x + b^{(1)})$, then $a^{(2)} = \varphi(W^{(2)}a^{(1)} + b^{(2)})$
+
+![The highlighted incoming connections to one hidden neuron form one row of the weight matrix.](images/ml/schemas/multilayer-perceptron/142-multilayer-perceptron.png)
 
 > Fully connected, feed-forward
 
