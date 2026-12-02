@@ -328,7 +328,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 ---
 
 <!-- _class: concept image-right -->
-![train test split](images/ml/illustrations/train-test-split/deftech--03-train-test-split--53873342ff86.jpg)
+![Navigator comparing a chart with fog and rough seas](images/ml/illustrations/slide-artwork/24-central-difficulty.jpg)
 
 ## 1.10 The central difficulty
 
@@ -633,7 +633,7 @@ $$\hat y = w^\top x + b$$
 
 <!-- _class: concept image-right -->
 
-![erreur quadratique moyenne](images/ml/illustrations/erreur-quadratique-moyenne/portraits-travail--21-erreur-quadratique-moyenne--903c9927b4e3.jpg)
+![Squared residuals between observations and a fitted line](images/ml/illustrations/slide-artwork/47-mean-squared-error.jpg)
 
 ## 3.3 The loss: mean squared error
 
@@ -649,7 +649,7 @@ $$L(w,b) = \frac{1}{n}\sum_{i=1}^{n}\big(w^\top x_i + b - y_i\big)^2$$
 
 <!-- _class: concept image-right -->
 
-![linear regression residuals](images/ml/illustrations/linear-regression-residuals/deftech--06-linear-regression-residuals--9330fc7876f6.jpg)
+![A steel ball at the minimum of a convex bowl](images/ml/illustrations/slide-artwork/48-normal-equation.jpg)
 
 ## 3.4 The normal equation
 
