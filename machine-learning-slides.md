@@ -299,7 +299,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 
 <!-- _class: concept image-right -->
 
-![ml lifecycle](images/ml/illustrations/lifecycle/lifecycle1.png)
+![Engineers on a rocket-module assembly line with a distant launch visible through the hangar windows](images/ml/illustrations/slide-artwork/22-ml-project-life-cycle.jpg)
 
 ## 1.8 The life cycle of an ML project
 
