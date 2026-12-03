@@ -133,14 +133,8 @@ This analogy also has a limit. Exam questions are deliberately designed, whereas
 
 ### From examples to a learning loop
 
-```mermaid
-flowchart LR
-  A[Historical examples] --> B[Learning procedure]
-  B --> C[Fitted model]
-  C --> D[Prediction on new input]
-  D --> E[Compare with reality]
-  E -->|Revise data, model, or question| A
-```
+![Diagram of supervised learning](images/ml/schemas/supervised-learning/deftech--01-supervised-learning--c13edc9aa7ce.png)
+
 
 The loop does not end when software returns a fitted object. Evaluation can reveal that the features contain too little signal, the wrong errors are being measured, or the intended population differs from the historical examples.
 
@@ -253,6 +247,8 @@ A responsible project usually passes through these stages:
 6. **Deploy and monitor.** Package the complete process, control its use, observe drift and failures, and revise when necessary.
 
 Data work commonly consumes most of a project's effort because real tables do not arrive with a guaranteed target, representative sampling, valid measurements, and prediction-time semantics. “60-80%” is a commonly repeated rule of thumb rather than a universal scientific constant; the defensible lesson is that data work is substantial and should be planned explicitly.
+
+![Six stages of an ML project with feedback to preparation and collection](images/ml/schemas/ml-lifecycle/22-ml-lifecycle.png)
 
 ### The formal learning problem
 
@@ -617,17 +613,8 @@ Preprocessing plays a similar role. It converts heterogeneous raw observations i
 
 The analogy has limits. A physical instrument has a traceable calibration standard, whereas a data transformation estimates conventions from a finite and possibly biased sample. A perfectly implemented scaler cannot repair an unrepresentative population, an invalid target, or a feature that will not exist in production.
 
-```mermaid
-flowchart LR
-  A[Raw validated rows] --> B[Split by the intended claim]
-  B --> C[Training rows]
-  B --> D[Validation or test rows]
-  C --> E[Fit preprocessing]
-  E --> F[Fit model]
-  E --> G[Apply learned preprocessing]
-  D --> G
-  G --> H[Evaluate predictions]
-```
+![Fit preprocessing on training rows and reuse it on validation rows](images/ml/schemas/preprocessing-pipeline/40-preprocessing-pipeline.png)
+
 
 The crucial asymmetry is visible in the arrows. Training rows determine the transformation. Validation or test rows pass through that already fitted transformation but never help define it.
 
@@ -734,6 +721,8 @@ Scaling is important for methods based on distances, margins, or gradient optimi
 
 > **Warning.** Standardizing age changes its units. An extreme age can still be an outlier after scaling.
 
+![Diagram of feature scaling](images/ml/schemas/feature-scaling/deftech--05-feature-scaling--42fa013eef19.png)
+
 ### Splitting data according to the claim
 
 A **training set** fits parameters and learned transformations. A **validation set** compares candidates and selects hyperparameters. A **test set** estimates the frozen procedure's final behavior and should be used once after choices are complete.
@@ -748,6 +737,8 @@ Typical proportions such as 60-70% training, 15-20% validation, and 15-20% test 
 | Future observations | Chronological split |
 
 A **stratified split** approximately preserves class proportions. It does not fix time dependence or repeated entities. A **group split** keeps all rows from one entity on the same side. A **temporal split** trains on earlier observations and evaluates on later ones.
+
+![train test split strategies](images/ml/schemas/train-test-split/deftech--03-train-test-split--9682193ba84c.png)
 
 ### Data leakage
 
@@ -766,6 +757,8 @@ Leakage does not require direct use of the target. A global mean, vocabulary, se
 > **Stop and think.** A team standardizes all features and then performs a train-test split. The labels were never used during scaling. Is this safe?
 >
 > **Answer.** No. The means and standard deviations contain information about the test feature distribution. Split first, then fit the scaler on training rows only.
+
+![Diagram of data leakage](images/ml/schemas/data-leakage/deftech--04-data-leakage--ca2f4de2cd5c.png)
 
 ### Feature engineering
 
@@ -1154,6 +1147,8 @@ Here $X$ has shape $(n,d+1)$ because of the intercept column, $X^\top X$ has sha
 
 MSE for a linear model is a convex bowl: any local minimum is global, although duplicate or perfectly dependent columns can make the minimizing coefficients non-unique. Convexity does not make every numerical algorithm or learning rate safe.
 
+![Diagram of linear regression residuals](images/ml/schemas/linear-regression-residuals/deftech--06-linear-regression-residuals--0b9914dd3a3a.png)
+
 ### Reaching the minimum step by step
 
 **Gradient descent** starts with parameters $\theta$ and repeatedly updates them:
@@ -1164,6 +1159,8 @@ $$
 
 $\theta$ collects all fitted parameters, $\nabla L(\theta)$ is a vector of partial derivatives with the same shape, and the gradient points toward steepest local increase. The minus sign moves downhill. The positive scalar $\eta$ is the **learning rate**, a hyperparameter controlling step length.
 
+![Diagram of gradient descent](images/ml/schemas/gradient-descent/deftech--09-gradient-descent--6174817a2ee4.png)
+
 For a visible one-parameter example, minimize $L(w)=(w-3)^2$, beginning at $w_0=0$ with $\eta=0.1$. Since $dL/dw=2(w-3)$:
 
 | Step | Current $w$ | Gradient | Update | New $w$ | New loss |
@@ -1172,6 +1169,8 @@ For a visible one-parameter example, minimize $L(w)=(w-3)^2$, beginning at $w_0=
 | 2 | $0.6$ | $-4.8$ | $0.6-0.1(-4.8)$ | $1.08$ | $3.6864$ |
 
 Repeated steps approach $w=3$, where the loss is zero. With a very small learning rate, progress is slow. With $\eta=2$, the first update jumps from 0 to 12 and subsequent updates oscillate with increasing magnitude. A correct gradient cannot rescue an unsafe step size.
+
+![learning rate](images/ml/schemas/learning-rate/serie-2--03-learning-rate--0a1248b7be6a.png)
 
 The number of rows used to estimate one update defines three common variants:
 
@@ -1208,6 +1207,8 @@ $$
 where $\hat p/(1-\hat p)$ is the odds and $z$ is the log-odds, or **logit**. Increasing one feature by one unit multiplies the odds by $e^{w_j}$ when represented inputs other than that feature are fixed. For $w_j=0.69$, the odds multiplier is $e^{0.69}\approx2.0$.
 
 Despite its name, logistic regression is a classifier. A threshold such as 0.5 converts probability into a class, but the threshold is a separate decision choice. A threshold of 0.8 can be appropriate when action is costly; neither threshold is automatically correct.
+
+![A probability of 0.66 gives different classes at thresholds 0.50 and 0.75](images/ml/schemas/logistic-regression-threshold/53-logistic-regression-threshold.png)
 
 ### Log loss
 
@@ -1344,6 +1345,8 @@ Always scale numerical features before comparing coefficient penalties. Without 
 In scikit-learn's `LogisticRegression`, `C` is inverse regularization strength: smaller `C` means stronger regularization. L1 also requires a compatible solver such as `liblinear` or `saga`. These are API choices, not new mathematical definitions.
 
 Regularization trades training fit for a simpler or more stable fitted rule, which can improve validation performance. It does not repair leakage, a wrong target, omitted structure, distribution shift, or an unjustified causal interpretation.
+
+![Diagram of ridge regularization](images/ml/schemas/ridge-regularization/deftech--12-ridge-regularization--348573ae94d9.png)
 
 ### Common failure modes
 
@@ -1592,6 +1595,8 @@ $$
 
 Both are scalars with the score's unit. The mean describes average fold performance; the standard deviation describes spread across these folds. Fold spread is not automatically a confidence interval and does not include every source of future uncertainty.
 
+![Diagram of cross validation](images/ml/schemas/cross-validation/deftech--14-cross-validation--b99c35e63905.png)
+
 The folding rule must match the claim:
 
 | Intended new case | Validation design | Essential constraint |
@@ -1618,6 +1623,8 @@ A model can fail by being too rigid or too responsive to its training sample.
 | **Overfitting** | Very low | Much higher | The fit has captured training-specific accidents |
 
 "Low" is relative to the target, baseline, cost, and unavoidable noise. A small gap is not sufficient if both errors are operationally unacceptable. A large gap can also be caused by leakage, distribution shift, inconsistent preprocessing, or a validation bug, so the table is a diagnostic pattern rather than a proof.
+
+![Diagram of overfitting](images/ml/schemas/overfitting/deftech--11-overfitting--a692f97fe42a.png)
 
 ### Polynomial degree intuition
 
@@ -1656,6 +1663,8 @@ No remedy is automatic. More data from the wrong population preserves the mismat
 > **Stop and think.** A degree-14 polynomial has lower training MSE than degree 4. Which should be deployed?
 >
 > **Answer.** That fact is insufficient. Compare the complete candidates on suitable validation folds, include spread and operational costs, and reserve the test for the frozen winner.
+
+![Predictions at a fixed input show bias and variation across training samples.](images/ml/schemas/bias-and-variance/64-bias-and-variance.png)
 
 ## 4.3 Metrics Answer Different Questions
 
@@ -1712,6 +1721,8 @@ After a threshold converts scores to class predictions, a binary confusion matri
 | Actually positive | true positive, TP | false negative, FN |
 | Actually negative | false positive, FP | true negative, TN |
 
+![Actual classes in rows and predictions in columns, with precision and recall formulas](images/ml/schemas/confusion-matrix/69-confusion-matrix.png)
+
 $$
 \operatorname{Accuracy}=\frac{TP+TN}{TP+FP+FN+TN},
 $$
@@ -1745,6 +1756,8 @@ F1=\frac{80}{110}\approx0.727.
 $$
 
 An "always healthy" rule has 0.940 accuracy but zero recall. Accuracy is mathematically correct and operationally misleading here because the many healthy patients dominate its denominator.
+
+![Among 1,000 patients the model identifies 40 of 60 cases; always predicting healthy identifies none](images/ml/schemas/accuracy-and-recall/70-accuracy-and-recall.png)
 
 > **Warning.** A metric can be computed correctly and still answer the wrong question. Name the positive class, every denominator, the evaluation population, and the consequence of each error.
 
@@ -1816,6 +1829,8 @@ Two curves summarize score ranking over many thresholds:
 
 Both axes and both AUC summaries are unitless. They assess ranking across thresholds, not the cost of one chosen operating point. They also do not prove that a score of 0.8 is an 80% event probability; that is a calibration question, introduced here only to prevent conflating ranking with probability quality.
 
+![ROC and precision–recall curves](images/ml/schemas/roc-et-precision-rappel/schema-revu--roc-et-precision-rappel.png)
+
 Suppose reviewing one flagged transaction costs $C_{review}$ euros, missing a fraud costs $C_{FN}$ euros, and blocking a legitimate transaction costs $C_{FP}$ euros. One declared evaluation cost is
 
 $$
@@ -1825,6 +1840,8 @@ $$
 Counts are unitless and every $C$ coefficient is euros per event, so $C(t)$ is euros. Read it as: "at threshold $t$, add review cost for every alert, missed-fraud cost for every false negative, and disruption cost for every false positive." Actual cost models may also need fraud amount, recovery, investigation capacity, delayed labels, and legal constraints.
 
 Class weights make mistakes on selected classes contribute more to the training objective. Resampling changes which training examples the estimator sees. Neither changes the real evaluation prevalence, and neither guarantees better precision or recall. Fit class weights from training policy and perform over- or under-sampling **inside each training fold only**; validation and test folds must retain their natural distribution. Reassess the threshold after weighting or resampling because score distributions can change.
+
+![Resample training rows only and evaluate at the original prevalence](images/ml/schemas/imbalanced-classes/74-imbalanced-classes.png)
 
 > **Failure modes.** A stratified random FinBench snapshot is suitable for teaching rare-class metrics only if rows are reasonably exchangeable. Real fraud evaluation often requires chronological splits, customer or account grouping, delayed-label handling, amount-weighted costs, and monitoring for adversarial change.
 
@@ -2053,14 +2070,8 @@ The parts of a tree have simple names:
 
 For classification, a leaf commonly predicts its majority class or its class proportions. If a leaf contains eight survivors and two non-survivors, its fitted survival proportion is $8/10=0.8$. For regression, a squared-error tree predicts the mean target in the leaf. If three house values are $[1.2,1.5,1.8]$ in units of $100,000$, their leaf prediction is $1.5$, or $150,000$ dollars.
 
-```mermaid
-flowchart TD
-  A[All training rows] --> B{Feature j <= threshold t?}
-  B -->|Yes| C{Another question?}
-  B -->|No| D[Leaf prediction]
-  C -->|Yes| E[Leaf prediction]
-  C -->|No| F[Leaf prediction]
-```
+![Diagram of decision trees](images/ml/schemas/decision-trees/deftech--16-decision-trees--883a64b0143d.png)
+
 
 The resulting rule is nonlinear. One feature can matter only after another question has been answered, so interactions arise naturally. A numerical feature can also be cut at several thresholds. Trees require valid numerical representations and missing-value handling, but ordinary monotone scaling is unnecessary: replacing metres by centimetres changes a threshold's number, not the ordering of rows or the available partitions.
 
@@ -2135,6 +2146,8 @@ $$
 $$
 
 In plain English, the question removes two thirds of the parent's Gini mixture immediately. The same labels give parent entropy about $0.971$ bits, child entropy $0$ and about $0.722$ bits, weighted entropy about $0.361$ bits, and information gain about $0.610$ bits.
+
+![gini split](images/ml/schemas/gini-split/schema-revu--gini-split.png)
 
 ### Why the construction is greedy
 
@@ -2356,6 +2369,8 @@ Permutation importance is usually preferable for model reliance, but it is not c
 
 Other failure modes remain familiar: identifiers invite memorization, leaked features make every branch dishonest, random splits can mix entities or time, missing-value conventions can change in use, and forests cannot repair any of these problems through voting.
 
+See the [explainability diagram in chapter 11](#112-understanding-what-a-model-uses).
+
 ## 5.6 Split, Average, and Boost
 
 A single tree repeatedly **splits**. A forest builds perturbed trees independently and **averages**. Boosting instead builds small trees **sequentially**, with each new tree correcting what the current ensemble still gets wrong.
@@ -2386,6 +2401,8 @@ the ordinary residual. Suppose current predictions are $[10,14,20]$ and targets 
 For classification, the pseudo-residuals come from the chosen classification loss and are not merely a list of misclassified labels. Boosting can reduce bias by combining many shallow rules into a rich function, but sequential dependence makes it more sensitive than a forest to tree size, learning rate, number of iterations, outliers, and noisy labels.
 
 A small learning rate usually requires more trees. Too few iterations underfit; too many can fit noise. **Early stopping** monitors a validation criterion and stops after it fails to improve for a declared number of rounds. That validation data participates in model selection and therefore cannot be the final test. Libraries differ in their internal validation and stopping behavior, so record package versions and prefer explicit development folds when the split must respect groups or time.
+
+![Diagram of bagging vs boosting](images/ml/schemas/bagging-vs-boosting/deftech--17-bagging-vs-boosting--d5e23bfc575a.png)
 
 ### Five exercises, from arithmetic to judgement
 
@@ -2438,6 +2455,8 @@ The depth-three tree has a small gap and reasonable transfer under these folds. 
 <summary>Correction</summary>
 
 Pseudo-residuals are target minus current prediction: `[2,-1,5]`. The scaled tree correction is `[.2,.2,.5]`, producing `[10.2,14.2,20.5]`. A small $\eta$ moves only partway in each fitted direction, often requiring more rounds but reducing the chance of an aggressive correction. Early stopping must use declared development validation evidence, ideally with folds respecting time or groups; the final test cannot decide when to stop.
+
+![With a learning rate of 0.1, a tree output of 5 moves the prediction from 20 to 20.5.](images/ml/schemas/boosting-update/87-boosting-update.png)
 
 </details>
 
@@ -2592,6 +2611,8 @@ $$
 
 Distance-weighted variants give closer neighbours more influence, but they add another choice and can make one nearly identical noisy observation dominant. Neither voting rule makes similarity meaningful by itself. The features, their units, the distance, the population, and prediction-time availability determine what “near” means.
 
+![Diagram of k nearest neighbours](images/ml/schemas/k-nearest-neighbours/deftech--18-k-nearest-neighbours--3055b27b1924.png)
+
 ### A tiny two-dimensional vote by hand
 
 Consider four labelled training points and query $q=(1,1)$:
@@ -2630,6 +2651,8 @@ $$
 
 where $\mu_{j,train}$ and $\sigma_{j,train}$ are the training-fold mean and standard deviation of feature $j$. Each transformed coordinate is unitless and expresses a difference in training standard deviations. This does not prove that every feature deserves equal influence, but it removes domination caused merely by measurement scale.
 
+![standardization and distance](images/ml/schemas/standardization-and-distance/serie-2--01-standardization-and-distance--b9a9851568e3.png)
+
 ### From nearby points to the widest street
 
 A **support vector machine**, or **SVM**, asks a different geometric question. For two classes, many hyperplanes may separate the training points. The SVM chooses the separating boundary with the widest empty corridor, called the **margin**.
@@ -2660,6 +2683,8 @@ $$
 
 Minimizing $\tfrac12\lVert w\rVert_2^2$ maximizes this width. The full derivation from point-to-hyperplane distance is deferred to **Appendix G**; this chapter uses the result without pretending the one-line statement is a proof.
 
+![Diagram of support vector machines](images/ml/schemas/support-vector-machines/deftech--19-support-vector-machines--182789ea22b8.png)
+
 ### A tiny margin calculation
 
 In two dimensions, let $w=(2,0)$ and $b=-2$. The decision boundary is $2x_1-2=0$, or $x_1=1$. The support planes are $2x_1-2=1$ and $2x_1-2=-1$, hence $x_1=1.5$ and $x_1=0.5$. Their separation is $1$, agreeing with
@@ -2686,6 +2711,8 @@ y_i(w^Tx_i+b)\ge1-\xi_i,
 \qquad \xi_i\ge0.
 $$
 
+![Two linear SVMs fitted to identical points show how C changes the margin.](images/ml/schemas/soft-margin/99-soft-margin.png)
+
 Here $n$ is the number of training examples, $\xi_i$ measures how far example $i$ violates its preferred margin condition, and $C>0$ is a hyperparameter controlling the penalty for violations. A **large $C$** makes violations expensive, encouraging a tighter fit and potentially a narrow, high-variance boundary. A **small $C$** tolerates more violations in exchange for a wider, more regularized margin. In scikit-learn, larger `C` therefore means weaker regularization for both logistic regression and `SVC`.
 
 A straight line still cannot isolate the centre of a ring from its outside. One route is to map the inputs through a nonlinear feature map $\phi(x)$ and fit a linear separator in that transformed space. Kernel SVMs avoid explicitly constructing every transformed coordinate by replacing dot products $\phi(x)^T\phi(x')$ with a **kernel** $K(x,x')$.
@@ -2699,6 +2726,8 @@ $$
 $x$ and $x'$ are two feature vectors, $\lVert x-x'\rVert_2^2$ is their squared Euclidean distance, $\exp$ is the exponential function, and $\gamma>0$ controls how rapidly similarity decays. Nearby points have kernel values near one; distant points have values near zero. Large $\gamma$ gives every point a small sphere of influence and can produce a wiggly boundary. Small $\gamma$ makes influence spread farther, producing a smoother boundary that may underfit.
 
 The word “trick” does not mean every similarity formula is valid or that computation is free. A valid kernel must correspond to an inner product in some feature space. RBF SVM fitting also scales poorly with the number of training examples because it depends on relationships among many pairs; memory and fit time can become prohibitive before a tree ensemble does. Scaling remains essential because both the kernel and the margin use feature-space geometry.
+
+![svm nonlinear feature map](images/ml/schemas/svm-nonlinear-feature-map/serie-2--06-svm-nonlinear-feature-map--572b8566b847.png)
 
 ### What $C$ and $\gamma$ do together
 
@@ -2826,6 +2855,8 @@ Hyperparameter tuning is another learning process. It can overfit validation evi
 Grid search is not more scientific merely because it is exhaustive over an arbitrary grid. Random search can explore more distinct values of influential dimensions for the same budget. Bayesian optimization is useful only when each evaluation is expensive enough to justify its setup; the chosen library, acquisition rule, bounds, initialization, seed, failures, and complete trial history must be recorded. None permits test-guided tuning.
 
 For a modest course task, begin with a small logarithmic grid and identical stratified folds. Use nested cross-validation when an approximately unbiased estimate of the entire tuning procedure is required: inner folds choose hyperparameters, while outer folds estimate that choice procedure. After selection, freeze the preprocessing, hyperparameters, threshold, and refit rule before one final test evaluation.
+
+![Grid, random and Bayesian search with 16 evaluations each](images/ml/schemas/hyperparameter-tuning/101-hyperparameter-tuning.png)
 
 ### Titanic under the same lens
 
@@ -3098,6 +3129,8 @@ The evaluation problem is fundamental. Without labels, we can measure whether re
 
 > **Key idea.** Clustering proposes a partition under chosen features, scaling, similarity, algorithm, and hyperparameters; it does not reveal a unique hidden truth.
 
+![Diagram of unsupervised learning](images/ml/schemas/unsupervised-learning/deftech--02-unsupervised-learning--faf29f1396da.png)
+
 ## 7.2 Grouping by Distance
 
 For numeric vectors $x$ and $z$, Euclidean distance is
@@ -3122,6 +3155,8 @@ In plain language, add each point's squared distance to the centre assigned to i
 2. assign every point to its nearest centroid;
 3. replace each centroid by the coordinate-wise mean of its assigned points;
 4. repeat assignment and update until the stopping rule is met.
+
+![kmeans iteration](images/ml/schemas/kmeans-iteration/premieres-figures--07-01-kmeans-iteration--1c7448199388.png)
 
 ### Exact manual example
 
@@ -3168,6 +3203,8 @@ $$
 For example, if $a(i)=2$ and $b(i)=5$, then $s(i)=(5-2)/5=0.6$. Values near 1 indicate separation under the chosen distance, values near 0 indicate overlap or a boundary, and negative values indicate that another cluster is closer on average. The reported silhouette is usually the sample mean; it cannot validate the semantic meaning of the groups and may prefer compact convex partitions.
 
 Choose $k$ from purpose, feasibility, stability, and several diagnostics together. If five independent starts, modest resampling, or small preprocessing changes produce entirely different memberships, a visually attractive average silhouette is weak evidence.
+
+![silhouette score](images/ml/schemas/silhouette-score/serie-2--07-silhouette-score--dca74dce231b.png)
 
 ## 7.4 Discovering Structure in Wine
 
@@ -3229,6 +3266,8 @@ DBSCAN joins density-connected core points and attaches reachable border points.
 
 Its weakness is variable density: one `eps` may merge a dense pair while fragmenting a sparse group. Scaling, distance, duplicated rows, and dimension strongly affect neighbourhood counts; in high dimensions, a single radius can become especially uninformative.
 
+![Core, border and noise points with epsilon 0.65 and min_samples 4](images/ml/schemas/dbscan/119-dbscan.png)
+
 ### Seeded half-moons example
 
 ```python
@@ -3273,6 +3312,8 @@ meaning that component $r$ has weight $\pi_r$, centre $\mu_r$, and covariance $\
 Expectation-maximization (**EM**) alternates two steps. The E-step computes responsibilities under current parameters; the M-step re-estimates weights, means, and covariances using those responsibilities. Likelihood does not decrease, but EM can also reach local optima, so initialization and repeated starts matter.
 
 The **Bayesian information criterion** is $\mathrm{BIC}=-2\log L+p\log n$, where $L$ is fitted likelihood, $p$ the number of free parameters, and $n$ the sample count; lower is preferred among fitted candidates. BIC balances fit against model size under assumptions and asymptotic reasoning. It does not prove that Gaussian components are real populations, and a responsibility is not a probability of a known class unless that interpretation is separately justified.
+
+![Two overlapping Gaussian components assign posterior probabilities to one observation.](images/ml/schemas/gaussian-mixture/120-gaussian-mixture.png)
 
 ## 7.6 Assign, Compare, and Validate
 
@@ -3398,6 +3439,8 @@ A cluster can mean that points are grouped by a specified algorithm under a spec
 > **Key takeaway.** A GMM supplies soft assignments to elliptical probability components; EM, covariance choice, initialization, and BIC all rely on modelling assumptions.
 
 > **Key takeaway.** Hidden labels may assess a frozen clustering post-hoc with ARI, but using them to choose the clustering turns the process into label-guided selection.
+
+![Centroids, density clusters with noise, and Gaussian mixture components](images/ml/schemas/clustering-algorithms/121-clustering-algorithms.png)
 
 ### Mini-glossary
 
@@ -3528,6 +3571,8 @@ $$
 
 and the cumulative ratio through component $k$ is $\sum_{r=1}^{k}\rho_r$. Both are unitless proportions of variance in the represented inputs, not proportions of label information, causal explanation, prediction accuracy, or business value.
 
+![Diagram of pca](images/ml/schemas/pca/deftech--22-pca--88058ba5481b.png)
+
 ## 8.3 Projection, Variance, and Unusual Points
 
 ### Exact covariance example
@@ -3567,6 +3612,8 @@ $$
 
 usually rounded to **67%**, and PC2 explains $2/6\approx33.3\%$. If the two original features share a unit, eigenvalues have that unit squared and component scores retain that unit.
 
+![Principal directions of the covariance ellipse have variances 4 and 2.](images/ml/schemas/pca-covariance/129-pca-covariance.png)
+
 ### Why the first eigenvector wins
 
 Write any unit direction in the orthonormal eigenvector basis as $v=a_1v_1+\cdots+a_dv_d$, where $\sum_r a_r^2=1$. Then
@@ -3588,6 +3635,8 @@ Two common diagnostics are:
 Neither diagnostic knows the downstream purpose. A 95% rule can retain noise or discard a low-variance feature that predicts a rare but important event. A scree elbow can be absent or subjective. For supervised use, select the component count inside development folds using downstream performance and constraints; never choose it after inspecting final test results.
 
 On standardized scikit-learn Wine, two components explain about **55%** cumulatively and approximately eight components pass **90%**. Exact values and the component at which a threshold is crossed depend on dataset revision, scaling convention, and package version, so the executable example prints them rather than hard-coding them as universal facts.
+
+![Individual and cumulative explained variance for standardised Wine data.](images/ml/schemas/pca-components/130-pca-components.png)
 
 ### Projection and anomalies are different questions
 
@@ -3745,6 +3794,8 @@ An **anomaly score** ranks observations as unusual under a fitted reference and 
 | Autoencoder | Learns to reconstruct reference inputs; large reconstruction error is unusual | Can reconstruct anomalies, flag harmless complexity, overfit, and require substantial tuning and data |
 
 A z-score is dimensionless and refers to one feature. Isolation Forest, LOF, and one-class SVM scores are algorithm-specific unitless rankings; values from different fitted models are not directly comparable. Autoencoder squared reconstruction error has squared represented-feature units before aggregation, or is unitless after standardized inputs, but its magnitude still depends on architecture and loss reduction.
+
+![Diagram of anomaly detection](images/ml/schemas/anomaly-detection/deftech--23-anomaly-detection--1c85bf78cb3d.png)
 
 ### Common failure modes
 
@@ -4003,6 +4054,8 @@ For `8 -> 32 -> 16 -> 1`, this is $8(32)+32+32(16)+16+16(1)+1=833$ learned scala
 
 > **Key idea.** A layer computes many neurons in parallel, and a feed-forward MLP passes each layer's outputs forward as the next layer's inputs.
 
+![The highlighted incoming connections to one hidden neuron form one row of the weight matrix.](images/ml/schemas/multilayer-perceptron/142-multilayer-perceptron.png)
+
 ## 9.2 Why Networks Need Nonlinearity
 
 Suppose two layers have no nonlinear activation:
@@ -4040,6 +4093,8 @@ is piecewise linear: one unit bends its response at zero, and many units compose
 
 Stable combined losses operate directly on logits. Applying sigmoid before `BCEWithLogitsLoss`, or softmax before `CrossEntropyLoss`, duplicates the activation and can make numerical behavior and gradients wrong. Apply sigmoid or softmax afterward only when probabilities are needed for reporting or a decision rule.
 
+![nonlinear activations](images/ml/schemas/nonlinear-activations/premieres-figures--09-02-nonlinear-activations--48cb52d63c90.png)
+
 ### What universal approximation does and does not promise
 
 Universal approximation results state, under specified activation and domain conditions, that a sufficiently wide network with a hidden layer can approximate any continuous function on a compact domain as closely as desired. This is an **existence** result. It does not say how many units are needed, that finite data identify the desired function, that gradient training finds the approximating parameters, that the model extrapolates, or that it generalizes better than a tree ensemble.
@@ -4060,6 +4115,8 @@ For a two-dimensional input, apply the formula separately to height and width. A
 
 **Pooling** summarizes small neighbourhoods, reducing spatial size and sensitivity to small shifts. It also discards location and detail, so it is not automatically beneficial. CNN assumptions suit images, grids, and some signals; they offer no automatic advantage for eight unrelated housing columns whose order is not spatial.
 
+![convolution 3x3](images/ml/schemas/convolution-3x3/serie-2--08-convolution-3x3--5f9b51812acb.png)
+
 ## 9.3 Learning Through Backpropagation
 
 Training separates three responsibilities:
@@ -4069,6 +4126,8 @@ Training separates three responsibilities:
 3. An **optimizer** uses those gradients and its state to update parameters.
 
 Backpropagation does not itself perform gradient descent. In PyTorch, `loss.backward()` fills `.grad` fields; `optimizer.step()` changes parameters; and `optimizer.zero_grad()` removes accumulated gradients before the next backward pass.
+
+![Diagram of backpropagation](images/ml/schemas/backpropagation/deftech--25-backpropagation--139adace76da.png)
 
 ### One neuron, exactly by hand
 
@@ -4234,6 +4293,8 @@ Unscaled inputs with ranges such as median income near single digits and populat
 Backpropagation multiplies many local derivatives. Products mostly below one can produce **vanishing gradients**, leaving early layers almost unchanged; products repeatedly above one can produce **exploding gradients**, causing unstable steps, infinities, or `NaN` values. Saturated sigmoid or `tanh`, excessive depth, poor initialization, and badly scaled data can contribute.
 
 Useful responses include appropriate initialization, ReLU-family activations, normalization, residual connections in deep architectures, and shallower models. For exploding gradients, lower the learning rate, inspect data and loss scale, and clip a validated library-computed gradient norm, for example `torch.nn.utils.clip_grad_norm_(net.parameters(), max_norm=1.0)`, after `backward()` and before `step()`. Clipping limits an update symptom; it can hide rather than cure a defective pipeline.
+
+![Diagram of vanishing and exploding gradients](images/ml/schemas/vanishing-and-exploding-gradients/deftech--26-vanishing-and-exploding-gradients--a44e3981be8d.png)
 
 ### Normalization and regularization
 
@@ -4482,6 +4543,8 @@ $$
 
 The numerator is a dot product and the denominator divides by both vector lengths. Cosine therefore compares direction rather than magnitude. It is unitless, lies between $-1$ and $1$ for real nonzero vectors, and is undefined for a zero vector.
 
+![Diagram of embeddings](images/ml/schemas/embeddings/deftech--27-embeddings--300052878f18.png)
+
 ### Two dimensions by hand
 
 Let
@@ -4542,6 +4605,8 @@ A useful sequence is:
 7. Evaluate the frozen decision once on untouched test data and preserve both model versions.
 
 Foundation models are large pre-trained models designed to support many downstream tasks. As of 2026, they define the state of the art for many language, vision, audio, and multimodal benchmarks, but benchmark leadership is conditional on task, data, evaluation, access, and compute; it is not universal superiority. Small structured datasets, strict latency or memory limits, stable numerical relationships, traceability needs, and ordinary regression or ranking tasks remain strong settings for linear models, trees, boosting, nearest neighbours, and designed features.
+
+![Diagram of transfer learning](images/ml/schemas/transfer-learning/deftech--28-transfer-learning--820f26f3f9b6.png)
 
 ## 10.4 A Small Embedding and Transfer Example
 
@@ -4867,6 +4932,8 @@ $$
 
 This summarizes the model's average response, not an individual's response or a causal dose-response curve. Strong dependence between features can make the synthetic rows implausible, and averaging can hide opposite interactions. Individual conditional expectation curves, subgroup PDPs, and data-density marks can reveal some of these failures but do not cure confounding.
 
+![Diagram of explainability](images/mlops/schemas/explainability/deftech--29-explainability--4d7a4c3e9594.png)
+
 ### Local methods
 
 **SHAP.** SHAP assigns feature contributions $\phi_j$ relative to a baseline $\phi_0$. For the explainer's chosen output scale and feature coalition rule, the additivity property is
@@ -4946,6 +5013,8 @@ $$
 
 The equal-opportunity difference $A-B$ is also $0.80-0.50=0.30$, a **30-percentage-point recall gap**. We still cannot compute equalized odds because the false-positive counts and negative-outcome denominators were not supplied. Nor can we conclude discrimination or choose a remedy from these numbers alone: “creditworthy” may be historically measured, groups may differ in label quality, and approval consequences and legal context matter.
 
+![fairness error rates](images/ml/schemas/fairness-error-rates/premieres-figures--11-02-fairness-error-rates--2b5717d3a969.png)
+
 ### Robustness beyond ordinary test data
 
 **Distribution shift** means deployment differs from evaluation. Covariate shift changes $P(X)$, prevalence shift changes $P(Y)$, and concept drift changes $P(Y\mid X)$. A new census year can contain all three. Compare reference and current windows for schema, missingness, ranges, categories, feature distributions, prediction distributions, action rates, delayed outcomes, and slice performance.
@@ -4955,6 +5024,8 @@ An **out-of-distribution (OOD)** input lies outside or sparsely within training 
 **Calibration** asks whether predictions near probability $p$ have an observed positive frequency near $p$ in the relevant population and time window. Inspect reliability diagrams, Brier or log loss, and calibration by consequential slice with enough observations. A model can be calibrated but poor at ranking, accurate but miscalibrated, or calibrated overall while opposing subgroup errors cancel.
 
 **Stress tests** deliberately alter plausible conditions: increase missingness, perturb measurements within known error, introduce unseen categories, evaluate seasonal or regional slices, shift prevalence, test boundary values, and simulate delayed or corrupted feeds. They are scenario evidence, not proof against every future. Define expected behavior and pass/fail criteria before viewing results so the test does not become a demonstration chosen to flatter the model.
+
+![Diagram of robustness](images/mlops/schemas/robustness/deftech--28-robustness--083b087de2bd.png)
 
 ### Privacy and accountability
 
@@ -5315,6 +5386,8 @@ Reproducibility means that an authorized person can identify the inputs and proc
 | Metrics | definitions, split/cohort, threshold, denominators, uncertainty, and results | `accuracy=0.9` is not a reproducible claim |
 | Artifact | model version, trusted location, provenance, and standard-tool digest | The evaluated bytes must be the served bytes |
 
+![Diagram of git and dvc](images/mlops/schemas/git-and-dvc/deftech--04-git-and-dvc--ec90ff4251aa.png)
+
 Lineage should connect these records rather than leave them as unrelated files:
 
 ```text
@@ -5380,13 +5453,8 @@ Pin the CI image and dependencies in the actual project, run a small determinist
 
 The deployable prediction unit is the complete fitted transformation-and-model pipeline. If training imputes missing ages, scales numerical fields, encodes categories, or selects columns, those same fitted operations must travel with the estimator. Reimplementing them in a service invites **training-serving skew**: production computes a different numerical input from the one used during fitting.
 
-```mermaid
-flowchart LR
-  A[Validated raw request] --> B[Fitted preprocessing]
-  B --> C[Fitted model]
-  C --> D[Versioned prediction]
-  D --> E[Metrics and monitoring]
-```
+![Diagram of inference api](images/mlops/schemas/inference-api/deftech--14-inference-api--62aeac16e83a.png)
+
 
 Saving a bare estimator is insufficient when preprocessing was fitted separately. A scikit-learn `Pipeline` gives the service one raw-input interface and keeps the order and fitted state of transformations with the model. It does not replace request validation: a pipeline may accept a technically convertible value that violates the product contract.
 
@@ -5408,6 +5476,8 @@ This course uses a locally created artifact to demonstrate the interface. A real
 Low confidence can identify ambiguous predictions when the score has an appropriate interpretation, but high confidence does not prove correctness or in-distribution input. Drift is evidence of change, not automatically evidence of performance loss. Conversely, concept drift or label-process changes may reduce performance before a simple marginal feature monitor notices anything.
 
 Every monitor needs a reference window, current window, statistic, threshold or review rule, minimum sample size, owner, and response. Dashboards without decisions are decoration. Labels often arrive late, selectively, or not at all, so record label maturity and coverage before reporting an operational performance metric.
+
+![Diagram of observability](images/mlops/schemas/observability/deftech--18-observability--c1238c8fdf0c.png)
 
 ### Retraining and rollback are plans, not buttons
 
@@ -5550,6 +5620,8 @@ Deployment changes the question from “did this model work on a protected test?
 - **Dependency or infrastructure failure:** latency, memory, timeout, serialization, or upstream-service errors prevent correct use.
 - **Security failure:** unauthorized requests, excessive output detail, malicious artifacts, vulnerable dependencies, or leaked secrets compromise the system.
 - **Governance failure:** nobody owns an alert, labels arrive without review, or rollback criteria were never agreed.
+
+![Diagram of training serving skew](images/ml/schemas/training-serving-skew/deftech--30-training-serving-skew--9ba4e03d39d5.png)
 
 ### Signals and responses
 
