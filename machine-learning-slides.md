@@ -79,7 +79,7 @@ style: |
 
 <!-- _class: full-width -->
 
-## 0. Format and breakdown
+## 0.1 Format and breakdown
 
 **2 days × 8 hours**, lectures and hands-on labs. The two days are one week apart.
 
@@ -96,7 +96,7 @@ style: |
 
 <!-- _class: full-width objectives -->
 
-## 0. Learning objectives
+## 0.2 Learning objectives
 
 By the end of the course you can:
 
@@ -112,7 +112,7 @@ By the end of the course you can:
 
 <!-- _class: full-width -->
 
-## 0. Prerequisites and assessment
+## 0.3 Prerequisites and assessment
 
 **Prerequisites**
 - Python: functions, lists, loops
@@ -130,7 +130,7 @@ By the end of the course you can:
 
 <!-- _class: full-width -->
 
-## 0. Datasets (open source)
+## 0.4 Datasets (open source)
 
 | Dataset | Problem |
 |---|---|
@@ -144,7 +144,7 @@ By the end of the course you can:
 
 <!-- _class: full-width -->
 
-## 0. Setup
+## 0.5 Setup
 
 - **Google Colab**: nothing to install
 - or a local **virtual environment**
@@ -180,7 +180,7 @@ By the end of the course you can:
 
 <!-- _class: full-width objectives -->
 
-## 1.1 Objectives
+## 1. Objectives
 
 - **Define** machine learning
 - **Name** the learning paradigms
@@ -194,7 +194,7 @@ By the end of the course you can:
 
 ![Titanic](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
 
-## 1.2 Question: who survived the Titanic?
+## 1.1 Question: who survived the Titanic?
 
 - Write **three rules** that predict survival
 - Test them on the passengers
@@ -210,7 +210,7 @@ By the end of the course you can:
 
 ![Titanic](images/ml/exemples/titanic/slides--titanic--f4355a02f1b6.jpg)
 
-## 1.2 Question: who survived the Titanic?
+## 1.1 Question: who survived the Titanic?
 
 - Write **three rules** that predict survival
 - Test them on the passengers
@@ -224,7 +224,7 @@ By the end of the course you can:
 
 ![apprentissage supervise](images/ml/illustrations/apprentissage-supervise/portraits-spatiaux-essais--02-apprentissage-supervise--cf3b708d2136.jpg)
 
-## 1.3 Classical programming vs machine learning
+## 1.1 Classical programming vs machine learning
 
 - Classical: **rules + data → answers**
 - Machine learning: **data + answers → rules**
@@ -240,7 +240,7 @@ By the end of the course you can:
 
 ![apprentissage supervise](images/ml/illustrations/mitchell/mitchell2.jpg)
 
-## 1.4 A precise definition (Mitchell, 1997)
+## 1.3 A precise definition (Mitchell, 1997)
 
 A program **learns** from experience **E** on a task **T** with performance **P** if its P at T improves with E.
 
@@ -255,7 +255,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 
 ![contrat de prediction](images/ml/illustrations/contrat-de-prediction/portraits-spatiaux-essais--01-contrat-de-prediction--26b0f75ac076.jpg)
 
-## 1.5 Essential vocabulary
+## 1.3 Essential vocabulary
 
 | Term | Meaning |
 |---|---|
@@ -271,7 +271,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 
 ![optimization](images/ml/illustrations/optimization/deftech--08-optimization--d29c449ea175.jpg)
 
-## 1.6 Parameters vs hyperparameters
+## 1.3 Parameters vs hyperparameters
 
 - **Parameters**: learned from data (weights)
 - **Hyperparameters**: chosen by you before training (tree depth, learning rate)
@@ -286,7 +286,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 
 ![apprentissage non supervise](images/ml/illustrations/unsupervised-learning/deftech-v2--02-unsupervised-learning--50d4744dda7b.jpg)
 
-## 1.7 Learning paradigms
+## 1.3 Learning paradigms
 
 | Paradigm | Data | Example |
 |---|---|---|
@@ -301,7 +301,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 
 ![Engineers on a rocket-module assembly line with a distant launch visible through the hangar windows](images/ml/illustrations/slide-artwork/22-ml-project-life-cycle.jpg)
 
-## 1.8 The life cycle of an ML project
+## 1.3 The life cycle of an ML project
 
 **Define** → **Collect and explore** → **Prepare** → **Train** → **Evaluate** → **Deploy and monitor**
 
@@ -315,7 +315,7 @@ A program **learns** from experience **E** on a task **T** with performance **P*
 <!-- _class: concept image-right -->
 ![risque empirique](images/ml/illustrations/variables-a-l-inference/portraits-navals--09-variables-a-l-inference--54bce308063f.jpg)
 
-## 1.9 The formal setup
+## 1.3 The formal setup
 
 Dataset: $(x_i, y_i)$, model $f_\theta$, loss $\ell$
 
@@ -330,7 +330,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 <!-- _class: concept image-right -->
 ![Navigator comparing a chart with fog and rough seas](images/ml/illustrations/slide-artwork/24-central-difficulty.jpg)
 
-## 1.10 The central difficulty
+## 1.3 The central difficulty
 
 - We minimise the error on the data we **have**
 - We care about the error on data we **will see**
@@ -342,7 +342,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 <!-- _class: concept image-right invert -->
 ![modele de reference](images/ml/illustrations/modele-de-reference/portraits-spatiaux-essais--07-modele-de-reference--b45774a5cc11.jpg)
 
-## 1.11 No miracle algorithm
+## 1.3 No miracle algorithm
 
 - **No Free Lunch**: no algorithm is best on every problem
 - Always start with a **simple baseline**
@@ -352,7 +352,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: full-width accent-band -->
 
-## 1. Exercises
+## 1.6 Exercises
 
 📝 **1.1** Classify four use cases by learning paradigm and task type
 📝 **1.2** Separate parameters from hyperparameters in a neural network
@@ -362,7 +362,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: full-width takeaway -->
 
-## [1] — Key Takeaways
+## 1.8 Key Takeaways
 
 - Machine learning estimates rules from examples by minimising a loss
 - Performance on new data matters more than training performance
@@ -391,7 +391,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: full-width objectives -->
 
-## 2.1 Objectives
+## 2. Objectives
 
 - **Explore** a dataset and spot problems
 - **Encode** and **scale** features
@@ -405,7 +405,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![variables a l inference](images/ml/illustrations/type/type1.png)
 
-## 2.2 Types of data
+## 2.3 Types of data
 
 | Kind | Example | Entry into a model |
 |---|---|---|
@@ -421,7 +421,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![Engineers reviewing a telemetry table, a missing interval and an outlier](images/ml/illustrations/slide-artwork/32-look-at-the-data-first.jpg)
 
-## 2.3 Look at the data first
+## 2.2 Look at the data first
 
 - **Shape**, types, first rows
 - **Missing values** per column
@@ -437,7 +437,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![imputation](images/ml/illustrations/imputation/portraits-spatiaux-essais--10-imputation--cd5769d34e53.jpg)
 
-## 2.4 Cleaning
+## 2.3 Cleaning
 
 - **Missing values**: drop, or **impute** (median is robust)
 - Add a column "was missing": missingness can be informative
@@ -450,7 +450,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![one hot](images/ml/illustrations/one-hot/portraits-spatiaux--11-one-hot--73cbf9b02de4.jpg)
 
-## 2.5 Encoding categorical variables
+## 2.3 Encoding categorical variables
 
 - **One-hot**: one binary column per category
 - **Ordinal**: only if the order is meaningful
@@ -466,7 +466,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![standardisation](images/ml/illustrations/standardisation/portraits-spatiaux-essais--12-standardisation--e63159ce0870.jpg)
 
-## 2.6 Scaling numerical variables
+## 2.3 Scaling numerical variables
 
 - **Standardisation**: $z = (x - \mu)/\sigma$
 - **Min–max**: maps values to $[0, 1]$
@@ -483,7 +483,7 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 ![train test split](images/ml/illustrations/train-test-split/deftech--03-train-test-split--53873342ff86.jpg)
 
-## 2.7 Splitting the data
+## 2.3 Splitting the data
 
 | Set | Share | Role |
 |---|---|---|
@@ -502,7 +502,7 @@ Choose the split for the prediction task
 
 ![fuite par pretraitement](images/ml/illustrations/fuite-par-pretraitement/portraits-spatiaux--18-fuite-par-pretraitement--4f96674fec99.jpg)
 
-## 2.8 Data leakage
+## 2.3 Data leakage
 
 **Information that would not exist at prediction time slips into training.**
 
@@ -521,7 +521,7 @@ Choose the split for the prediction task
 
 ![fuite par pretraitement](images/ml/illustrations/fuite-par-pretraitement/portraits-spatiaux--18-fuite-par-pretraitement--4f96674fec99.jpg)
 
-## 2.9 Question: find the bug
+## 2.5 Question: find the bug
 
 - A pipeline scales the data, **then** splits
 - The test score is surprisingly good
@@ -536,7 +536,7 @@ Where is the leak? What does it change?
 
 ![Aerospace engineer deriving features from orbital telemetry](images/ml/illustrations/slide-artwork/39-feature-engineering.jpg)
 
-## 2.10 Feature engineering
+## 2.3 Feature engineering
 
 - **Ratios**: price per square metre
 - **Dates**: day of week, month
@@ -551,7 +551,7 @@ Where is the leak? What does it change?
 
 ![pipeline de pretraitement](images/ml/illustrations/pipeline-de-pretraitement/portraits-travail--19-pipeline-de-pretraitement--5d6395d68d09.jpg)
 
-## 2.11 The pipeline
+## 2.4 The pipeline
 
 ```python
 model = Pipeline([("prep", preprocess),
@@ -569,7 +569,7 @@ model.score(X_test, y_test)
 
 <!-- _class: full-width accent-band -->
 
-## 2. Exercises
+## 2.6 Exercises
 
 📝 **2.1** Explore the data
 📝 **2.2** Handle missing ages
@@ -580,7 +580,7 @@ model.score(X_test, y_test)
 
 <!-- _class: full-width takeaway -->
 
-## [2] — Key Takeaways
+## 2.8 Key Takeaways
 
 - Explore and split the data before learning any transformation
 - Fit imputation, encoding and scaling on training data only
@@ -609,7 +609,7 @@ model.score(X_test, y_test)
 
 <!-- _class: full-width objectives -->
 
-## 3.1 Objectives
+## 3. Objectives
 
 - Fit and interpret **linear** and **logistic** regression
 - Explain **gradient descent**
@@ -621,7 +621,7 @@ model.score(X_test, y_test)
 
 ![regression lineaire et residus](images/ml/illustrations/regression-lineaire-et-residus/portraits-travail--20-regression-lineaire-et-residus--8aca964b9cfb.jpg)
 
-## 3.2 Linear regression
+## 3.1 Linear regression
 
 $$\hat y = w^\top x + b$$
 
@@ -637,7 +637,7 @@ $$\hat y = w^\top x + b$$
 
 ![Squared residuals between observations and a fitted line](images/ml/illustrations/slide-artwork/47-mean-squared-error.jpg)
 
-## 3.3 The loss: mean squared error
+## 3.2 The loss: mean squared error
 
 $$L(w,b) = \frac{1}{n}\sum_{i=1}^{n}\big(w^\top x_i + b - y_i\big)^2$$
 
@@ -653,7 +653,7 @@ $$L(w,b) = \frac{1}{n}\sum_{i=1}^{n}\big(w^\top x_i + b - y_i\big)^2$$
 
 ![A steel ball at the minimum of a convex bowl](images/ml/illustrations/slide-artwork/48-normal-equation.jpg)
 
-## 3.4 The normal equation
+## 3.2 The normal equation
 
 $$\hat w = (X^\top X)^{-1} X^\top y$$
 
@@ -669,7 +669,7 @@ $$\hat w = (X^\top X)^{-1} X^\top y$$
 
 ![descente de gradient](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
 
-## 3.5 Gradient descent
+## 3.2 Gradient descent
 
 $$\theta \leftarrow \theta - \eta\,\nabla L(\theta)$$
 
@@ -685,7 +685,7 @@ $$\theta \leftarrow \theta - \eta\,\nabla L(\theta)$$
 
 ![descente de gradient](images/ml/illustrations/gradient-descent/deftech-v2--09-gradient-descent--a629cc45cafa.jpg)
 
-## 3.6 Gradient descent: a worked example
+## 3.2 Gradient descent: a worked example
 
 Minimise $L(w) = (w-3)^2$, start at $w_0 = 0$, $\eta = 0.1$
 
@@ -699,7 +699,7 @@ Minimise $L(w) = (w-3)^2$, start at $w_0 = 0$, $\eta = 0.1$
 
 ![taux d apprentissage](images/ml/illustrations/gradient-descent/deftech--09-gradient-descent--f2ef1ea65dd8.jpg)
 
-## 3.7 The learning rate
+## 3.2 The learning rate
 
 - **Too small**: very slow
 - **Too large**: oscillation or divergence
@@ -713,7 +713,7 @@ Minimise $L(w) = (w-3)^2$, start at $w_0 = 0$, $\eta = 0.1$
 
 ![Telemetry cartridges arranged individually and in groups](images/ml/illustrations/slide-artwork/52-batch-stochastic-mini-batch.jpg)
 
-## 3.8 Batch, stochastic, mini-batch
+## 3.2 Batch, stochastic, mini-batch
 
 | Variant | Samples per update |
 |---|---|
@@ -729,7 +729,7 @@ Minimise $L(w) = (w-3)^2$, start at $w_0 = 0$, $\eta = 0.1$
 
 ![regression logistique et sigmoide](images/ml/illustrations/regression-logistique-et-sigmoide/portraits-spatiaux--22-regression-logistique-et-sigmoide--306801866ed4.jpg)
 
-## 3.9 Logistic regression
+## 3.3 Logistic regression
 
 $$\hat p = \sigma(w^\top x + b), \qquad \sigma(z) = \frac{1}{1+e^{-z}}$$
 
@@ -745,7 +745,7 @@ $$\hat p = \sigma(w^\top x + b), \qquad \sigma(z) = \frac{1}{1+e^{-z}}$$
 
 ![log loss](images/ml/illustrations/logistic-regression-threshold/recadrages-verticaux--07-logistic-regression-threshold--3100e315f30c.jpg)
 
-## 3.10 The log loss
+## 3.3 The log loss
 
 $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
@@ -759,7 +759,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ![regularisation l2](images/ml/illustrations/regularisation-l2/portraits-spatiaux-essais--26-regularisation-l2--c20652ce199f.jpg)
 
-## 3.11 Regularisation
+## 3.5 Regularisation
 
 | | **Ridge (L2)** | **Lasso (L1)** |
 |---|---|---|
@@ -775,7 +775,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 <!-- _class: full-width accent-band -->
 
-## 3. Exercises
+## 3.6 Exercises
 
 📝 **3.1** **Titanic**: logistic regression, read the weights
 📝 **3.2** **California Housing**: OLS, Ridge, Lasso
@@ -785,7 +785,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 <!-- _class: full-width takeaway -->
 
-## [3] — Key Takeaways
+## 3.8 Key Takeaways
 
 - Linear models are fast, interpretable baselines
 - Gradient descent lowers loss by moving against its gradient
@@ -814,7 +814,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 <!-- _class: full-width objectives -->
 
-## 4.1 Objectives
+## 4. Objectives
 
 - Explain **overfitting**, underfitting and the **bias–variance** trade-off
 - Use **cross-validation**
@@ -826,7 +826,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ![selection et test final](images/ml/illustrations/selection-et-test-final/portraits-travail--36-selection-et-test-final--cdb223366024.jpg)
 
-## 4.2 Generalisation
+## 4.1 Generalisation
 
 - **Training error**: on the data used for fitting
 - **Generalisation error**: on new data
@@ -842,7 +842,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ![sous et surajustement](images/ml/illustrations/sous-et-surajustement/portraits-travail--37-sous-et-surajustement--199df06da561.jpg)
 
-## 4.3 Underfitting, good fit, overfitting
+## 4.2 Underfitting, good fit, overfitting
 
 | Situation | Training | Validation |
 |---|---|---|
@@ -858,7 +858,7 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ![Three different fits to satellite measurements](images/ml/illustrations/slide-artwork/63-polynomial-degree.jpg)
 
-## 4.4 Question: which polynomial degree?
+## 4.2 Question: which polynomial degree?
 
 - 60 noisy points of a sine curve
 - Degree 1, 4 or 14?
@@ -873,7 +873,7 @@ Predict the **validation error** curve, then run it.
 
 ![Three inertial calibration targets showing different patterns of bias and spread](images/ml/illustrations/slide-artwork/64-bias-and-variance.jpg)
 
-## 4.5 Bias and variance
+## 4.2 Bias and variance
 
 $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
@@ -891,7 +891,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![ridge regularization](images/ml/illustrations/ridge-regularization/deftech--12-ridge-regularization--733e8d2586ad.jpg)
 
-## 4.6 Remedies
+## 4.2 Remedies
 
 | High bias (underfitting) | High variance (overfitting) |
 |---|---|
@@ -905,7 +905,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![cross validation](images/ml/illustrations/cross-validation/deftech--14-cross-validation--cb2b6a07d1b3.jpg)
 
-## 4.7 Validation strategies
+## 4.1 Validation strategies
 
 - **Hold-out**: one split, depends on luck
 - **k-fold CV**: train $k$ times, average the scores ($k = 5$ or $10$)
@@ -920,7 +920,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![selection et test final](images/ml/illustrations/anomaly-detection/deftech--23-anomaly-detection--48095cdef8ec.jpg)
 
-## 4.8 The golden rule
+## 4.5 The golden rule
 
 **The test set is used once, at the very end.**
 
@@ -933,7 +933,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![linear regression residuals](images/ml/illustrations/regression-lineaire-et-residus/portraits-travail--20-regression-lineaire-et-residus--8aca964b9cfb.jpg)
 
-## 4.9 Regression metrics
+## 4.3 Regression metrics
 
 | Metric | Remark |
 |---|---|
@@ -950,7 +950,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![matrice de confusion](images/ml/illustrations/matrice-de-confusion/portraits-spatiaux--27-matrice-de-confusion--9ce775e4c1e4.jpg)
 
-## 4.10 The confusion matrix
+## 4.3 The confusion matrix
 
 - **F1** balances precision and recall
 
@@ -962,7 +962,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Finance](images/ml/exemples/fraude-bancaire/recadrages-verticaux--finance--07d749de92fd.jpg)
 
-## 4.11 Why accuracy can lie
+## 4.3 Why accuracy can lie
 
 1 000 patients, 60 ill. TP 40, FP 10, FN 20, TN 930.
 
@@ -980,7 +980,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Finance](images/ml/exemples/fraude-bancaire/slides--finance--8e977c0ceb06.jpg)
 
-## 4.12 Vote: is 99 % accuracy good?
+## 4.4 Vote: is 99 % accuracy good?
 
 - Fraud detection: **0.67 %** of transactions are fraud
 - A model never flags fraud
@@ -994,7 +994,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![ROC and precision–recall curves with an adjustable decision threshold](images/ml/illustrations/slide-artwork/72-roc-precision-recall.jpg)
 
-## 4.13 ROC and precision–recall
+## 4.3 ROC and precision–recall
 
 - Lowering the **threshold** raises recall and lowers precision
 - **ROC / AUC**: 0.5 = random, 1 = perfect
@@ -1008,7 +1008,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![cout des erreurs](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
 
-## 4.14 Choose by the cost of errors
+## 4.3 Choose by the cost of errors
 
 - Missing a cancer (FN) is not a false alarm (FP)
 - Smoke detector: favour **recall**
@@ -1024,7 +1024,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![A few amber inspection sockets among many violet ones](images/ml/illustrations/slide-artwork/74-imbalanced-classes.jpg)
 
-## 4.15 Imbalanced classes
+## 4.3 Imbalanced classes
 
 - Use **precision, recall, F1, PR-AUC**
 - **Class weights**: penalise errors on the rare class
@@ -1039,7 +1039,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Five folds with a different validation fold highlighted in each row](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
 
-## 4.16 Cross validation
+## 4.1 Cross validation
 
 - **Cross validation** is a technique for estimating the **generalisation performance** of a model
 - Split your data into folds, train and validate on different splits, and report the mean and spread of performance metrics.
@@ -1049,7 +1049,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width accent-band -->
 
-## 4. Exercises
+## 4.6 Exercises
 
 📝 **4.1** **Titanic**: cross-validation, mean **and spread**
 📝 **4.2** **FinBench `cf1`**: baseline, class weights, recall of frauds
@@ -1059,7 +1059,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 <!-- _class: full-width takeaway -->
 
 
-## [4] — Key Takeaways
+## 4.8 Key Takeaways
 
 - Generalisation performance, not training error, determines usefulness
 - Select models with validation and report cross-validation mean and spread
@@ -1089,7 +1089,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width objectives -->
 
-## 5.1 Objectives
+## 5. Objectives
 
 - Explain how a tree chooses its **splits**
 - Explain how **bagging** and **boosting** fix a single tree
@@ -1101,7 +1101,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![arbre de decision](images/ml/illustrations/arbre-de-decision/portraits-travail--38-arbre-de-decision--43212a76937c.jpg)
 
-## 5.2 A decision tree
+## 5.1 A decision tree
 
 - A sequence of **yes/no questions** on the features
 - **Leaves** hold the prediction
@@ -1117,7 +1117,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![A single-colour and a mixed tray of calibration coupons](images/ml/illustrations/slide-artwork/82-impurity.jpg)
 
-## 5.3 Impurity
+## 5.2 Impurity
 
 - **Gini**: $G = 1 - \sum_k p_k^2$
 - **Entropy**: $H = -\sum_k p_k\log_2 p_k$
@@ -1130,7 +1130,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Three optical sorting trays showing the parent node and both child nodes](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
 
-## 5.4 Worked example: a Gini split
+## 5.2 Worked example: a Gini split
 
 - Node: 6 positive, 4 negative → $G = 0.48$
 - Left: 5 positive, 0 negative → $G = 0$
@@ -1146,7 +1146,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![controle de la profondeur](images/ml/illustrations/controle-de-la-profondeur/portraits-travail--40-controle-de-la-profondeur--fbd227d016af.jpg)
 
-## 5.5 A single tree overfits
+## 5.3 A single tree overfits
 
 - A deep tree **memorises** the training set
 - A small change in the data gives a very different tree
@@ -1162,7 +1162,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Naval telemetry observation cards sampled into several packs](images/ml/illustrations/slide-artwork/85-bagging.jpg)
 
-## 5.6 Bagging
+## 5.3 Bagging
 
 - Draw $B$ **bootstrap samples** (with replacement)
 - Train one deep tree on each
@@ -1176,7 +1176,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![random forest](images/ml/illustrations/random-forest/portraits-travail--41-random-forest--40028ddb3d9c.jpg)
 
-## 5.7 Random forest
+## 5.3 Random forest
 
 - Bagging + **random subset of features** at each split
 - Makes trees **less correlated**
@@ -1190,7 +1190,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Technician adjusting successive corrections on an optical bench](images/ml/illustrations/slide-artwork/87-boosting.jpg)
 
-## 5.8 Boosting
+## 5.3 Boosting
 
 - Build trees **one after another**
 - Each small tree corrects the **errors** so far
@@ -1207,7 +1207,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Independent imaging sensors above sequential corrective optics](images/ml/illustrations/slide-artwork/88-random-forest-vs-gradient-boosting.jpg)
 
-## 5.9 Random forest vs gradient boosting
+## 5.3 Random forest vs gradient boosting
 
 | | Random forest | Gradient boosting |
 |---|---|---|
@@ -1224,7 +1224,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Naval engineer shuffling one column of sensor observation cards](images/ml/illustrations/slide-artwork/89-feature-importance.jpg)
 
-## 5.10 Feature importance
+## 5.5 Feature importance
 
 - Default **impurity-based** importance is biased
 - Prefer **permutation importance** on held-out data
@@ -1236,7 +1236,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width accent-band -->
 
-## 5. Exercises
+## 5.6 Exercises
 
 📝 **5.1** **Titanic**: tree depth 3, unlimited tree, forest, boosting
 📝 **5.2** **California Housing**: Ridge, forest, boosting (RMSE)
@@ -1246,7 +1246,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width takeaway -->
 
-## [5] — Key Takeaways
+## 5.8 Key Takeaways
 
 - A single tree is readable and flexible but unstable
 - Bagging diverse trees reduces variance through averaging
@@ -1276,7 +1276,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width objectives -->
 
-## 6.1 Objectives
+## 6. Objectives
 
 - Explain **k-NN** and **SVM**, and their limits
 - **Tune** hyperparameters without leaking data
@@ -1288,7 +1288,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![k nearest neighbours](images/ml/illustrations/k-nearest-neighbours/deftech-v2--18-k-nearest-neighbours--c71d9c17db32.jpg)
 
-## 6.2 k-nearest neighbours
+## 6.1 k-nearest neighbours
 
 - Find the **$k$ most similar** training samples
 - They **vote** (or average)
@@ -1304,7 +1304,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![feature scaling](images/ml/illustrations/feature-scaling/deftech--05-feature-scaling--15b96bc12a86.jpg)
 
-## 6.3 Scaling is essential for k-NN
+## 6.4 Scaling is essential for k-NN
 
 - Wine: 13 measurements with ranges differing by about **1 000**
 - Raw features: accuracy about **0.7**
@@ -1320,7 +1320,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Spectral distances between stars at a research observatory](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
 
-## 6.4 The curse of dimensionality
+## 6.5 The curse of dimensionality
 
 - In high dimension, all points are **almost equally far**
 - "Nearest" loses its meaning
@@ -1332,7 +1332,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Support vectors on a propulsion test console](images/ml/illustrations/support-vector-machines/propulsion-support-vectors.jpg)
 
-## 6.5 Support vector machines
+## 6.2 Support vector machines
 
 - Choose the hyperplane with the **largest margin**
 - Only the **support vectors** matter
@@ -1348,7 +1348,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Soft margins compared in a launch control room](images/ml/illustrations/support-vector-machines/launch-control-soft-margin.jpg)
 
-## 6.6 Soft margin and the parameter C
+## 6.3 Soft margin and the parameter C
 
 - Real data is rarely separable
 - **Large C**: few violations tolerated, risk of overfitting
@@ -1362,7 +1362,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Optical projection of a nonlinear feature map](images/ml/illustrations/kernel-intuition/photonics-kernel.jpg)
 
-## 6.7 The kernel trick
+## 6.3 The kernel trick
 
 - Separate classes that are **not linearly separable**
 - Replace dot products by a **kernel**
@@ -1377,7 +1377,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Hyperparameter tuning controls and trial curves](images/ml/illustrations/slide-artwork/101-hyperparameter-tuning.jpg)
 
-## 6.8 Hyperparameter tuning
+## 6.6 Hyperparameter tuning
 
 | Strategy | When |
 |---|---|
@@ -1395,7 +1395,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Engineer comparing tabular telemetry, an acoustic trace and a thermal image](images/ml/illustrations/slide-artwork/102-which-model-first.jpg)
 
-## 6.9 Which model first?
+## 6.8 Which model first?
 
 | Situation | First choice |
 |---|---|
@@ -1408,7 +1408,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width accent-band -->
 
-## 6. Exercises
+## 6.6 Exercises
 
 📝 **6.1** In pairs, use **Wine** and **Titanic**
 📝 **6.2** Compare logistic regression, k-NN, SVM, forest and boosting
@@ -1419,7 +1419,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width takeaway -->
 
-## [6] — Key Takeaways
+## 6.8 Key Takeaways
 
 - No model family is universally best
 - Scale features for k-NN and SVM
@@ -1488,7 +1488,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width objectives -->
 
-## 7.1 Objectives
+## 7. Objectives
 
 - Explain **unsupervised learning** and why it is hard to evaluate
 - Run **k-means**, **DBSCAN**, **Gaussian mixtures**
@@ -1500,7 +1500,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![apprentissage non supervise](images/ml/illustrations/apprentissage-non-supervise/portraits-travail--44-apprentissage-non-supervise--1b683b68e25d.jpg)
 
-## 7.2 The clustering problem
+## 7.1 The clustering problem
 
 - Samples with **no labels**
 - Group them: **similar inside**, **different between** clusters
@@ -1516,7 +1516,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![k means](images/ml/illustrations/k-means/portraits-travail--45-k-means--380736ec2843.jpg)
 
-## 7.3 k-means
+## 7.2 k-means
 
 1. **Initialise** $k$ centroids
 2. **Assign** each sample to its nearest centroid
@@ -1533,7 +1533,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![k means](images/ml/illustrations/k-means/portraits-travail--45-k-means--380736ec2843.jpg)
 
-## 7.4 k-means: a worked example
+## 7.2 k-means: a worked example
 
 - Samples $\{1, 2, 3, 10, 11, 12\}$, $k = 2$
 - Centroids: **2** and **11**
@@ -1547,7 +1547,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![initialisation et stabilite](images/ml/illustrations/initialisation-et-stabilite/portraits-travail--46-initialisation-et-stabilite--7257b6b1ac16.jpg)
 
-## 7.5 k-means: guarantees and limits
+## 7.2 k-means: guarantees and limits
 
 - Never increases the inertia, always **stops**
 - But at a **local** minimum: run several times (`n_init`)
@@ -1563,7 +1563,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Scientific buoys arranged in three loose groups](images/ml/illustrations/slide-artwork/116-choosing-k.jpg)
 
-## 7.6 Choosing $k$
+## 7.3 Choosing $k$
 
 - **Elbow**: inertia always falls; look for the bend
 - **Silhouette**: $s = (b - a)/\max(a, b)$, from $-1$ to $1$
@@ -1577,7 +1577,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Wine](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
 
-## 7.7 Question: how many wine cultivars?
+## 7.4 Question: how many wine cultivars?
 
 - Wine: 178 wines, 13 measurements, **labels hidden**
 - Predict $k$, then compute the silhouette for $k = 2$ to $6$
@@ -1590,7 +1590,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Wine](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
 
-## 7.8 Comparing with known labels
+## 7.4 Comparing with known labels
 
 - **Adjusted Rand index (ARI)**: do two partitions agree on pairs of samples?
 - **1** = identical, about **0** = random
@@ -1603,7 +1603,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Two dense patches of bioluminescent plankton and isolated points](images/ml/illustrations/slide-artwork/119-dbscan.jpg)
 
-## 7.9 DBSCAN
+## 7.5 DBSCAN
 
 - Clusters = **dense regions** separated by sparse ones
 - Two hyperparameters: `eps` and `min_samples`
@@ -1619,7 +1619,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![unsupervised learning](images/ml/illustrations/unsupervised-learning/deftech--02-unsupervised-learning--e9a45322ecaf.jpg)
 
-## 7.10 Gaussian mixture models
+## 7.5 Gaussian mixture models
 
 - Data = a mix of **Gaussians**
 - Elliptical clusters of different sizes
@@ -1634,7 +1634,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![Three microstructure clusters outlined in amber](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-## 7.11 Which clustering algorithm?
+## 7.8 Which clustering algorithm?
 
 | | k-means | DBSCAN | GMM |
 |---|---|---|---|
@@ -1649,7 +1649,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width accent-band -->
 
-## 7. Exercises
+## 7.6 Exercises
 
 📝 **7.1** **Wine**: k-means with and without scaling, compare the ARI
 📝 **7.2** **Half-moons**: observe k-means fail, then tune DBSCAN's `eps`
@@ -1658,7 +1658,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width takeaway -->
 
-## [7] — Key Takeaways
+## 7.8 Key Takeaways
 
 - Clustering proposes structure rather than discovering a unique truth
 - Scale features before applying distance-based methods
@@ -1687,7 +1687,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: full-width objectives -->
 
-## 8.1 Objectives
+## 8. Objectives
 
 - Explain the **curse of dimensionality**
 - Apply **PCA** and read the explained variance
@@ -1700,7 +1700,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
 
-## 8.2 Why reduce dimension?
+## 8.1 Why reduce dimension?
 
 - Easier to **overfit** and to compute
 - Distances **lose meaning**
@@ -1713,7 +1713,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![pca](images/ml/illustrations/pca/portraits-navals--47-pca--ac4535889584.jpg)
 
-## 8.3 PCA: the idea
+## 8.2 PCA: the idea
 
 - Find the axes along which the data **varies most**
 - Keep the **first few**
@@ -1729,7 +1729,7 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
 
-## 8.4 PCA: a worked example
+## 8.3 PCA: a worked example
 
 $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
@@ -1746,7 +1746,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
 
-## 8.5 How many components?
+## 8.3 How many components?
 
 - Keep **90–95 %** of the cumulative explained variance
 - or look at the **elbow** of the scree plot
@@ -1760,7 +1760,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
 
-## 8.6 PCA: limits
+## 8.5 PCA: limits
 
 - **Linear** only
 - Components are **mixtures** of features: harder to read
@@ -1773,7 +1773,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![Wine](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
 
-## 8.7 Question: what will the PCA plot show?
+## 8.4 Question: what will the PCA plot show?
 
 - Wine, 13 features projected on **2 components**
 - Colour the points by **cultivar**
@@ -1788,7 +1788,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![Two low-dimensional views of clustered data with local neighbours highlighted](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
 
-## 8.8 t-SNE and UMAP
+## 8.5 t-SNE and UMAP
 
 - Keep **neighbours** close in 2D or 3D
 - Excellent to **look** at embeddings and clusters
@@ -1803,7 +1803,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![anomaly detection](images/ml/illustrations/anomaly-detection/deftech-v2--23-anomaly-detection--20c4c9e6cc7c.jpg)
 
-## 8.9 Anomaly detection
+## 8.3 Anomaly detection
 
 | Method | Principle |
 |---|---|
@@ -1821,7 +1821,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![Finance](images/ml/exemples/fraude-bancaire/slides--finance--8e977c0ceb06.jpg)
 
-## 8.10 Isolation Forest on card fraud
+## 8.4 Isolation Forest on card fraud
 
 - **FinBench `cf1`**, no labels given to the model
 - Do **frauds** get the highest scores?
@@ -1835,7 +1835,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: full-width accent-band -->
 
-## 8. Exercises
+## 8.6 Exercises
 
 📝 **8.1** **Wine**: PCA, cumulative variance, 2D plot by cultivar
 📝 **8.2** **FinBench `cf1`**: Isolation Forest vs LOF, top 100 scores
@@ -1844,7 +1844,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: full-width takeaway -->
 
-## [8] — Key Takeaways
+## 8.8 Key Takeaways
 
 - PCA compresses linearly while preserving as much variance as possible
 - Scaling matters for PCA and distance-based methods
@@ -1873,7 +1873,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: full-width objectives -->
 
-## 9.1 Objectives
+## 9. Objectives
 
 - Describe a **neuron** and a **multi-layer network**
 - Explain **backpropagation** and gradient descent
@@ -1886,7 +1886,7 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 ![neurone et activation](images/ml/illustrations/neurone-et-activation/portraits-travail--48-neurone-et-activation--9c57d907d551.jpg)
 
-## 9.2 From a linear model to a neuron
+## 9.1 From a linear model to a neuron
 
 $$a = \varphi\big(w^\top x + b\big)$$
 
@@ -1899,7 +1899,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![mlp](images/ml/illustrations/mlp/portraits-travail--49-mlp--33e5ec4e0474.jpg)
 
-## 9.3 Multi-layer perceptron
+## 9.1 Multi-layer perceptron
 
 - **Layers** of neurons, output of one = input of the next
 - $a^{(1)} = \varphi(W^{(1)}x + b^{(1)})$, then $a^{(2)} = \varphi(W^{(2)}a^{(1)} + b^{(2)})$
@@ -1914,7 +1914,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![Optical bench illustrating linear and nonlinear response curves](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
 
-## 9.4 Why non-linearity?
+## 9.2 Why non-linearity?
 
 - Stacked **linear** layers = **one** linear layer
 - The activation makes **curved**, complex functions possible
@@ -1930,7 +1930,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![Optical bench with a projected point and a displayed response curve](images/ml/illustrations/slide-artwork/144-activations-and-outputs.jpg)
 
-## 9.5 Activations and outputs
+## 9.2 Activations and outputs
 
 | Function | Use |
 |---|---|
@@ -1949,7 +1949,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![retropropagation](images/ml/illustrations/backpropagation/recadrages-verticaux--25-backpropagation--e7a1798de2d0.jpg)
 
-## 9.6 Training: backpropagation
+## 9.3 Training: backpropagation
 
 1. **Forward pass**: compute activations, then the loss
 2. **Backward pass**: propagate the error backwards, **chain rule**
@@ -1967,7 +1967,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![retropropagation](images/ml/illustrations/retropropagation/portraits-travail--50-retropropagation--2a1d4b7ef6d0.jpg)
 
-## 9.7 Backpropagation: one neuron by hand
+## 9.3 Backpropagation: one neuron by hand
 
 - $x = 2$, $w = 0.3$, target $y = 1$, $\hat y = 0.6$, $L = 0.16$
 - $\partial L/\partial w = 2(\hat y - y)\,x = -1.6$
@@ -1981,7 +1981,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![optimization](images/ml/illustrations/optimization/deftech--08-optimization--d29c449ea175.jpg)
 
-## 9.8 Optimisers
+## 9.3 Optimisers
 
 - **SGD**: basic mini-batch update
 - **Momentum**: smooths and speeds up
@@ -1996,7 +1996,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![early stopping](images/ml/illustrations/optimization/deftech-v2--08-optimization--819baeb52821.jpg)
 
-## 9.9 Training tricks
+## 9.5 Training tricks
 
 - **Initialisation** (He, Xavier)
 - **Batch normalisation**
@@ -2012,7 +2012,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![vanishing and exploding gradients](images/ml/illustrations/vanishing-and-exploding-gradients/deftech--26-vanishing-and-exploding-gradients--428a202004c7.jpg)
 
-## 9.10 Typical problems
+## 9.5 Typical problems
 
 - **Vanishing gradients**: ReLU, initialisation, normalisation
 - **Exploding gradients**: gradient clipping
@@ -2026,7 +2026,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![convolution](images/ml/illustrations/convolution/deftech--24-convolution--ef1e7394f37c.jpg)
 
-## 9.11 Convolutional networks
+## 9.2 Convolutional networks
 
 - Small **filters** slide over the image and detect local patterns
 - **Shared weights**: few parameters, same pattern anywhere
@@ -2042,7 +2042,7 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ![machine learning engineer](images/ml/illustrations/convolution/deftech-v2--24-convolution--92d5139c84ac.jpg)
 
-## 9.12 A network in PyTorch
+## 9.4 A network in PyTorch
 
 ```python
 loss = loss_fn(net(X_tr), y_tr)   # forward pass
@@ -2060,7 +2060,7 @@ opt.step()                        # gradient descent update
 
 ![decision trees](images/ml/illustrations/decision-trees/deftech--16-decision-trees--969967d242bc.jpg)
 
-## 9.13 Question: who wins on tabular data?
+## 9.7 Question: who wins on tabular data?
 
 - A neural network or gradient boosting on **California Housing**?
 
@@ -2070,7 +2070,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width accent-band -->
 
-## 9. Exercises
+## 9.6 Exercises
 
 📝 **9.1** Run one forward pass and one gradient update by hand
 📝 **9.2** Explain why stacked linear layers remain a linear model
@@ -2081,7 +2081,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width takeaway -->
 
-## [9] — Key Takeaways
+## 9.8 Key Takeaways
 
 - Neural networks stack linear maps and non-linear activations to learn features
 - Backpropagation computes the gradients used by gradient descent
@@ -2110,7 +2110,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width objectives -->
 
-## 10.1 Objectives
+## 10. Objectives
 
 - Explain what an **embedding** is
 - Reuse a **pre-trained** model
@@ -2154,7 +2154,7 @@ opt.step()                        # gradient descent update
 
 ![transfer learning](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
 
-## 10.4 Risks of transfer learning
+## 10.5 Risks of transfer learning
 
 - **Domain mismatch**
 - **Catastrophic forgetting** if fine-tuned too hard
@@ -2166,7 +2166,7 @@ opt.step()                        # gradient descent update
 
 ![machine learning engineer](images/generic/metiers/machine-learning-engineer/metiers--04-machine-learning-engineer--28b23eecc003.jpg)
 
-## 10.5 Where classical ML ends
+## 10.8 Where classical ML ends
 
 - **Foundation models**: pre-trained on huge corpora, covered in the GenAI course
 - They **do not replace** classical ML on small, structured data
@@ -2176,7 +2176,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width accent-band -->
 
-## 10. Exercises
+## 10.6 Exercises
 
 📝 **10.1** Compute and interpret two cosine similarities
 📝 **10.2** Choose a transfer strategy for 200 labelled images and no GPU
@@ -2186,7 +2186,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width takeaway -->
 
-## [10] — Key Takeaways
+## 10.8 Key Takeaways
 
 - Useful embeddings place similar objects near one another
 - Start with a frozen pre-trained model as a feature extractor
@@ -2215,7 +2215,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width objectives -->
 
-## 11.1 Objectives
+## 11. Objectives
 
 - **Explain** a model, globally and per prediction
 - Identify sources of **bias** and measure **fairness**
@@ -2228,7 +2228,7 @@ opt.step()                        # gradient descent update
 
 ![abstention](images/ml/illustrations/abstention/portraits-travail--57-abstention--03104b290586.jpg)
 
-## 11.2 A good score is not trust
+## 11.1 A good score is not trust
 
 - **Understanding**
 - **Fairness**
@@ -2244,7 +2244,7 @@ opt.step()                        # gradient descent update
 
 ![explainability](images/mlops/illustrations/explainability/deftech--29-explainability--62c6d814925e.jpg)
 
-## 11.3 Explaining a model
+## 11.2 Explaining a model
 
 | | Global | Local |
 |---|---|---|
@@ -2261,7 +2261,7 @@ opt.step()                        # gradient descent update
 
 ![importance par permutation](images/ml/illustrations/importance-par-permutation/portraits-travail--43-importance-par-permutation--cd405ca1bf6d.jpg)
 
-## 11.4 Permutation importance and SHAP
+## 11.2 Permutation importance and SHAP
 
 - **Permutation**: shuffle one feature on held-out data, measure the **score drop**
 - **SHAP**: each feature gets a **contribution**; they add up to prediction minus average
@@ -2274,7 +2274,7 @@ opt.step()                        # gradient descent update
 
 ![analyse d erreurs](images/ml/illustrations/analyse-d-erreurs/portraits-navals--53-analyse-d-erreurs--83ee03227b7e.jpg)
 
-## 11.5 Sources of bias
+## 11.3 Sources of bias
 
 - **Historical**: past decisions were discriminatory
 - **Representation**: a group is under-represented
@@ -2288,7 +2288,7 @@ opt.step()                        # gradient descent update
 
 ![equite et taux d erreur](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
 
-## 11.6 Fairness criteria
+## 11.3 Fairness criteria
 
 - **Demographic parity**: same rate of favourable decisions
 - **Equal opportunity**: same **recall**
@@ -2302,7 +2302,7 @@ opt.step()                        # gradient descent update
 
 ![equite et taux d erreur](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
 
-## 11.7 Worked example: a loan model
+## 11.3 Worked example: a loan model
 
 - Approves **60 %** of group A, **30 %** of group B
 - Demographic parity gap: **0.30**
@@ -2318,7 +2318,7 @@ opt.step()                        # gradient descent update
 
 ![equite et taux d erreur](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
 
-## 11.8 Debate: which criterion for Adult?
+## 11.4 Debate: which criterion for Adult?
 
 - **Adult Census**: income above 50 k$ as a "favourable decision"
 - Measure rate and recall for `sex` and `race`
@@ -2332,7 +2332,7 @@ opt.step()                        # gradient descent update
 
 ![robustness](images/mlops/illustrations/robustness/deftech--28-robustness--0ecf1c700d41.jpg)
 
-## 11.9 Robustness
+## 11.3 Robustness
 
 - **Distribution shift**: production differs from training
 - **Out-of-distribution** inputs: a classifier always answers
@@ -2347,7 +2347,7 @@ opt.step()                        # gradient descent update
 
 ![data contracts](images/mlops/illustrations/data-contracts/deftech--09-data-contracts--9771ece71dca.jpg)
 
-## 11.10 Privacy and regulation
+## 11.3 Privacy and regulation
 
 - Models can **leak** training data
 - Mitigations: data minimisation, access control, **differential privacy**
@@ -2362,7 +2362,7 @@ opt.step()                        # gradient descent update
 
 ![model card et limites](images/ml/illustrations/abstention/portraits-travail--57-abstention--03104b290586.jpg)
 
-## 11.11 Documenting a model
+## 11.3 Documenting a model
 
 - **Model card**: intended use, data, evaluation per group, limits
 - **Datasheet** for the dataset: origin, composition, known biases
@@ -2371,7 +2371,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width accent-band -->
 
-## 11. Exercises
+## 11.6 Exercises
 
 📝 **11.1** Diagnose a recall gap between demographic groups
 📝 **11.2** Explain why deleting a sensitive feature does not remove its proxies
@@ -2382,7 +2382,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width takeaway -->
 
-## [11] — Key Takeaways
+## 11.8 Key Takeaways
 
 - A good aggregate score is necessary but insufficient for trust
 - Explanations describe model use, not causal relations
@@ -2411,7 +2411,7 @@ opt.step()                        # gradient descent update
 
 <!-- _class: full-width objectives -->
 
-## 12.1 Objectives
+## 12. Objectives
 
 - Make an experiment **reproducible**
 - **Package** a pipeline and **serve** it
@@ -2441,7 +2441,7 @@ Record exactly:
 
 ![A sensor regression test detects a unit conversion error and blocks release](images/ml/illustrations/slide-artwork/183-code-quality.jpg)
 
-## 12.3 Code quality
+## 12.2 Code quality
 
 - Notebook for **exploration**, **modules** for the real code
 - **Tests** with `pytest`
@@ -2454,7 +2454,7 @@ Record exactly:
 
 ![handoff et tracabilite](images/ml/illustrations/handoff-et-tracabilite/portraits-travail--59-handoff-et-tracabilite--54bfec45b5c7.jpg)
 
-## 12.4 Package the whole pipeline
+## 12.3 Package the whole pipeline
 
 - Save **preprocessing + model**, not the model alone
 - Otherwise: **training–serving skew**
@@ -2468,7 +2468,7 @@ Record exactly:
 
 ![inference api](images/mlops/illustrations/inference-api/deftech--14-inference-api--4d67a4f587ce.jpg)
 
-## 12.5 Serve it behind an API
+## 12.4 Serve it behind an API
 
 ```python
 @app.post("/predict")
@@ -2488,7 +2488,7 @@ def predict(sample: Sample):
 
 ![observability](images/mlops/illustrations/observability/deftech--18-observability--033d47c84b69.jpg)
 
-## 12.6 Monitor in production
+## 12.3 Monitor in production
 
 - **Data**: distributions, missing values, drift
 - **Predictions**: output distribution, low confidence
@@ -2505,7 +2505,7 @@ def predict(sample: Sample):
 
 ![machine learning engineer](images/mlops/illustrations/cicdct-and-quality-gates/deftech--11-cicdct-and-quality-gates--0e310002b92a.jpg)
 
-## 12.7 What comes next
+## 12.1 What comes next
 
 - **Machine Learning Engineer course**: MLOps, CI/CD for ML, deployment, edge
 
@@ -2513,7 +2513,7 @@ def predict(sample: Sample):
 
 <!-- _class: full-width accent-band -->
 
-## 12. Exercises
+## 12.6 Exercises
 
 📝 **12.1** List what must be recorded to reproduce an experiment
 📝 **12.2** Explain training-serving skew and how a pipeline prevents it
@@ -2523,7 +2523,7 @@ def predict(sample: Sample):
 
 <!-- _class: full-width takeaway -->
 
-## [12] — Key Takeaways
+## 12.8 Key Takeaways
 
 - Version code, data, environment, seeds, hyperparameters and metrics
 - Package preprocessing and the model together to prevent training-serving skew
@@ -2569,7 +2569,7 @@ Your project must tell one coherent story:
 
 <!-- _class: full-width takeaway -->
 
-## 13.2 Project — definition of done
+## 13.3 Project — definition of done
 
 - A reproducible repository with environment and run instructions
 - One notebook or report for exploration; reusable code for the pipeline
@@ -2582,7 +2582,7 @@ Your project must tell one coherent story:
 
 <!-- _class: full-width takeaway -->
 
-## [13] — Key Takeaways
+## 13.8 Key Takeaways
 
 - Connect the problem, data, protocol, models, evidence and decision
 - Use a leakage-safe pipeline, a baseline and one validation protocol
