@@ -571,10 +571,11 @@ Where is the leak? What does it change?
 
 ## 2.6 Exercises
 
-📝 **2.1** Explore the data
-📝 **2.2** Handle missing ages
-📝 **2.3** Build the pipeline
-📝 **2.4** Compare with the baseline
+📝 **Exercise 2.1** — Audit a tiny table
+📝 **Exercise 2.2** — Impute and standardize by hand
+📝 **Exercise 2.3** — Diagnose four leaks
+📝 **Exercise 2.4** — Build and inspect the pipeline
+📝 **Exercise 2.5** — Choose the split from the claim
 
 ---
 
