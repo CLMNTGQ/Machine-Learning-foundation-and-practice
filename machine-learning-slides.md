@@ -403,22 +403,6 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 
 <!-- _class: concept image-right -->
 
-![variables a l inference](images/ml/illustrations/type/type1.png)
-
-## 2.3 Types of data
-
-| Kind | Example | Entry into a model |
-|---|---|---|
-| **Numerical** | Age | Directly |
-| **Categorical** | City | Encode as numbers |
-| **Ordinal** | Low / medium / high | Ordered integers |
-| **Text, images** | Reviews, photos | Embeddings (Section 10) |
-| **Time series** | Sensors | Split by time |
-
----
-
-<!-- _class: concept image-right -->
-
 ![Engineers reviewing a telemetry table, a missing interval and an outlier](images/ml/illustrations/slide-artwork/32-look-at-the-data-first.jpg)
 
 ## 2.2 Look at the data first
@@ -430,6 +414,22 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 - Impossible values? Balanced classes? Suspicious columns?
 
 > No modelling before exploration
+
+---
+
+<!-- _class: concept image-right -->
+
+![variables a l inference](images/ml/illustrations/type/type1.png)
+
+## 2.3 Types of data
+
+| Kind | Example | Entry into a model |
+|---|---|---|
+| **Numerical** | Age | Directly |
+| **Categorical** | City | Encode as numbers |
+| **Ordinal** | Low / medium / high | Ordered integers |
+| **Text, images** | Reviews, photos | Embeddings (Section 10) |
+| **Time series** | Sensors | Split by time |
 
 ---
 
@@ -519,21 +519,6 @@ Choose the split for the prediction task
 
 <!-- _class: concept image-right -->
 
-![fuite par pretraitement](images/ml/illustrations/fuite-par-pretraitement/portraits-spatiaux--18-fuite-par-pretraitement--4f96674fec99.jpg)
-
-## 2.5 Question: find the bug
-
-- A pipeline scales the data, **then** splits
-- The test score is surprisingly good
-
-Where is the leak? What does it change?
-
-> Fit preprocessing on the training data only.
-
----
-
-<!-- _class: concept image-right -->
-
 ![Aerospace engineer deriving features from orbital telemetry](images/ml/illustrations/slide-artwork/39-feature-engineering.jpg)
 
 ## 2.3 Feature engineering
@@ -564,6 +549,21 @@ model.score(X_test, y_test)
 - Compare with a **baseline** (`DummyClassifier`)
 
 ![Fit preprocessing on training rows and reuse it on validation rows](images/ml/schemas/preprocessing-pipeline/40-preprocessing-pipeline.png)
+
+---
+
+<!-- _class: concept image-right -->
+
+![fuite par pretraitement](images/ml/illustrations/fuite-par-pretraitement/portraits-spatiaux--18-fuite-par-pretraitement--4f96674fec99.jpg)
+
+## 2.5 Question: find the bug
+
+- A pipeline scales the data, **then** splits
+- The test score is surprisingly good
+
+Where is the leak? What does it change?
+
+> Fit preprocessing on the training data only.
 
 ---
 
@@ -840,6 +840,33 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 <!-- _class: concept image-right -->
 
+![cross validation](images/ml/illustrations/cross-validation/deftech--14-cross-validation--cb2b6a07d1b3.jpg)
+
+## 4.1 Validation strategies
+
+- **Hold-out**: one split, depends on luck
+- **k-fold CV**: train $k$ times, average the scores ($k = 5$ or $10$)
+- **Stratified**: keeps class proportions
+- **Group / time-series** split when rows are not independent
+
+![Diagram of cross validation](images/ml/schemas/cross-validation/deftech--14-cross-validation--b99c35e63905.png)
+
+---
+
+<!-- _class: concept image-right -->
+
+![Five folds with a different validation fold highlighted in each row](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
+
+## 4.1 Cross validation
+
+- **Cross validation** is a technique for estimating the **generalisation performance** of a model
+- Split your data into folds, train and validate on different splits, and report the mean and spread of performance metrics.
+- Use **stratified folds for imbalanced classes** to ensure each fold has a representative distribution.
+
+---
+
+<!-- _class: concept image-right -->
+
 ![sous et surajustement](images/ml/illustrations/sous-et-surajustement/portraits-travail--37-sous-et-surajustement--199df06da561.jpg)
 
 ## 4.2 Underfitting, good fit, overfitting
@@ -903,34 +930,6 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![cross validation](images/ml/illustrations/cross-validation/deftech--14-cross-validation--cb2b6a07d1b3.jpg)
-
-## 4.1 Validation strategies
-
-- **Hold-out**: one split, depends on luck
-- **k-fold CV**: train $k$ times, average the scores ($k = 5$ or $10$)
-- **Stratified**: keeps class proportions
-- **Group / time-series** split when rows are not independent
-
-![Diagram of cross validation](images/ml/schemas/cross-validation/deftech--14-cross-validation--b99c35e63905.png)
-
----
-
-<!-- _class: concept image-right -->
-
-![selection et test final](images/ml/illustrations/anomaly-detection/deftech--23-anomaly-detection--48095cdef8ec.jpg)
-
-## 4.5 The golden rule
-
-**The test set is used once, at the very end.**
-
-- Tune on validation or cross-validation
-- If you tune on the test set, its score is **no longer honest**
-
----
-
-<!-- _class: concept image-right -->
-
 ![linear regression residuals](images/ml/illustrations/regression-lineaire-et-residus/portraits-travail--20-regression-lineaire-et-residus--8aca964b9cfb.jpg)
 
 ## 4.3 Regression metrics
@@ -973,20 +972,6 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 ![Among 1,000 patients the model identifies 40 of 60 cases; always predicting healthy identifies none](images/ml/schemas/accuracy-and-recall/70-accuracy-and-recall.png)
 
 > Accuracy hides the problem
-
----
-
-<!-- _class: concept image-right -->
-
-![Finance](images/ml/exemples/fraude-bancaire/slides--finance--8e977c0ceb06.jpg)
-
-## 4.4 Vote: is 99 % accuracy good?
-
-- Fraud detection: **0.67 %** of transactions are fraud
-- A model never flags fraud
-- Its accuracy?
-
-> About **99 %**, and it is useless
 
 ---
 
@@ -1037,13 +1022,28 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![Five folds with a different validation fold highlighted in each row](images/ml/illustrations/slide-artwork/75-cross-validation.jpg)
+![Finance](images/ml/exemples/fraude-bancaire/slides--finance--8e977c0ceb06.jpg)
 
-## 4.1 Cross validation
+## 4.4 Vote: is 99 % accuracy good?
 
-- **Cross validation** is a technique for estimating the **generalisation performance** of a model
-- Split your data into folds, train and validate on different splits, and report the mean and spread of performance metrics.
-- Use **stratified folds for imbalanced classes** to ensure each fold has a representative distribution.
+- Fraud detection: **0.67 %** of transactions are fraud
+- A model never flags fraud
+- Its accuracy?
+
+> About **99 %**, and it is useless
+
+---
+
+<!-- _class: concept image-right -->
+
+![selection et test final](images/ml/illustrations/anomaly-detection/deftech--23-anomaly-detection--48095cdef8ec.jpg)
+
+## 4.5 The golden rule
+
+**The test set is used once, at the very end.**
+
+- Tune on validation or cross-validation
+- If you tune on the test set, its score is **no longer honest**
 
 ---
 
@@ -1302,34 +1302,6 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
-![feature scaling](images/ml/illustrations/feature-scaling/deftech--05-feature-scaling--15b96bc12a86.jpg)
-
-## 6.4 Scaling is essential for k-NN
-
-- Wine: 13 measurements with ranges differing by about **1 000**
-- Raw features: accuracy about **0.7**
-- Scaled features: accuracy about **0.95**
-
-![standardization and distance](images/ml/schemas/standardization-and-distance/serie-2--01-standardization-and-distance--b9a9851568e3.png)
-
-> Distances are dominated by large-scale features
-
----
-
-<!-- _class: concept image-right -->
-
-![Spectral distances between stars at a research observatory](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
-
-## 6.5 The curse of dimensionality
-
-- In high dimension, all points are **almost equally far**
-- "Nearest" loses its meaning
-- k-NN works best with **few features**
-
----
-
-<!-- _class: concept image-right -->
-
 ![Support vectors on a propulsion test console](images/ml/illustrations/support-vector-machines/propulsion-support-vectors.jpg)
 
 ## 6.2 Support vector machines
@@ -1375,6 +1347,34 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 <!-- _class: concept image-right -->
 
+![feature scaling](images/ml/illustrations/feature-scaling/deftech--05-feature-scaling--15b96bc12a86.jpg)
+
+## 6.4 Scaling is essential for k-NN
+
+- Wine: 13 measurements with ranges differing by about **1 000**
+- Raw features: accuracy about **0.7**
+- Scaled features: accuracy about **0.95**
+
+![standardization and distance](images/ml/schemas/standardization-and-distance/serie-2--01-standardization-and-distance--b9a9851568e3.png)
+
+> Distances are dominated by large-scale features
+
+---
+
+<!-- _class: concept image-right -->
+
+![Spectral distances between stars at a research observatory](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+
+## 6.5 The curse of dimensionality
+
+- In high dimension, all points are **almost equally far**
+- "Nearest" loses its meaning
+- k-NN works best with **few features**
+
+---
+
+<!-- _class: concept image-right -->
+
 ![Hyperparameter tuning controls and trial curves](images/ml/illustrations/slide-artwork/101-hyperparameter-tuning.jpg)
 
 ## 6.6 Hyperparameter tuning
@@ -1391,6 +1391,17 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
+<!-- _class: full-width accent-band -->
+
+## 6.6 Exercises
+
+📝 **6.1** In pairs, use **Wine** and **Titanic**
+📝 **6.2** Compare logistic regression, k-NN, SVM, forest and boosting
+📝 **6.3** Compare **with and without** scaling
+📝 **6.4** Post your **scores** on the shared board
+
+---
+
 <!-- _class: concept image-right -->
 
 ![Engineer comparing tabular telemetry, an acoustic trace and a thermal image](images/ml/illustrations/slide-artwork/102-which-model-first.jpg)
@@ -1403,17 +1414,6 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 | Tabular, best accuracy | Gradient boosting, random forest |
 | Small data, high dimension | SVM (RBF), regularised linear |
 | Images, text, audio | Neural networks, pre-trained |
-
----
-
-<!-- _class: full-width accent-band -->
-
-## 6.6 Exercises
-
-📝 **6.1** In pairs, use **Wine** and **Titanic**
-📝 **6.2** Compare logistic regression, k-NN, SVM, forest and boosting
-📝 **6.3** Compare **with and without** scaling
-📝 **6.4** Post your **scores** on the shared board
 
 ---
 
@@ -1630,6 +1630,15 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ---
 
+<!-- _class: full-width accent-band -->
+
+## 7.6 Exercises
+
+📝 **7.1** **Wine**: k-means with and without scaling, compare the ARI
+📝 **7.2** **Half-moons**: observe k-means fail, then tune DBSCAN's `eps`
+
+---
+
 <!-- _class: concept image-right -->
 
 ![Three microstructure clusters outlined in amber](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
@@ -1644,15 +1653,6 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 | **Output** | Hard labels | Labels + noise | Probabilities |
 
 ![Centroids, density clusters with noise, and Gaussian mixture components](images/ml/schemas/clustering-algorithms/121-clustering-algorithms.png)
-
----
-
-<!-- _class: full-width accent-band -->
-
-## 7.6 Exercises
-
-📝 **7.1** **Wine**: k-means with and without scaling, compare the ARI
-📝 **7.2** **Half-moons**: observe k-means fail, then tune DBSCAN's `eps`
 
 ---
 
@@ -1758,14 +1758,19 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: concept image-right -->
 
-![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
+![anomaly detection](images/ml/illustrations/anomaly-detection/deftech-v2--23-anomaly-detection--20c4c9e6cc7c.jpg)
 
-## 8.5 PCA: limits
+## 8.3 Anomaly detection
 
-- **Linear** only
-- Components are **mixtures** of features: harder to read
-- Sensitive to **scaling**
-- Variance is not always what **matters** for a task
+| Method | Principle |
+|---|---|
+| **Statistical** | Far from the mean, $\lvert z\rvert > 3$ |
+| **Isolation Forest** | Anomalies are isolated in **few splits** |
+| **LOF** | Lower density than neighbours |
+| **One-class SVM** | Boundary around "normal" |
+| **Autoencoder** | Large reconstruction error |
+
+![Diagram of anomaly detection](images/ml/schemas/anomaly-detection/deftech--23-anomaly-detection--1c85bf78cb3d.png)
 
 ---
 
@@ -1786,39 +1791,6 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 <!-- _class: concept image-right -->
 
-![Two low-dimensional views of clustered data with local neighbours highlighted](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
-
-## 8.5 t-SNE and UMAP
-
-- Keep **neighbours** close in 2D or 3D
-- Excellent to **look** at embeddings and clusters
-- Distances between clusters and cluster sizes are **not meaningful**
-- Depends on **hyperparameters** and the **seed**
-
-> Use t-SNE and UMAP to explore, not to prove.
-
----
-
-<!-- _class: concept image-right -->
-
-![anomaly detection](images/ml/illustrations/anomaly-detection/deftech-v2--23-anomaly-detection--20c4c9e6cc7c.jpg)
-
-## 8.3 Anomaly detection
-
-| Method | Principle |
-|---|---|
-| **Statistical** | Far from the mean, $\lvert z\rvert > 3$ |
-| **Isolation Forest** | Anomalies are isolated in **few splits** |
-| **LOF** | Lower density than neighbours |
-| **One-class SVM** | Boundary around "normal" |
-| **Autoencoder** | Large reconstruction error |
-
-![Diagram of anomaly detection](images/ml/schemas/anomaly-detection/deftech--23-anomaly-detection--1c85bf78cb3d.png)
-
----
-
-<!-- _class: concept image-right -->
-
 ![Finance](images/ml/exemples/fraude-bancaire/slides--finance--8e977c0ceb06.jpg)
 
 ## 8.4 Isolation Forest on card fraud
@@ -1830,6 +1802,34 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 
 > Evaluation is hard: involve domain experts
+
+---
+
+<!-- _class: concept image-right -->
+
+![pca](images/ml/illustrations/pca/deftech--22-pca--5f59256ee7af.jpg)
+
+## 8.5 PCA: limits
+
+- **Linear** only
+- Components are **mixtures** of features: harder to read
+- Sensitive to **scaling**
+- Variance is not always what **matters** for a task
+
+---
+
+<!-- _class: concept image-right -->
+
+![Two low-dimensional views of clustered data with local neighbours highlighted](images/ml/illustrations/slide-artwork/133-tsne-umap.jpg)
+
+## 8.5 t-SNE and UMAP
+
+- Keep **neighbours** close in 2D or 3D
+- Excellent to **look** at embeddings and clusters
+- Distances between clusters and cluster sizes are **not meaningful**
+- Depends on **hyperparameters** and the **seed**
+
+> Use t-SNE and UMAP to explore, not to prove.
 
 ---
 
@@ -1947,6 +1947,22 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 <!-- _class: concept image-right -->
 
+![convolution](images/ml/illustrations/convolution/deftech--24-convolution--ef1e7394f37c.jpg)
+
+## 9.2 Convolutional networks
+
+- Small **filters** slide over the image and detect local patterns
+- **Shared weights**: few parameters, same pattern anywhere
+- **Pooling** shrinks the size
+- Output size: $\lfloor (n + 2p - k)/s \rfloor + 1$
+
+![convolution 3x3](images/ml/schemas/convolution-3x3/serie-2--08-convolution-3x3--5f9b51812acb.png)
+
+>One output cell is a weighted sum of one input patch.
+---
+
+<!-- _class: concept image-right -->
+
 ![retropropagation](images/ml/illustrations/backpropagation/recadrages-verticaux--25-backpropagation--e7a1798de2d0.jpg)
 
 ## 9.3 Training: backpropagation
@@ -1994,6 +2010,24 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 <!-- _class: concept image-right -->
 
+![machine learning engineer](images/ml/illustrations/convolution/deftech-v2--24-convolution--92d5139c84ac.jpg)
+
+## 9.4 A network in PyTorch
+
+```python
+loss = loss_fn(net(X_tr), y_tr)   # forward pass
+opt.zero_grad()
+loss.backward()                   # backward pass
+opt.step()                        # gradient descent update
+```
+
+- **California Housing**: MLP for regression
+- Compare with **gradient boosting**
+
+---
+
+<!-- _class: concept image-right -->
+
 ![early stopping](images/ml/illustrations/optimization/deftech-v2--08-optimization--819baeb52821.jpg)
 
 ## 9.5 Training tricks
@@ -2022,37 +2056,14 @@ $$a = \varphi\big(w^\top x + b\big)$$
 
 ---
 
-<!-- _class: concept image-right -->
+<!-- _class: full-width accent-band -->
 
-![convolution](images/ml/illustrations/convolution/deftech--24-convolution--ef1e7394f37c.jpg)
+## 9.6 Exercises
 
-## 9.2 Convolutional networks
-
-- Small **filters** slide over the image and detect local patterns
-- **Shared weights**: few parameters, same pattern anywhere
-- **Pooling** shrinks the size
-- Output size: $\lfloor (n + 2p - k)/s \rfloor + 1$
-
-![convolution 3x3](images/ml/schemas/convolution-3x3/serie-2--08-convolution-3x3--5f9b51812acb.png)
-
->One output cell is a weighted sum of one input patch.
----
-
-<!-- _class: concept image-right -->
-
-![machine learning engineer](images/ml/illustrations/convolution/deftech-v2--24-convolution--92d5139c84ac.jpg)
-
-## 9.4 A network in PyTorch
-
-```python
-loss = loss_fn(net(X_tr), y_tr)   # forward pass
-opt.zero_grad()
-loss.backward()                   # backward pass
-opt.step()                        # gradient descent update
-```
-
-- **California Housing**: MLP for regression
-- Compare with **gradient boosting**
+📝 **9.1** Run one forward pass and one gradient update by hand
+📝 **9.2** Explain why stacked linear layers remain a linear model
+📝 **9.3** Compute convolution output sizes for two strides
+📝 **9.4** Add dropout, plot train and validation RMSE, then compare with boosting
 
 ---
 
@@ -2065,17 +2076,6 @@ opt.step()                        # gradient descent update
 - A neural network or gradient boosting on **California Housing**?
 
 > Often a well-tuned tree ensemble, with much less tuning
-
----
-
-<!-- _class: full-width accent-band -->
-
-## 9.6 Exercises
-
-📝 **9.1** Run one forward pass and one gradient update by hand
-📝 **9.2** Explain why stacked linear layers remain a linear model
-📝 **9.3** Compute convolution output sizes for two strides
-📝 **9.4** Add dropout, plot train and validation RMSE, then compare with boosting
 
 ---
 
@@ -2162,6 +2162,16 @@ opt.step()                        # gradient descent update
 
 ---
 
+<!-- _class: full-width accent-band -->
+
+## 10.6 Exercises
+
+📝 **10.1** Compute and interpret two cosine similarities
+📝 **10.2** Choose a transfer strategy for 200 labelled images and no GPU
+📝 **10.3** Extend the embedding example, cross-validate and inspect errors
+
+---
+
 <!-- _class: concept image-right -->
 
 ![machine learning engineer](images/generic/metiers/machine-learning-engineer/metiers--04-machine-learning-engineer--28b23eecc003.jpg)
@@ -2171,16 +2181,6 @@ opt.step()                        # gradient descent update
 - **Foundation models**: pre-trained on huge corpora, covered in the GenAI course
 - They **do not replace** classical ML on small, structured data
 - Use the **simplest approach** that meets the requirement, and **measure**
-
----
-
-<!-- _class: full-width accent-band -->
-
-## 10.6 Exercises
-
-📝 **10.1** Compute and interpret two cosine similarities
-📝 **10.2** Choose a transfer strategy for 200 labelled images and no GPU
-📝 **10.3** Extend the embedding example, cross-validate and inspect errors
 
 ---
 
@@ -2316,20 +2316,6 @@ opt.step()                        # gradient descent update
 
 <!-- _class: concept image-right -->
 
-![equite et taux d erreur](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
-
-## 11.4 Debate: which criterion for Adult?
-
-- **Adult Census**: income above 50 k$ as a "favourable decision"
-- Measure rate and recall for `sex` and `race`
-- Remove `sex`: does the gap close? Which **proxies** remain?
-
-> No single right answer
-
----
-
-<!-- _class: concept image-right -->
-
 ![robustness](images/mlops/illustrations/robustness/deftech--28-robustness--0ecf1c700d41.jpg)
 
 ## 11.3 Robustness
@@ -2366,6 +2352,20 @@ opt.step()                        # gradient descent update
 
 - **Model card**: intended use, data, evaluation per group, limits
 - **Datasheet** for the dataset: origin, composition, known biases
+
+---
+
+<!-- _class: concept image-right -->
+
+![equite et taux d erreur](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+
+## 11.4 Debate: which criterion for Adult?
+
+- **Adult Census**: income above 50 k$ as a "favourable decision"
+- Measure rate and recall for `sex` and `race`
+- Remove `sex`: does the gap close? Which **proxies** remain?
+
+> No single right answer
 
 ---
 
@@ -2466,26 +2466,6 @@ Record exactly:
 
 <!-- _class: concept image-right -->
 
-![inference api](images/mlops/illustrations/inference-api/deftech--14-inference-api--4d67a4f587ce.jpg)
-
-## 12.4 Serve it behind an API
-
-```python
-@app.post("/predict")
-def predict(sample: Sample):
-    row = pd.DataFrame([sample.features])[art["columns"]]
-    return {"probability": float(...)}
-```
-
-- **FastAPI**, one endpoint
-- Return the **model version**
-
-![Diagram of inference api](images/mlops/schemas/inference-api/deftech--14-inference-api--62aeac16e83a.png)
-
----
-
-<!-- _class: concept image-right -->
-
 ![observability](images/mlops/illustrations/observability/deftech--18-observability--033d47c84b69.jpg)
 
 ## 12.3 Monitor in production
@@ -2503,11 +2483,21 @@ def predict(sample: Sample):
 
 <!-- _class: concept image-right -->
 
-![machine learning engineer](images/mlops/illustrations/cicdct-and-quality-gates/deftech--11-cicdct-and-quality-gates--0e310002b92a.jpg)
+![inference api](images/mlops/illustrations/inference-api/deftech--14-inference-api--4d67a4f587ce.jpg)
 
-## 12.1 What comes next
+## 12.4 Serve it behind an API
 
-- **Machine Learning Engineer course**: MLOps, CI/CD for ML, deployment, edge
+```python
+@app.post("/predict")
+def predict(sample: Sample):
+    row = pd.DataFrame([sample.features])[art["columns"]]
+    return {"probability": float(...)}
+```
+
+- **FastAPI**, one endpoint
+- Return the **model version**
+
+![Diagram of inference api](images/mlops/schemas/inference-api/deftech--14-inference-api--62aeac16e83a.png)
 
 ---
 
@@ -2529,6 +2519,16 @@ def predict(sample: Sample):
 - Package preprocessing and the model together to prevent training-serving skew
 - Monitor data, predictions, performance and service health
 - Plan retraining and rollback before deployment
+
+---
+
+<!-- _class: concept image-right -->
+
+![machine learning engineer](images/mlops/illustrations/cicdct-and-quality-gates/deftech--11-cicdct-and-quality-gates--0e310002b92a.jpg)
+
+## 12. What comes next
+
+- **Machine Learning Engineer course**: MLOps, CI/CD for ML, deployment, edge
 
 ---
 
