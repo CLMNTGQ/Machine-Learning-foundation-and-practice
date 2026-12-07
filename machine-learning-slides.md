@@ -236,18 +236,17 @@ By the end of the course you can:
 
 ---
 
-<!-- _class: concept image-right -->
-
-![apprentissage supervise](images/ml/illustrations/mitchell/mitchell2.jpg)
+<!-- _class: full-width -->
 
 ## 1.3 A precise definition (Mitchell, 1997)
 
-A program **learns** from experience **E** on a task **T** with performance **P** if its P at T improves with E.
+A program **learns** from experience **E** on a task **T** if its performance, measured by **P**, improves with **E**.
 
-- **Spam filter**
-- T: classify an email
-- E: emails already labelled
-- P: share correctly classified on **new** emails
+| | **Titanic · Classification** | **California Housing · Regression** |
+|---|---|---|
+| **T · Task** | Predict whether a passenger survived | Predict a district’s median house value |
+| **E · Experience** | Passenger records with known outcomes | District records with known median house values |
+| **P · Performance measure** | Percentage correct on held-out passengers | Mean absolute error on held-out districts |
 
 ---
 

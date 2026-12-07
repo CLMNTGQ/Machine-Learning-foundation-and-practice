@@ -160,11 +160,34 @@ For Titanic survival prediction:
 - **E** is the historical table of passengers and outcomes;
 - **P** could initially be accuracy on held-out passengers, supplemented by class-specific errors.
 
+For California Housing:
+
+- **T** is to predict the median house value in a district;
+- **E** is a set of district records with known median house values;
+- **P** can be mean absolute error on held-out districts.
+
 The phrase “held-out” means deliberately excluded from fitting and reserved for evaluation. Chapter 2 explains how to construct such sets safely, and Chapter 4 explains how to choose performance measures.
 
 > **Stop and think.** Why is “build a good Titanic model” not a complete T/E/P statement?
 >
 > **Answer.** “Good” does not define a measure, the available experience is unspecified, and the exact output task is ambiguous. A learning claim becomes testable only when T, E, and P are explicit.
+
+### Common machine learning tasks
+
+In Mitchell’s definition, **T** describes what the system is expected to do. To identify the task, start by asking what output you need.
+
+| Task type | Expected output | Example from the course |
+|---|---|---|
+| **Binary classification** | One of two classes | **Titanic:** predict whether a passenger survived. |
+| **Multiclass classification** | One of three or more classes | **Wine Recognition:** predict which of three cultivars a wine sample comes from using its chemical measurements. |
+| **Regression** | A numerical value | **California Housing:** predict the median house value in a district. |
+| **Clustering** | A group assignment based on similarities in the data | **Wine Recognition:** group wines with similar chemical profiles without using the cultivar labels. |
+| **Dimensionality reduction** | A representation with fewer dimensions | **Wine Recognition:** use PCA to represent each wine with two coordinates for visualization. |
+| **Anomaly detection** | An anomaly score or a flag for an unusual observation | **FinBench `cf1`:** flag unusual account profiles for fraud review. |
+
+> **Stop and think.** You have the same chemical measurements for every wine. What task are you solving if you want to predict the cultivar, discover groups, or plot each wine using two coordinates? What changes in **T** each time?
+>
+> **Answer.** Predicting the cultivar is multiclass classification and returns one of three known labels. Discovering groups is clustering and returns a group assignment based on similarity. Plotting each wine in two dimensions uses dimensionality reduction and returns two numerical coordinates.
 
 ### Essential vocabulary
 
