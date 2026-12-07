@@ -33,6 +33,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Overview', slug: '' },
         { label: 'Full course', slug: 'course' },
+        { label: 'Hands-on Labs', slug: 'labs' },
         { label: 'Presentation', link: 'https://clmntgq.github.io/Machine-Learning-foundation-and-practice/machine-learning.html' },
       ],
     }),

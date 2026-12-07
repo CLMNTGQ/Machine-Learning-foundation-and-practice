@@ -5,4 +5,5 @@ title: "Machine Learning: Foundations and Practice"
 A hands-on introduction to machine learning for engineering students. Start by framing a problem and preparing data, then train, compare, and evaluate models on examples such as Titanic survival and California housing prices.
 
 - [Read the full course](./course/)
+- [Start the hands-on labs](./labs/)
 - [Open the presentation](./machine-learning.html)
