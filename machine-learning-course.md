@@ -493,6 +493,8 @@ Customer ID may enable memorization. `closed_after_default` appears to be known 
 
 </details>
 
+[Open Lab 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-1--beat-a-hand-written-rule--25-min)
+
 ## 1.7 Project Checkpoint
 
 > **To be adapted.** The official project theme, dataset, deliverables, milestones, and grading rubric will be supplied by the lecturer. This checkpoint is generic and must be revised when those instructions arrive.
@@ -992,6 +994,8 @@ Future demand requires a chronological split. New-patient prediction requires a 
 
 </details>
 
+[Open Lab 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-2--catch-a-leak--35-min)
+
 ## 2.7 Project Checkpoint: Data and Split Contract
 
 > **To be adapted.** Replace this generic checkpoint when the lecturer provides the official project dataset, milestones, and grading rubric.
@@ -1445,6 +1449,8 @@ Expected output:
 1 w=0.60 loss=5.7600
 2 w=1.08 loss=3.6864
 ```
+
+[Open Lab 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-3--train-a-linear-baseline--40-min)
 
 ## 3.7 Project Checkpoint: The Linear Baseline
 
@@ -1956,6 +1962,8 @@ Global scaling leaks fold information. Oversampling before splitting contaminate
 A corrected protocol freezes the target, eligible rows, revision, group/time-aware split, primary and secondary metrics, candidate space, seed, and tie rule. It runs complete pipelines on identical development folds, places resampling inside training folds, retains natural validation prevalence, saves all fold predictions, chooses a threshold from declared cost or capacity, reports all attempts and fold spread, freezes the winner, and evaluates the untouched test exactly once.
 
 </details>
+
+[Open Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min)
 
 ## 4.7 Project Checkpoint: Freeze the Evaluation Protocol
 
@@ -2472,6 +2480,8 @@ Pseudo-residuals are target minus current prediction: `[2,-1,5]`. The scaled tre
 Protect the test set before any choice. Compare the linear baseline, controlled tree, forest, and boosting pipeline on identical development folds chosen for the intended rows, groups, or future periods; fit all preprocessing inside folds and report fold-level primary and secondary metrics with spread. Bound and record each hyperparameter search, seed stochastic estimators, measure fit and inference time on the same hardware, and give boosting a predeclared learning-rate/tree-count range with stopping based only on development evidence. Compute permutation importance on held-out development predictions, retain impurity importance only as a clearly labelled training diagnostic, and state that neither establishes causality and correlated features can mask one another. Select by the frozen metric, uncertainty, runtime, interpretability, and maintenance constraints, then evaluate the frozen winner once on the untouched test and report rejected candidates.
 
 </details>
+
+[Open Lab 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-5--compare-a-tree-a-forest-and-boosting--35-min)
 
 ## 5.7 Project Checkpoint: Test Nonlinear Models
 
@@ -3023,6 +3033,8 @@ Lock the final test and rebuild all reported development results. Use folds appr
 
 </details>
 
+[Open Lab 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-6--run-a-fair-model-tournament--40-min)
+
 ### Generic project scenario
 
 A maintenance team predicts whether an industrial pump will fail within seven days. The unit is one pump at a Monday decision cutoff, repeated readings from a pump remain grouped, and chronological folds estimate later weeks. Median imputation and scaling are fitted within each training fold; the team compares a regularized logistic baseline, k-NN, RBF SVM, forest, and boosting under the same average-precision metric and weekly inspection capacity. k-NN is rejected despite a competitive score because inference requires distributing sensitive history and its latency exceeds the edge budget; RBF SVM is rejected because fit time grows sharply; the forest and logistic model are statistically close, so the frozen tie rule selects logistic regression for compactness and easier monitoring. The latest protected month remains unopened until that decision, threshold, and report template are signed.
@@ -3395,6 +3407,8 @@ DBSCAN is a sensible first experiment because density connectivity can follow cu
 Return to the original feature space, document the unit of observation and why every feature and scaling choice represents relevant similarity, and separate visualization from clustering evidence. Record all attempted settings; compare internal diagnostics, stability across seeds/resamples/time, cluster sizes, and plausible alternatives such as DBSCAN or a GMM. Have domain and ethics reviewers test whether any grouping supports a specific permissible action and whether protected or proxy features create harm. The defensible conclusion is “this specified procedure produced six candidate operational segments requiring validation,” not “we discovered six personality types.”
 
 </details>
+
+[Open Lab 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-7--decide-whether-groups-are-useful--35-min)
 
 ## 7.7 Project Checkpoint: An Optional Unsupervised View
 
@@ -3881,6 +3895,8 @@ Prevalence and the no-skill AP reference are $134/20{,}000=0.0067$; a finite ran
 The fit set may be contaminated, preprocessing and model fitting crossed the test boundary, labels directly selected architecture and threshold, deletion confuses unusual with erroneous, and accuracy is uninformative at low prevalence. Define the intended reference population and action; form chronology- and entity-safe fit, development, and untouched evaluation sets; fit every transformation and autoencoder only on fit rows; select architecture and review capacity on development evidence; and report prevalence, AP, precision-recall behavior, top-$K$ yield, reconstruction-error stability, and subgroup/time slices once on evaluation. Investigate alerts against source records and sample non-alerts. A defensible conclusion is “this frozen detector prioritizes cases for review under the stated representation,” not “it identifies corrupt or fraudulent rows automatically.”
 
 </details>
+
+[Open Lab 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-8--build-an-anomaly-review-queue--40-min)
 
 ## 8.7 Project Checkpoint: Compression or Anomaly Review
 
@@ -4395,6 +4411,8 @@ Global scaling leaks held-out distribution information; fit the scaler on traini
 
 </details>
 
+[Open Lab 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-9--debug-a-network-that-plateaus--40-min)
+
 ## 9.7 Project Checkpoint: Is a Neural Network Justified?
 
 > **To be adapted.** Replace this checkpoint when the lecturer provides the official project theme, dataset, constraints, deliverables, milestones, and grading rubric. A neural network is an optional candidate, not a required display of complexity, and it must use the project's protected evaluation protocol.
@@ -4793,6 +4811,8 @@ The infrared result is evidence of sensor and source-domain mismatch, while perf
 The claim does not identify the encoder, version, input fields, training objective, threshold evidence, or whether zero and missing inputs are handled. Cosine proximity is model geometry, not verified skill equivalence; the source model may inherit bias, protected attributes may be encoded through proxies, and equal treatment under one score can still produce invalid decisions. A defensible statement is: “Under encoder version X and declared preprocessing, these represented inputs are close by cosine; we must separately validate job-relevant outcomes, subgroup errors, uncertainty, lawful use, and a human review process before using that proximity in a decision.”
 
 </details>
+
+[Open Lab 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-10--test-whether-a-representation-transfers--45-min)
 
 ## 10.7 Project Checkpoint: Decide Whether Transfer Helps
 
@@ -5239,6 +5259,8 @@ Freeze a spring reference window and compare winter schema, temperature, missing
 Removing race does not remove proxies, labels, or representation bias; 91% needs a relevant denominator, baseline, uncertainty, slices, costs, and shift tests; deleting names does not prevent linkage, memorization, logs, or unauthorized access; and SHAP allocations depend on a baseline and assumptions and are not causal or automatically understandable. Minimum evidence includes intended/prohibited use, data provenance and datasheet, untouched evaluation and group counts, criterion justification, calibration, realistic shift/OOD and degraded-input tests, explanation additivity/stability and limits, privacy threat and access review, owners, monitoring, appeal, rollback, and a versioned model card. A defensible replacement is: “For this declared use and evaluation population, version X meets specified performance thresholds; identified disparity, robustness, privacy, and explanation limits remain subject to the documented controls and review.”
 
 </details>
+
+[Open Lab 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-11--audit-the-model-across-groups--40-min)
 
 ## 11.7 Project Checkpoint: Build the Trust Case
 
@@ -5757,6 +5779,8 @@ The observed failure is operational and coincides with release; the offline gain
 
 </details>
 
+[Open Lab 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-12--turn-the-model-into-a-local-service--45-min)
+
 ## 12.7 Project Checkpoint: Prepare the Handoff
 
 > **To be adapted.** Replace this checkpoint when the lecturer provides the official project theme, dataset, deployment mode, constraints, deliverables, milestones, and grading rubric. If the project does not require an online API, use a validated batch interface instead; do not expose a service merely to satisfy this chapter.
@@ -6237,6 +6261,8 @@ Request true-positive and false-negative counts, total slice sizes, label preval
 Add authorized data-source and immutable-version instructions, schema and split records, a reviewed environment lock, versioned configuration and seeds, reusable pipeline and evaluation modules, a clean entry command, generated metric and prediction artifacts, expected tolerances, and a README that works without hidden state. Link the reported boosted model to its exact code, data, preprocessing, configuration, validation table, slices, failures, model card, and fallback. The current evidence supports **revise**, not adoption: the result is not independently reproducible and the recommendation has no traceable decision rationale.
 
 </details>
+
+[Open Lab 13](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-13--defend-the-final-decision--45-min)
 
 ### Peer-review record
 

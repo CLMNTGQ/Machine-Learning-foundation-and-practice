@@ -358,6 +358,8 @@ $$\hat\theta = \arg\min_\theta \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_\theta(x_i),
 📝 **1.2** Separate parameters from hyperparameters in a neural network
 📝 **1.3** Write Mitchell's **T, E, P** for handwritten-digit recognition
 
+[Open Lab 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-1--beat-a-hand-written-rule--25-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -577,6 +579,8 @@ Where is the leak? What does it change?
 📝 **Exercise 2.4** — Build and inspect the pipeline
 📝 **Exercise 2.5** — Choose the split from the claim
 
+[Open Lab 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-2--catch-a-leak--35-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -781,6 +785,8 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 📝 **3.1** **Titanic**: logistic regression, read the weights
 📝 **3.2** **California Housing**: OLS, Ridge, Lasso
 📝 **3.3** **Autonomy**: code gradient descent in 10 lines
+
+[Open Lab 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-3--train-a-linear-baseline--40-min)
 
 ---
 
@@ -1055,6 +1061,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 📝 **4.1** **Titanic**: cross-validation, mean **and spread**
 📝 **4.2** **FinBench `cf1`**: baseline, class weights, recall of frauds
 
+[Open Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -1243,6 +1251,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 📝 **5.2** **California Housing**: Ridge, forest, boosting (RMSE)
 📝 **5.3** **Autonomy**: plot score against the number of trees
 
+[Open Lab 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-5--compare-a-tree-a-forest-and-boosting--35-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -1400,6 +1410,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 📝 **6.2** Compare logistic regression, k-NN, SVM, forest and boosting
 📝 **6.3** Compare **with and without** scaling
 📝 **6.4** Post your **scores** on the shared board
+
+[Open Lab 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-6--run-a-fair-model-tournament--40-min)
 
 ---
 
@@ -1638,6 +1650,8 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 📝 **7.1** **Wine**: k-means with and without scaling, compare the ARI
 📝 **7.2** **Half-moons**: observe k-means fail, then tune DBSCAN's `eps`
 
+[Open Lab 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-7--decide-whether-groups-are-useful--35-min)
+
 ---
 
 <!-- _class: concept image-right -->
@@ -1840,6 +1854,8 @@ $$\Sigma = \begin{pmatrix}3 & 1\\ 1 & 3\end{pmatrix}$$
 
 📝 **8.1** **Wine**: PCA, cumulative variance, 2D plot by cultivar
 📝 **8.2** **FinBench `cf1`**: Isolation Forest vs LOF, top 100 scores
+
+[Open Lab 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-8--build-an-anomaly-review-queue--40-min)
 
 ---
 
@@ -2066,6 +2082,8 @@ opt.step()                        # gradient descent update
 📝 **9.3** Compute convolution output sizes for two strides
 📝 **9.4** Add dropout, plot train and validation RMSE, then compare with boosting
 
+[Open Lab 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-9--debug-a-network-that-plateaus--40-min)
+
 ---
 
 <!-- _class: concept image-right -->
@@ -2170,6 +2188,8 @@ opt.step()                        # gradient descent update
 📝 **10.1** Compute and interpret two cosine similarities
 📝 **10.2** Choose a transfer strategy for 200 labelled images and no GPU
 📝 **10.3** Extend the embedding example, cross-validate and inspect errors
+
+[Open Lab 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-10--test-whether-a-representation-transfers--45-min)
 
 ---
 
@@ -2379,6 +2399,8 @@ opt.step()                        # gradient descent update
 📝 **11.3** Design a stress test for a seasonal distribution shift
 📝 **11.4** Compare permutation and impurity importance without claiming causality
 
+[Open Lab 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-11--audit-the-model-across-groups--40-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -2510,6 +2532,8 @@ def predict(sample: Sample):
 📝 **12.2** Explain training-serving skew and how a pipeline prevents it
 📝 **12.3** Run the API and test that its probability stays in $[0, 1]$
 
+[Open Lab 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-12--turn-the-model-into-a-local-service--45-min)
+
 ---
 
 <!-- _class: full-width takeaway -->
@@ -2578,6 +2602,8 @@ Your project must tell one coherent story:
 - One error analysis or slice analysis, not only a global score
 - A short model card: intended use, data, limitations and monitoring signal
 - A presentation that ends with a **decision**, not “model X scored 0.91”
+
+[Open Lab 13](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-13--defend-the-final-decision--45-min)
 
 ---
 
