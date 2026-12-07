@@ -236,7 +236,9 @@ By the end of the course you can:
 
 ---
 
-<!-- _class: full-width -->
+<!-- _class: concept image-right -->
+
+![Supervised learning illustration](images/ml/illustrations/mitchell/mitchell2.jpg)
 
 ## 1.3 A precise definition (Mitchell, 1997)
 
@@ -244,9 +246,9 @@ A program **learns** from experience **E** on a task **T** if its performance, m
 
 | | **Titanic · Classification** | **California Housing · Regression** |
 |---|---|---|
-| **T · Task** | Predict whether a passenger survived | Predict a district’s median house value |
-| **E · Experience** | Passenger records with known outcomes | District records with known median house values |
-| **P · Performance measure** | Percentage correct on held-out passengers | Mean absolute error on held-out districts |
+| **T · Task** | Predict passenger survival | Predict median house value by district |
+| **E · Experience** | Passenger records with survival outcomes | District records with median house values |
+| **P · Performance** | Accuracy on held-out passengers | Mean absolute error on held-out districts |
 
 ---
 
