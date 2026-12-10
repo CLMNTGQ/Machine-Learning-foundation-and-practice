@@ -906,9 +906,9 @@ Predict the **validation error** curve, then run it.
 
 ## 4.2 Underfitting and Overfitting
 
-![Low degrees underfit. Degree 5 has the lowest mean validation MSE. At higher degrees, validation MSE generally rises while training MSE falls.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
+![Over training epochs, training loss falls while validation loss falls, reaches its minimum at the best checkpoint, then rises.](images/ml/schemas/training-validation-loss/epoch-loss-early-stopping.png)
 
-> Training MSE falls. At high degrees, validation MSE tends to rise.
+> Early stopping keeps the checkpoint with the lowest validation loss.
 
 ---
 

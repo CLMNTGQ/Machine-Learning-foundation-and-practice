@@ -1647,6 +1647,14 @@ After fitting a model, use the same loss to measure its prediction error on two 
 
 ![The training set is used to fit a model. The same fitted model is scored separately on training and validation with MSE.](images/ml/schemas/training-validation-loss/loss-protocol.png)
 
+#### Monitoring loss during training
+
+For a model trained over multiple epochs, record training and validation loss after each epoch. Use a fixed training set and a fixed validation set, and evaluate both with the same loss. Early in training, both losses may be high. Later, training loss can keep falling while validation loss rises, which signals overfitting.
+
+![Over training epochs, training loss falls while validation loss falls, reaches its minimum at the best checkpoint, then rises.](images/ml/schemas/training-validation-loss/epoch-loss-early-stopping.png)
+
+With early stopping, save the checkpoint with the lowest validation loss. Training may continue for several epochs to check whether validation improves again before that checkpoint is restored.
+
 ### Comparing Polynomial Degrees
 
 Consider 60 observations from a sine curve with added noise. Set aside 12 observations for the final test and use five-fold cross-validation on the remaining 48 to compare every polynomial degree from 1 to 14.
