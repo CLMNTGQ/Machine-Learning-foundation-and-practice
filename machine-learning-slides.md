@@ -873,19 +873,15 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ---
 
-<!-- _class: concept image-right -->
+<!-- _class: full-width -->
 
-![sous et surajustement](images/ml/illustrations/sous-et-surajustement/portraits-travail--37-sous-et-surajustement--199df06da561.jpg)
+## 4.2 Training and Validation Loss
 
-## 4.2 Underfitting, good fit, overfitting
+Fit on the **training set**. Score the fitted model on **both sets** using the same MSE.
 
-| Situation | Training | Validation |
-|---|---|---|
-| **Underfitting** | High | High |
-| **Good fit** | Low | Low |
-| **Overfitting** | Very low | **Much higher** |
+![w:1080 The training set fits the model. Its predictions on training and validation are scored separately with MSE.](images/ml/schemas/training-validation-loss/loss-protocol.png)
 
-![Diagram of overfitting](images/ml/schemas/overfitting/deftech--11-overfitting--a692f97fe42a.png)
+Use validation to choose the degree. Save the **test set** for the final evaluation.
 
 ---
 
@@ -895,12 +891,23 @@ $$\ell(\hat p, y) = -\big[y\log\hat p + (1-y)\log(1-\hat p)\big]$$
 
 ## 4.2 Question: which polynomial degree?
 
-- 60 noisy points of a sine curve
-- Degree 1, 4 or 14?
+60 noisy observations from a sine curve. Same split for every degree.
 
-Predict the **validation error** curve, then run it.
+![Training and validation MSE for polynomial degrees 1, 4 and 14.](images/ml/schemas/training-validation-loss/polynomial-mse-question.png)
 
-> Training error always falls. Validation error falls, then rises.
+> Which degree would you choose? Which curve supports your choice?
+
+---
+
+<!-- _class: concept image-right -->
+
+![sous et surajustement](images/ml/illustrations/sous-et-surajustement/portraits-travail--37-sous-et-surajustement--199df06da561.jpg)
+
+## 4.2 Underfitting and Overfitting
+
+![Degree 1 underfits. Degree 4 has the lowest validation MSE. Degree 14 overfits.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
+
+> From degree 4 to 14, training MSE falls while validation MSE rises.
 
 ---
 
@@ -909,6 +916,8 @@ Predict the **validation error** curve, then run it.
 ![Three inertial calibration targets showing different patterns of bias and spread](images/ml/illustrations/slide-artwork/64-bias-and-variance.jpg)
 
 ## 4.2 Bias and variance
+
+Why can a more flexible model fit the training data better and generalise worse?
 
 $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
@@ -1059,8 +1068,10 @@ $$\text{Error} = \text{bias}^2 + \text{variance} + \text{noise}$$
 
 ## 4.6 Exercises
 
-📝 **4.1** **Titanic**: cross-validation, mean **and spread**
-📝 **4.2** **FinBench `cf1`**: baseline, class weights, recall of frauds
+[**Exercise 4.1** · Diagnose fit from two errors](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#exercise-41---diagnose-fit-from-two-errors)
+
+📝 **Titanic**: cross-validation, mean **and spread**
+📝 **FinBench `cf1`**: baseline, class weights, recall of frauds
 
 [Open Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min)
 

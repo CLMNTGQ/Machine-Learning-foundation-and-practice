@@ -1641,25 +1641,88 @@ Stratification does not solve repeated-patient leakage, and grouping does not cr
 
 > **Golden rule.** Use validation or cross-validation for every adaptive choice; use the final test set once, after the pipeline, candidate, threshold, and reporting rules are frozen.
 
+### Training and Validation Loss
+
+After fitting a model, use the same loss to measure its prediction error on two sets. **Training loss** is the average loss on the rows used to fit the model. **Validation loss** is the average loss on separate rows held out during fitting. In this regression example, both are mean squared error (MSE), the average of the squared differences between predictions and targets.
+
+![The training set is used to fit a model. The same fitted model is scored separately on training and validation with MSE.](images/ml/schemas/training-validation-loss/loss-protocol.png)
+
+### Comparing Polynomial Degrees
+
+Consider 60 observations from a sine curve with added noise. Compare degrees 1, 4 and 14 on a fixed split of 36 training, 12 validation and 12 test observations. For each degree, fit the polynomial coefficients on the training set and then make predictions on both training and validation. Use the validation results to choose the degree and keep the test set for the final evaluation after model selection.
+
+```python
+import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+
+rng = np.random.default_rng(1)
+X = np.linspace(-1, 1, 60).reshape(-1, 1)
+y = np.sin(np.pi * X[:, 0]) + rng.normal(0, 0.2, len(X))
+
+development, test = train_test_split(
+    np.arange(len(X)), test_size=0.20, random_state=1
+)
+train, validation = train_test_split(
+    development, test_size=0.25, random_state=1
+)
+
+results = []
+for degree in (1, 4, 14):
+    model = make_pipeline(
+        PolynomialFeatures(degree=degree, include_bias=False),
+        LinearRegression(),
+    )
+    model.fit(X[train], y[train])
+    train_mse = mean_squared_error(y[train], model.predict(X[train]))
+    validation_mse = mean_squared_error(
+        y[validation], model.predict(X[validation])
+    )
+    results.append((degree, train_mse, validation_mse))
+
+print("degree  train_mse  validation_mse")
+for degree, train_mse, validation_mse in results:
+    print(f"{degree:6d}  {train_mse:9.4f}  {validation_mse:14.4f}")
+```
+
+| Polynomial degree | Training MSE | Validation MSE |
+|---|---:|---:|
+| 1 | 0.2503 | 0.2081 |
+| 4 | 0.0301 | 0.0158 |
+| 14 | 0.0205 | 0.2086 |
+
+To see how the two errors change with degree, plot the scores from the same run.
+
+```python
+import matplotlib.pyplot as plt
+
+degrees, train_mse, validation_mse = zip(*results)
+fig, ax = plt.subplots()
+ax.plot(degrees, train_mse, "k--s", label="Training MSE")
+ax.plot(degrees, validation_mse, "-o", color="#ff4000", label="Validation MSE")
+ax.set(xlabel="Polynomial degree", ylabel="Mean squared error", xticks=degrees)
+ax.legend()
+plt.show()
+```
+
+**Which degree would you choose among the three candidates? Which error supports that choice?**
+
 ## 4.2 Recognizing Underfitting and Overfitting
 
-A model can fail by being too rigid or too responsive to its training sample.
+![Degree 1 has high training and validation MSE. Degree 4 has the lowest validation MSE. Degree 14 reduces training MSE and raises validation MSE.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
 
-| Situation | Training error | Validation error | Typical interpretation |
-|---|---|---|---|
-| **Underfitting** | High | High | The representation or model cannot capture enough useful structure |
-| **Good fit** | Low | Low and reasonably close to training | The learned structure transfers under this protocol |
-| **Overfitting** | Very low | Much higher | The fit has captured training-specific accidents |
+| Degree | Diagnosis | What the two errors show |
+|---:|---|---|
+| 1 | **Underfitting** | Both errors are high relative to degree 4. A straight line misses the curve. |
+| 4 | **Best validation result here** | Validation MSE is lowest among the three candidates. The polynomial captures the broad shape. |
+| 14 | **Overfitting** | Training MSE falls from 0.0301 to 0.0205, but validation MSE rises from 0.0158 to 0.2086. The more flexible fit performs worse on held-out points. |
 
-"Low" is relative to the target, baseline, cost, and unavoidable noise. A small gap is not sufficient if both errors are operationally unacceptable. A large gap can also be caused by leakage, distribution shift, inconsistent preprocessing, or a validation bug, so the table is a diagnostic pattern rather than a proof.
+With unregularized least squares on the same training rows, the minimum training MSE cannot increase with degree because the higher-degree family includes the lower-degree fits. Validation MSE can rise or fall. Here the degree-1 validation error is slightly lower than its training error because the two sets contain different observations. Judge error levels relative to the other candidates or a baseline. On real data, also check for distribution shift and evaluation errors when interpreting a large gap.
 
-![Diagram of overfitting](images/ml/schemas/overfitting/deftech--11-overfitting--a692f97fe42a.png)
-
-### Polynomial degree intuition
-
-Suppose 60 points lie near a noisy sine curve. A degree-1 polynomial draws a line and misses the bend: high bias. A degree-4 polynomial can follow the broad curve. A degree-14 polynomial can pass close to many training points but oscillate between them: high variance.
-
-As polynomial degree increases, training error can only stay the same or fall when fitting succeeds, because the larger family contains the simpler candidates. Validation error often falls and then rises. The bottom of that validation curve, selected without using the final test set, is evidence for an appropriate degree under the sampled conditions.
+**Why can a more flexible model fit the training data better and generalize worse?**
 
 ### Bias and variance
 
@@ -1921,14 +1984,14 @@ The five exercises progress from arithmetic to a complete evaluation critique. W
 
 ### Exercise 4.1 - Diagnose fit from two errors
 
-**Objective.** Distinguish high bias, promising fit, and high variance.
+**Objective.** Choose a polynomial degree using validation and diagnose fit from both losses.
 
-**Instructions.** Three polynomial models have the following RMSE in degrees Celsius: A has training 4.8 and validation 5.0; B has training 1.9 and validation 2.1; C has training 0.2 and validation 4.1. Diagnose each pattern, choose the current candidate, and give one justified next experiment for A and C.
+**Instructions.** Run the Python example in [Comparing Polynomial Degrees](#comparing-polynomial-degrees). Select one of the three candidates and explain what happens to each loss from degree 1 to degree 4 and from degree 4 to degree 14. Then add degree 3 to the candidate list, keep the same split, and check whether the choice changes.
 
 <details>
 <summary>Solution</summary>
 
-A likely underfits because both errors are high and close; test a more flexible but predeclared representation or better prediction-time features. B currently gives the strongest evidence because both errors are low and close. C likely overfits because its training error is tiny and its validation gap is large; test stronger regularization, a lower degree, or more representative training data on the same folds. These are diagnoses, not proofs: first rule out leakage, shift, inconsistent units, and implementation errors.
+Degree 4 is the initial choice because it has the lowest validation MSE among degrees 1, 4 and 14. Both losses fall from 1 to 4, which suggests that the linear model underfits. From 4 to 14, training MSE falls while validation MSE rises, which indicates overfitting in this experiment. Degree 3 gives a validation MSE of about 0.0153, so it wins on this split when included. The small difference between degrees 3 and 4 is a reason to compare them across validation folds before drawing a stronger conclusion.
 
 </details>
 
@@ -7484,7 +7547,7 @@ Every indexed exercise has its correction, solution, or correction guidance in t
 | 3.3 | Perform gradient steps | 3 | Connect derivative, learning rate, and loss trajectory | Intro | Scalar synthetic objective | In Chapter 3 |
 | 3.4 | Move from score to log loss | 3 | Separate score, probability, loss, and threshold | Intermediate | Titanic-style case | In Chapter 3 |
 | 3.5 | Diagnose and correct a baseline | 3 | Integrate preprocessing, regularization, optimization, and interpretation | Advanced | Titanic/housing-style workflow | In Chapter 3 |
-| 4.1 | Diagnose fit from two errors | 4 | Distinguish underfitting and overfitting patterns | Intro | Synthetic polynomial results | In Chapter 4 |
+| 4.1 | Diagnose fit from two errors | 4 | Distinguish underfitting and overfitting patterns | Intro | Reproducible noisy sine data | In Chapter 4 |
 | 4.2 | Compute regression metrics | 4 | Calculate MAE, MSE, RMSE, and $R^2$ with units | Intermediate | Tiny synthetic regression | In Chapter 4 |
 | 4.3 | Read a confusion matrix | 4 | Use correct classification denominators | Intro | Synthetic patient cohort | In Chapter 4 |
 | 4.4 | Design the FinBench comparison | 4 | Evaluate rare positives without leakage | Advanced | FinBench `cf1` | In Chapter 4 |
