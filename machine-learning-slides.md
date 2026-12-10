@@ -891,11 +891,12 @@ Use validation to choose the degree. Save the **test set** for the final evaluat
 
 ## 4.2 Question: which polynomial degree?
 
-Degrees 1–14. Mean MSE over the same five folds.
+- 60 noisy points of a sine curve
+- Degree 1, 4 or 14?
 
-![Training and validation MSE averaged over five folds for each degree from 1 to 14.](images/ml/schemas/training-validation-loss/polynomial-mse-question.png)
+Predict the **validation error** curve, then run it.
 
-> Which degree would you choose? Which curve supports your choice?
+> Training error always falls. Validation error falls, then rises.
 
 ---
 
