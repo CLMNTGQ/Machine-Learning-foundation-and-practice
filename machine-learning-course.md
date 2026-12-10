@@ -1649,13 +1649,15 @@ After fitting a model, use the same loss to measure its prediction error on two 
 
 ### Comparing Polynomial Degrees
 
-Consider 60 observations from a sine curve with added noise. Compare degrees 1, 4 and 14 on a fixed split of 36 training, 12 validation and 12 test observations. For each degree, fit the polynomial coefficients on the training set and then make predictions on both training and validation. Use the validation results to choose the degree and keep the test set for the final evaluation after model selection.
+Consider 60 observations from a sine curve with added noise. Set aside 12 observations for the final test and use five-fold cross-validation on the remaining 48 to compare every polynomial degree from 1 to 14.
+
+Keep the same folds for all degrees. For each degree and fold, fit the coefficients on the training rows in that fold, then compute the MSE separately on its training and validation rows. Average each MSE across the five folds. Use the degree with the lowest mean validation MSE as the candidate for final evaluation.
 
 ```python
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import KFold, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 
@@ -1663,36 +1665,40 @@ rng = np.random.default_rng(1)
 X = np.linspace(-1, 1, 60).reshape(-1, 1)
 y = np.sin(np.pi * X[:, 0]) + rng.normal(0, 0.2, len(X))
 
-development, test = train_test_split(
-    np.arange(len(X)), test_size=0.20, random_state=1
+X_dev, X_test, y_dev, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=1
 )
-train, validation = train_test_split(
-    development, test_size=0.25, random_state=1
-)
+folds = list(KFold(n_splits=5, shuffle=True, random_state=1).split(X_dev))
 
 results = []
-for degree in (1, 4, 14):
-    model = make_pipeline(
-        PolynomialFeatures(degree=degree, include_bias=False),
-        LinearRegression(),
-    )
-    model.fit(X[train], y[train])
-    train_mse = mean_squared_error(y[train], model.predict(X[train]))
-    validation_mse = mean_squared_error(
-        y[validation], model.predict(X[validation])
-    )
-    results.append((degree, train_mse, validation_mse))
+for degree in range(1, 15):
+    training_errors, validation_errors = [], []
+    for train, validation in folds:
+        model = make_pipeline(
+            PolynomialFeatures(degree=degree, include_bias=False),
+            LinearRegression(),
+        )
+        model.fit(X_dev[train], y_dev[train])
+        training_errors.append(
+            mean_squared_error(y_dev[train], model.predict(X_dev[train]))
+        )
+        validation_errors.append(
+            mean_squared_error(y_dev[validation], model.predict(X_dev[validation]))
+        )
+    results.append((degree, np.mean(training_errors), np.mean(validation_errors)))
 
 print("degree  train_mse  validation_mse")
 for degree, train_mse, validation_mse in results:
     print(f"{degree:6d}  {train_mse:9.4f}  {validation_mse:14.4f}")
 ```
 
+Selected results, averaged across the same five folds:
+
 | Polynomial degree | Training MSE | Validation MSE |
 |---|---:|---:|
-| 1 | 0.2503 | 0.2081 |
-| 4 | 0.0301 | 0.0158 |
-| 14 | 0.0205 | 0.2086 |
+| 1 | 0.2328 | 0.2589 |
+| 5 | 0.0231 | 0.0304 |
+| 14 | 0.0192 | 0.1351 |
 
 To see how the two errors change with degree, plot the scores from the same run.
 
@@ -1703,24 +1709,26 @@ degrees, train_mse, validation_mse = zip(*results)
 fig, ax = plt.subplots()
 ax.plot(degrees, train_mse, "k--s", label="Training MSE")
 ax.plot(degrees, validation_mse, "-o", color="#ff4000", label="Validation MSE")
-ax.set(xlabel="Polynomial degree", ylabel="Mean squared error", xticks=degrees)
+ax.set(xlabel="Polynomial degree", ylabel="MSE averaged across folds", xticks=degrees)
 ax.legend()
 plt.show()
 ```
 
-**Which degree would you choose among the three candidates? Which error supports that choice?**
+Each marker comes from five fitted models at one integer degree. The segments help track how the measured errors change between neighboring degrees.
+
+**Which degree would you choose? Which error supports that choice?**
 
 ## 4.2 Recognizing Underfitting and Overfitting
 
-![Degree 1 has high training and validation MSE. Degree 4 has the lowest validation MSE. Degree 14 reduces training MSE and raises validation MSE.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
+![Mean training MSE decreases from degree 1 to 14. Mean validation MSE is high at low degrees, reaches its minimum at degree 5 and generally rises at higher degrees.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
 
 | Degree | Diagnosis | What the two errors show |
 |---:|---|---|
-| 1 | **Underfitting** | Both errors are high relative to degree 4. A straight line misses the curve. |
-| 4 | **Best validation result here** | Validation MSE is lowest among the three candidates. The polynomial captures the broad shape. |
-| 14 | **Overfitting** | Training MSE falls from 0.0301 to 0.0205, but validation MSE rises from 0.0158 to 0.2086. The more flexible fit performs worse on held-out points. |
+| 1 | **Underfitting** | Both errors are high relative to degree 5. A straight line misses the curve. |
+| 5 | **Best validation result here** | The mean validation MSE is lowest among the 14 degrees tested. |
+| 14 | **Overfitting** | Compared with degree 5, mean training MSE falls from 0.0231 to 0.0192, while mean validation MSE rises from 0.0304 to 0.1351. The more flexible fit performs worse on held-out points. |
 
-With unregularized least squares on the same training rows, the minimum training MSE cannot increase with degree because the higher-degree family includes the lower-degree fits. Validation MSE can rise or fall. Here the degree-1 validation error is slightly lower than its training error because the two sets contain different observations. Judge error levels relative to the other candidates or a baseline. On real data, also check for distribution shift and evaluation errors when interpreting a large gap.
+With unregularized least squares, the minimum training MSE cannot increase with degree on a given fold because the higher-degree family includes the lower-degree fits. The training average follows the same pattern when the folds are fixed. Validation MSE can move in either direction, as the dip from degree 12 to 13 shows. Read the overall trend alongside differences between nearby candidates. On real data, also check for distribution shift and evaluation errors when interpreting a large gap.
 
 **Why can a more flexible model fit the training data better and generalize worse?**
 
@@ -1752,7 +1760,7 @@ This equality assumes $Y=f(x)+\epsilon$, $\mathbb E[\epsilon\mid x]=0$, $\operat
 
 No remedy is automatic. More data from the wrong population preserves the mismatch; stronger regularization can worsen underfitting; a flexible model can amplify leakage; bagging does not repair a wrong target. Compare one predeclared change at a time under identical folds.
 
-> **Stop and think.** A degree-14 polynomial has lower training MSE than degree 4. Which should be deployed?
+> **Stop and think.** A degree-14 polynomial has lower mean training MSE than degree 5. Which should be deployed?
 >
 > **Answer.** That fact is insufficient. Compare the complete candidates on suitable validation folds, include spread and operational costs, and reserve the test for the frozen winner.
 
@@ -1986,12 +1994,12 @@ The five exercises progress from arithmetic to a complete evaluation critique. W
 
 **Objective.** Choose a polynomial degree using validation and diagnose fit from both losses.
 
-**Instructions.** Run the Python example in [Comparing Polynomial Degrees](#comparing-polynomial-degrees). Select one of the three candidates and explain what happens to each loss from degree 1 to degree 4 and from degree 4 to degree 14. Then add degree 3 to the candidate list, keep the same split, and check whether the choice changes.
+**Instructions.** Run the Python example in [Comparing Polynomial Degrees](#comparing-polynomial-degrees). Identify the degree that minimizes validation MSE and compare both errors at degrees 1, 5 and 14. Then change only the `KFold` random seed from 1 to 2. Plot the new scores and check whether the same degree still wins.
 
 <details>
 <summary>Solution</summary>
 
-Degree 4 is the initial choice because it has the lowest validation MSE among degrees 1, 4 and 14. Both losses fall from 1 to 4, which suggests that the linear model underfits. From 4 to 14, training MSE falls while validation MSE rises, which indicates overfitting in this experiment. Degree 3 gives a validation MSE of about 0.0153, so it wins on this split when included. The small difference between degrees 3 and 4 is a reason to compare them across validation folds before drawing a stronger conclusion.
+Degree 5 gives the lowest mean validation MSE with seed 1. Both errors fall from 1 to 5, which suggests that the linear model underfits. From 5 to 14, mean training MSE falls while mean validation MSE rises, which indicates overfitting in this experiment. With seed 2, degree 6 wins with a mean validation MSE of about 0.0324. Nearby degrees can trade places when the folds change, even though the overall pattern persists.
 
 </details>
 

@@ -891,9 +891,9 @@ Use validation to choose the degree. Save the **test set** for the final evaluat
 
 ## 4.2 Question: which polynomial degree?
 
-60 noisy observations from a sine curve. Same split for every degree.
+Degrees 1–14. Mean MSE over the same five folds.
 
-![Training and validation MSE for polynomial degrees 1, 4 and 14.](images/ml/schemas/training-validation-loss/polynomial-mse-question.png)
+![Training and validation MSE averaged over five folds for each degree from 1 to 14.](images/ml/schemas/training-validation-loss/polynomial-mse-question.png)
 
 > Which degree would you choose? Which curve supports your choice?
 
@@ -905,9 +905,9 @@ Use validation to choose the degree. Save the **test set** for the final evaluat
 
 ## 4.2 Underfitting and Overfitting
 
-![Degree 1 underfits. Degree 4 has the lowest validation MSE. Degree 14 overfits.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
+![Low degrees underfit. Degree 5 has the lowest mean validation MSE. At higher degrees, validation MSE generally rises while training MSE falls.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
 
-> From degree 4 to 14, training MSE falls while validation MSE rises.
+> Training MSE falls. At high degrees, validation MSE tends to rise.
 
 ---
 
