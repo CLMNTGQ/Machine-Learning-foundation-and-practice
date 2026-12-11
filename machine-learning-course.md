@@ -1726,11 +1726,7 @@ Each marker comes from five fitted models at one integer degree. The segments he
 
 **Which degree would you choose? Which error supports that choice?**
 
-## 4.2 Recognizing Underfitting and Overfitting
-
-![Mean training MSE decreases from degree 1 to 14. Mean validation MSE is high at low degrees, reaches its minimum at degree 5 and generally rises at higher degrees.](images/ml/schemas/training-validation-loss/polynomial-mse-correction.png)
-
-| Degree | Diagnosis | What the two errors show |
+## 4.2 Recognizing Underfitting and Overfitting| Degree | Diagnosis | What the two errors show |
 |---:|---|---|
 | 1 | **Underfitting** | Both errors are high relative to degree 5. A straight line misses the curve. |
 | 5 | **Best validation result here** | The mean validation MSE is lowest among the 14 degrees tested. |
