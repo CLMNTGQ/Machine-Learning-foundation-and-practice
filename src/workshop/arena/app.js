@@ -6,8 +6,7 @@ let online = guest,
 
 const fragment = new URLSearchParams(location.hash.slice(1));
 const param = +new URLSearchParams(location.search).get("chapter");
-let id = rounds[param - 1] ? param : 1,
-  sample = false;
+let id = rounds[param - 1] ? param : 1;
 const localKey = "ml-arena-v2-session";
 const get = (k) => localStorage.getItem("arena-" + k) || "";
 const set = (k, v) => localStorage.setItem("arena-" + k, v);
@@ -33,20 +32,7 @@ const esc = (x) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const colors = [
-  "#b69aff",
-  "#61ceff",
-  "#ff8258",
-  "#fac06c",
-  "#55dbba",
-  "#f392bc",
-  "#8aabff",
-  "#bdd58b",
-  "#fcc889",
-  "#ccc",
-];
-const team = (t) =>
-  `<div class="flex team"><span class="badge" style="color:${colors[t.i % 10]}">${badges[t.i % 10]}</span>${esc(t.name)}</div>`;
+const team = (t) => '<div class="team">' + esc(t.name) + "</div>";
 const spec = () => arena.specs[id - 1];
 const round = () => rounds[id - 1];
 const num = (n) => String(n).padStart(2, "0");
@@ -83,7 +69,7 @@ function about() {
       (live
         ? "This classroom refreshes every two seconds. Keep your browser data to retain your team."
         : "This is local practice. Scores stay in this browser. Choose Supabase class to save results online. For WebRTC, keep the instructor tab open. Use aliases only.") +
-      '</p><p class="note">Team marks from <a href="https://game-icons.net/" target="_blank">Game-icons.net</a> by Lorc, Delapouite and contributors, recolored under CC BY 3.0. <a href="LICENSES.txt" target="_blank">Credits</a></p>',
+      '</p><p class="note"><a href="LICENSES.txt" target="_blank">Credits</a></p>',
   );
 }
 async function request(action) {
@@ -274,7 +260,7 @@ function act(op, extra = {}) {
 async function selectChapter(n) {
   if (refreshing && !(await waitForRefresh())) return;
   if (busy) return;
-  sample = false;
+
   if (live) {
     await act("select", { id: Number(n) });
   } else {
@@ -292,22 +278,30 @@ function tick() {
         ? "READY"
         : "PAUSED"
       : "CLOSED";
-  $("state").style.color = running() ? "var(--green)" : "#ff9364";
+  if (running() || demo) $("state").textContent = "Time remaining";
   $("time").textContent = num(Math.floor(sec / 60)) + ":" + num(sec % 60);
-  $("time").style.color = sec <= 60 ? "#ff8755" : "";
+  $("time").style.color =
+    sec <= 60 && state.phase === "challenge" ? "#ff6029" : "";
   $("line").style.width = (100 * left()) / state.total + "%";
-  $("count").textContent = sample
-    ? "6 / 8 · example"
-    : state.teams.filter((x) => x.attempts).length +
-      " / " +
-      state.teams.length +
-      " submitted";
-  if (state.phase !== "challenge" && !sample) {
-    $("state").textContent = state.phase.toUpperCase();
-    $("time").textContent =
-      state.phase === "predict"
-        ? state.poll.reduce((sum, n) => sum + Number(n), 0) + " votes"
-        : "Recap";
+  $("count").textContent =
+    state.teams.filter((x) => x.attempts).length +
+    " / " +
+    state.teams.length +
+    " submitted";
+  if (state.phase === "debrief") {
+    const median = scoreStats().median;
+    $("state").textContent = "Median score";
+    $("time").classList.toggle(
+      "fractional",
+      median != null && !Number.isInteger(median),
+    );
+    $("time").innerHTML = (median ?? "—") + "<small> / 100</small>";
+    $("line").style.width = (median || 0) + "%";
+  } else if (state.phase === "predict") {
+    const votes = state.poll.reduce((sum, n) => sum + Number(n), 0);
+    $("state").textContent = "Predictions";
+    $("time").textContent = votes + (votes === 1 ? " vote" : " votes");
+    $("line").style.width = "0";
   }
   if ($("send")) $("send").disabled = !running() || state.runs.length >= 3;
   if ($("toggle")) {
@@ -324,7 +318,7 @@ function tick() {
 }
 function go(n) {
   draft();
-  sample = false;
+
   tab = n;
   render();
 }
@@ -361,15 +355,16 @@ function project() {
   projected = !projected;
   document.body.classList.toggle("projected", projected);
   tab = 0;
-  sample = false;
+
   all = false;
   render();
+  document.documentElement.scrollTop = 0;
   if (projected && !document.fullscreenElement)
     document.documentElement.requestFullscreen?.().catch(() => {});
   if (!projected && document.fullscreenElement) document.exitFullscreen();
 }
 function toolbar() {
-  if (!state.host || sample) return "";
+  if (!state.host) return "";
   return `<div class="spread bar tools"><div class="controls">
  <button class="btn ${state.phase === "predict" ? "primary" : ""}" onclick="act('predict')">Predict</button>
  <button class="btn ${state.phase === "debrief" ? "primary" : ""}" onclick="act('debrief')">Debrief &amp; reveal</button>
@@ -391,88 +386,57 @@ function prediction() {
    .join("")}
  ${voting ? '<p class="note">One vote per browser. You can revise your choice. No points awarded.</p>' : ""}</section>`;
 }
-function summary() {
+function scoreStats() {
   const scores = state.teams
     .map((t) => t.points)
     .filter((x) => x != null)
     .sort((a, b) => a - b);
   const n = scores.length;
-  const median = n
-    ? (scores[Math.floor(n / 2)] + scores[Math.floor((n - 1) / 2)]) / 2
-    : "—";
-  const stats = [
-    [
-      "Submitted",
-      state.teams.filter((x) => x.attempts).length + " / " + state.teams.length,
-    ],
-    ["Median", median],
-    ["Best", scores.at(-1) ?? "—"],
-    ["Improved", state.teams.filter((t) => t.improved).length],
-  ];
   const counts = [0, 0, 0, 0, 0];
   for (const x of scores) counts[Math.min(4, Math.floor(x / 20))]++;
-  const errors = state.reviews
-    ? Object.values(state.reviews)
-        .map((a) => a[0])
-        .filter((e) => e?.grade)
-    : [];
-  return `<div class="stack bar"><div class="stats">${stats.map(([k, v]) => `<div class="panel pad"><span class="small">${k}</span><strong>${v}</strong></div>`).join("")}</div>
- <div class="panel pad stack"><span class="eyebrow">Score distribution · ${n} teams scored</span><div class="hist">${counts.map((c, i) => `<div><b>${c}</b><i style="height:${(58 * c) / Math.max(...counts, 1) + 2}px"></i><span>${20 * i}–${i === 4 ? 100 : 20 * i + 19}</span></div>`).join("")}</div>
- ${
-   errors.length && !state.frozen
-     ? '<span class="small">Missed on first attempt · ' +
-       errors.length +
-       " teams</span>" +
-       quiz()
-         .questions.map(
-           ([label], i) =>
-             '<div class="spread"><span>' +
-             esc(label) +
-             "</span><b>" +
-             errors.filter((e) => e.grade[i] < (i ? 20 : 60)).length +
-             "</b></div>",
-         )
-         .join("")
-     : ""
- }</div></div>`;
+  return {
+    counts,
+    n,
+    median: n
+      ? (scores[Math.floor(n / 2)] + scores[Math.floor((n - 1) / 2)]) / 2
+      : null,
+  };
 }
-function podium() {
-  const scores = state.teams
-    .filter((x) => x.points !== null)
-    .sort((a, b) => b.points - a.points);
-  if (!scores.length) return "";
-  const top = scores.slice(0, 3);
-  return (
-    '<div class="podium bar">' +
-    top
-      .map(
-        (t, i) =>
-          '<div class="panel pad" style="animation-delay:' +
-          i * 90 +
-          'ms"><span class="eyebrow">#' +
-          (scores.findIndex((x) => x.points === t.points) + 1) +
-          " · " +
-          t.points +
-          " pts</span>" +
-          team(t) +
-          "</div>",
-      )
-      .join("") +
-    "</div>" +
-    (scores.length > 3 && scores[3].points === scores[2].points
-      ? '<p class="note">Tied scores share a rank. See all teams below.</p>'
-      : "")
-  );
+function summary() {
+  const { counts, n } = scoreStats();
+  const step = Math.max(1, Math.ceil(Math.max(...counts) / 5));
+  const errors = Object.values(state.reviews || {})
+    .map((a) => a[0])
+    .filter((e) => e?.grade);
+  const improved = state.teams.filter((t) => t.improved).length;
+  const chart = `<section><div class="spread section-head"><h2>Score distribution</h2><span class="small">${n} scored</span></div>
+ <div class="hist">${Array.from({ length: 6 }, (_, i) => `<div class="scale" style="bottom:${20 * i}%"><span>${step * i}</span></div>`).join("")}
+ ${counts.map((c, i) => `<div class="column" style="height:${(100 * c) / (step * 5)}%"><b>${c}</b><span>${i * 20}–${i === 4 ? 100 : i * 20 + 19}</span></div>`).join("")}</div></section>`;
+  const right =
+    state.host && !state.frozen
+      ? `<aside><h2>First attempt</h2><p>Teams that missed each check</p>
+ ${["Decision", "Method", "Reasoning"]
+   .map((name, i) => {
+     const missed = errors.filter((e) => e.grade[i] < (i ? 20 : 60)).length;
+     return `<div class="criterion"><div class="spread"><b>${name}</b><span>${missed} / ${errors.length}</span></div><div class="meter"><div style="width:${(100 * missed) / Math.max(errors.length, 1)}%"></div></div></div>`;
+   })
+   .join("")}
+ <div class="spread subtotal">Improved after retry <span>${num(improved)}</span></div></aside>`
+      : participation();
+  return '<div class="split">' + chart + right + "</div>";
+}
+function participation() {
+  const n = state.teams.length;
+  const submitted = state.teams.filter((t) => t.attempts).length;
+  return `<aside><h2>Participation</h2><div class="fraction"><strong>${submitted}</strong> / ${n}<span>${n ? Math.round((submitted * 100) / n) + "%" : "—"}</span></div>
+ <p>teams submitted</p>
+ <div class="cells" aria-hidden="true" style="--rows:${Math.max(4, Math.ceil(n / 10))}">${Array.from({ length: n }, (_, i) => `<i class="${i < submitted ? "filled" : ""}"></i>`).join("")}</div>
+ <div class="spread subtotal">Awaiting submission <span>${num(n - submitted)}</span></div></aside>`;
 }
 function phaseView() {
   if (state.phase === "predict") return prediction();
   if (state.phase === "debrief")
-    return (
-      `<div class="panel pad stack"><div class="eyebrow">DEBRIEF</div><p class="prompt">${esc(round().debrief)}</p></div>` +
-      podium() +
-      summary() +
-      prediction()
-    );
+    return summary() + (projected ? "" : prediction());
   return "";
 }
 function checks() {
@@ -491,7 +455,7 @@ function checks() {
 }
 function myResult(list, metric) {
   const t = state.teams[state.me];
-  if (!t || sample || projected) return "";
+  if (!t || projected) return "";
   const place =
     t[metric] == null
       ? "—"
@@ -499,6 +463,116 @@ function myResult(list, metric) {
   return `<div class="personal panel pad"><div class="spread">${team(t)}<b>#${place} / ${list.length}</b></div>
  <div class="controls">${t.points >= 90 ? '<span class="award">Precision</span>' : ""}${t.improved ? '<span class="award">Comeback</span>' : ""}${t.history?.some((x, i, h) => x >= 80 && h[i - 1] >= 80 && h[i - 2] >= 80) ? '<span class="award">Consistency</span>' : ""}
  ${(t.history || []).map((x, i) => `<span class="small">${num(i + 1)} · ${x ?? "–"}</span>`).join("")}</div></div>`;
+}
+
+const preview = new URLSearchParams(location.search).get("preview");
+const demo =
+  !lan && !guest && ["challenge", "debrief", "predict"].includes(preview);
+function previewBoard() {
+  location.assign("?chapter=" + id + "&preview=challenge");
+}
+function showExample(phase) {
+  const names = ["Atlas", "Meridian", "Calypso", "Alizé", "Mistral"];
+  const teams = Array.from({ length: 40 }, (_, i) => {
+    const points =
+      phase === "predict" || (phase === "challenge" && i >= 32)
+        ? null
+        : i < 5
+          ? 100 - 4 * i
+          : i < 22
+            ? 80
+            : i < 31
+              ? 60
+              : i < 37
+                ? 40
+                : i < 39
+                  ? 20
+                  : 0;
+    return {
+      name: names[i] || "Team " + num(i + 1),
+      i,
+      points,
+      total: points === null ? 0 : points + Math.min(id - 1, 8) * 70,
+      attempts: points === null ? 0 : [2, 3, 2, 1, 2][i % 5],
+      improved: i < 17 && i % 5 !== 3,
+    };
+  });
+  state = {
+    teams,
+    phase,
+    host: true,
+    me: -1,
+    now: Date.now(),
+    total: 600000,
+    left: 402000,
+    end: 0,
+    runs: [],
+    poll: quiz().vote.map((_, i) => [34, 26, 12, 6, 2][i]),
+    reviews: teams.map((_, i) => [
+      { grade: [i < 15 ? 0 : 60, i < 8 ? 0 : 20, i < 12 ? 0 : 20] },
+    ]),
+  };
+  projected = true;
+  tab = 0;
+  document.body.classList.add("projected", "demo");
+  render();
+}
+function projectionControl(phase) {
+  if (!projected || demo || !state.host) return;
+  if (phase === "challenge") {
+    dialog("Challenge", '<div class="controls">' + controlButtons() + "</div>");
+    tick();
+  } else {
+    dialog(
+      phase === "predict" ? "Open voting?" : "Reveal results?",
+      `<p>${phase === "predict" ? "This pauses the challenge." : "This stops submissions and reveals frozen scores."}</p><button class="btn primary" onclick="act('${phase}')">Continue</button>`,
+    );
+  }
+}
+function heading() {
+  const phase = state.phase;
+  document.body.dataset.phase = phase;
+  $("chapter").innerHTML =
+    "<span>" +
+    num(id) +
+    " <em>/ 12</em></span><b>" +
+    esc(round().chapter) +
+    "</b>";
+  $("teams").textContent =
+    (demo ? "Demo · " : "") + state.teams.length + " teams";
+  $("eyebrow").textContent = phase + "   /   " + num(id);
+  $("title").textContent = spec().title;
+  $("question").textContent =
+    phase === "predict"
+      ? round().predict
+      : phase === "debrief"
+        ? round().debrief
+        : round().prompt;
+  document.title = spec().title + " · ML Arena";
+  if ($("figure").dataset.id !== String(id)) {
+    $("figure").innerHTML = chapterFigure(id);
+    $("figure").dataset.id = id;
+  }
+  if (projected) {
+    $("nav").innerHTML = ["predict", "challenge", "debrief"]
+      .map(
+        (p) =>
+          `<button class="${p === phase ? "active" : ""}" onclick="${demo ? "showExample" : "projectionControl"}('${p}')">${p}</button>`,
+      )
+      .join("");
+    $("hint").textContent =
+      "ISEN  /  TOULON     +     " +
+      (demo ? "Sample data" : live ? "Classroom" : "Practice");
+    $("info").textContent = demo ? "Exit preview" : "Exit projection";
+    $("info").onclick = () =>
+      demo ? location.assign("?chapter=" + id) : project();
+  } else {
+    $("hint").textContent = live
+      ? "Shared classroom · Updates every 2s"
+      : "Local practice · This browser only";
+    $("info").textContent = "Rules & credits";
+    $("info").onclick = about;
+  }
 }
 
 function render() {
@@ -517,19 +591,12 @@ function render() {
     )
     .join("");
   if (online && state.host) $("nav").children[1].hidden = true;
-  $("eyebrow").textContent =
-    state.phase.toUpperCase() + " · " + num(id) + " / 12";
-  $("title").textContent = spec().title;
-  document.title = spec().title + " · ML Arena";
-  document
-    .querySelector(".hero")
-    .style.setProperty(
-      "--art",
-      'url("../images/ml/workshop/' + num(id) + '.webp")',
-    );
-  $("hint").textContent = live
-    ? "Shared classroom · Updates every 2s"
-    : "Local practice · This browser only";
+  heading();
+  $("full").setAttribute(
+    "aria-label",
+    projected && !demo ? "Exit projection" : "Toggle fullscreen",
+  );
+  $("full").title = $("full").getAttribute("aria-label");
   const ranks = new Map(
     [...document.querySelectorAll("[data-team]")].map((el) => [
       el.dataset.team,
@@ -537,14 +604,16 @@ function render() {
     ]),
   );
   $("body").innerHTML =
-    (!live
+    (!live && !projected
       ? `<div class="room-bar"><div><b>Teaching a class?</b> <span>Use Supabase for shared scores. WebRTC requires an open host tab.</span></div><div class="controls"><button class="btn primary" onclick="cloud.configure()">${ic(1)} Supabase class</button><button class="btn" onclick="openClass(false)">Host via WebRTC</button>${classroom.hasSaved() ? '<button class="btn" onclick="openClass(true)">Resume class</button>' : ""}</div></div>`
       : "") +
-    toolbar() +
-    (sample ? "" : phaseView()) +
-    (state.phase === "predict" && tab === 0 && !sample
-      ? selectorForHost()
-      : [board, student, instructor][tab]());
+    (projected ? "" : toolbar()) +
+    phaseView() +
+    (projected && state.phase !== "challenge"
+      ? ""
+      : state.phase === "predict" && tab === 0
+        ? selectorForHost()
+        : [board, student, instructor][tab]());
   if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
     for (const el of document.querySelectorAll("[data-team]")) {
       const delta = ranks.get(el.dataset.team) - el.getBoundingClientRect().top;
@@ -564,51 +633,38 @@ function selectorForHost() {
 }
 function board() {
   const metric = all ? "total" : "points";
-  const examples = [
-    "Night Wolves",
-    "Skyhawks",
-    "Draco",
-    "Red Foxes",
-    "Tigers",
-    "Cobras",
-    "Night Owls",
-    "Kodiak",
-  ].map((name, i) => ({
-    i,
-    name,
-    points: i < 6 ? 92 - 4 * i : null,
-    attempts: i < 6 ? 1 + (i % 3) : 0,
-    total:
-      Math.min(id - 1, 8) * [75, 83, 89, 87, 68, 73, 81, 62][i] +
-      (i < 6 ? 92 - 4 * i : 0),
-  }));
-  const list = (sample ? examples : [...state.teams]).sort(
+  const list = [...state.teams].sort(
     (a, b) => (b[metric] ?? -1) - (a[metric] ?? -1),
   );
   let rank = 0,
     last = -1;
-  return `<div class="bar spread"><h2>Leaderboard</h2><div class="controls">${state.host ? selector() : ""}<div class="tabs"><button class="${!all ? "chosen" : ""}" onclick="all=false;render()">Round</button><button class="${all ? "chosen" : ""}" onclick="all=true;render()">Best 9</button></div></div></div>
- ${sample ? '<div class="spread bar"><span class="orange mono">Example scores · Preview only</span><button class="btn" onclick="sample=false;render()">Exit preview</button></div>' : ""}
+  return `<div class="split"><section><div class="section-head spread"><h2>Leaderboard</h2><div class="controls">${state.host && !projected ? selector() : ""}<div class="tabs"><button class="${!all ? "chosen" : ""}" onclick="all=false;render()">Round</button><button class="${all ? "chosen" : ""}" onclick="all=true;render()" title="Best nine chapters">Overall</button></div></div></div>
  ${state.frozen ? '<p class="orange">Rankings frozen · New results are hidden until reveal.</p>' : ""}
  ${myResult(list, metric)}<div class="panel">${
-   list.length
-     ? `<table class="board"><thead><tr><th>Rank</th><th>Team</th><th class="hide">Attempts</th><th>Round</th><th>Points</th></tr></thead><tbody>${(projected
-         ? list
-             .filter((t) => (all ? t.total > 0 : t.points !== null))
-             .slice(0, 5)
-         : list
-       )
-         .map((t, i) => {
-           let pts = t[metric];
-           if (pts !== last) {
-             rank = i + 1;
-             last = pts;
-           }
-           return `<tr data-team="${t.i}" style="cursor:default"><td><span class="rank" style="color:${["#ffcc6c", "#d2dbea", "#df9160"][rank - 1] || "#929bad"}">${pts === null ? "–" : num(rank)}</span></td><td>${team(t)}</td><td class="hide">${t.attempts} / 3</td><td>${t.points ?? (t.attempts ? "Review" : "Pending")}</td><td><div class="flex" style="justify-content:flex-end"><div class="meter"><div style="width:${(pts || 0) / (all ? 9 : 1)}%"></div></div><b class="points">${pts ?? "–"}</b></div></td></tr>`;
-         })
-         .join("")}</tbody></table>`
-     : `<div class="pad stack">${briefText()}<div class="controls">${online && state.host ? "<p>Show the class QR code to register teams.</p>" : '<button class="btn primary" onclick="go(1)">' + ic(1) + " Join as a team</button>"}${!live ? '<button class="btn" onclick="sample=true;render()">Preview leaderboard</button>' : ""}${state.host ? '<button class="btn" onclick="go(2)">Instructor controls</button>' : ""}</div></div>`
- }</div>
+   projected && !list.some((t) => (all ? t.total > 0 : t.points !== null))
+     ? '<div class="empty">' +
+       (state.frozen
+         ? "Waiting for the reveal"
+         : "Waiting for the first score") +
+       "</div>"
+     : list.length
+       ? `<table class="board"><thead><tr><th>Rank</th><th>Team</th><th class="hide">Attempts</th><th>Score</th></tr></thead><tbody>${(projected
+           ? list
+               .filter((t) => (all ? t.total > 0 : t.points !== null))
+               .slice(0, 5)
+           : list
+         )
+           .map((t, i) => {
+             let pts = t[metric];
+             if (pts !== last) {
+               rank = i + 1;
+               last = pts;
+             }
+             return `<tr class="${rank === 1 && pts !== null ? "lead" : ""}" data-team="${t.i}" style="cursor:default"><td><span class="rank">${pts === null ? "–" : num(rank)}</span></td><td>${team(t)}</td><td class="hide">${t.attempts} / 3</td><td><div class="flex" style="justify-content:flex-end"><div class="meter"><div style="width:${(pts || 0) / (all ? 9 : 1)}%"></div></div><b class="points">${pts ?? "–"}</b></div></td></tr>`;
+           })
+           .join("")}</tbody></table>`
+       : `<div class="pad stack">${briefText()}<div class="controls">${online && state.host ? "<p>Show the class QR code to register teams.</p>" : '<button class="btn primary" onclick="go(1)">' + ic(1) + " Join as a team</button>"}${!live ? '<button class="btn" onclick="previewBoard()">Preview leaderboard</button>' : ""}${state.host ? '<button class="btn" onclick="go(2)">Instructor controls</button>' : ""}</div></div>`
+ }</div></section>${participation()}</div>
 `;
 }
 function controlButtons() {
@@ -794,6 +850,7 @@ function review(t, j) {
 }
 $("full").innerHTML = ic(3);
 $("full").onclick = async () => {
+  if (projected && !demo) return project();
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
@@ -834,7 +891,7 @@ function openClass(resume, restoring = false) {
       online = true;
       state = null;
       tab = 0;
-      sample = false;
+
       previous = "";
       closeModal();
       await sync(null, true);
@@ -848,7 +905,9 @@ function openClass(resume, restoring = false) {
     },
   );
 }
-if (cloud.guest && !lan) {
+if (demo) {
+  showExample(preview);
+} else if (cloud.guest && !lan) {
   sync();
 } else if (guest) {
   $("mode").textContent = "CONNECTING";

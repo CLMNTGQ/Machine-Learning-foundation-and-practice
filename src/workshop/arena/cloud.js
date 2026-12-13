@@ -73,7 +73,6 @@ globalThis.cloud = (() => {
       online = true;
       state = null;
       tab = 0;
-      sample = false;
       previous = "";
       closeModal();
       await sync(null, true);

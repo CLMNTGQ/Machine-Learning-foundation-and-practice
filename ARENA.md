@@ -2,13 +2,15 @@
 
 Open [ML Arena](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/arena/) in a browser. The workshop build extracts the 12 PREDICT questions, CHALLENGE prompts, durations, lab links and DEBRIEF prompts from the V2 slide deck.
 
+[Preview Chapter 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/arena/?chapter=7&preview=challenge) to switch between Predict, Challenge and Debrief with sample data. This preview is separate from live sessions. Chapter graphics illustrate concepts. Scores and participation in live sessions come from the class.
+
 ## Supabase classroom
 
 1. Before projecting, choose **Supabase class**. Open **Where is my instructor code?** and copy the read-only query to the dedicated project's SQL editor. Only the project administrator can retrieve the instructor code. Store it privately and enter it in Arena. The code controls every class in the project.
 2. Select **Create class**. Share the QR or student link. Note the class ID if you teach several classes. Use **Resume class** with the same code and ID on any computer. An empty ID resumes the latest class.
 3. Choose a chapter and use **Present linked slides** in the instructor tab. The V2 presentation opens on PREDICT. Entering PREDICT opens voting, entering CHALLENGE starts the Arena timer and entering DEBRIEF ends submissions and reveals results. Keep the two tabs open in the same browser for slide navigation to trigger these actions. Marp clock adjustments affect only the slide timer. Control the shared clock in Arena.
 4. Each student can vote once per browser and revise their vote. Use one browser per team for submissions. Keep that browser and its site data to preserve team identity. Use aliases and never submit personal information.
-5. Press **Project** for a simplified top-five display. **Freeze** hides new grades until **Reveal** or **Debrief & reveal**. **Instructor** shows attempts and lets you adjust the three components. Export all chapter scores with **Scores CSV**.
+5. Press **Project** for a top-five display and a participation grid. Each filled cell counts one team that submitted. Use the phase names in the header to control the session. Use the top-right icon to exit projection. **Freeze** hides new grades until **Reveal** or **Debrief & reveal**. **Instructor** shows attempts and lets you adjust the three components. Export all chapter scores with **Scores CSV**.
 6. Close the round before leaving if you want to stop submissions. Closing the instructor tab leaves the Supabase session running. Timers use the database clock. Polling retries automatically. If a submission times out, check your attempt count before retrying.
 
 ## Scoring and interpretation

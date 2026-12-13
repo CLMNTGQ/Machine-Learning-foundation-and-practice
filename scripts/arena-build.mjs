@@ -23,6 +23,11 @@ const rounds = slides.flatMap((slide, i) => {
   return [
     {
       id: Number(num),
+      chapter: slides
+        .slice(0, i + 1)
+        .reverse()
+        .find((s) => s.includes("header: '[" + Number(num) + "]"))
+        .match(/header: '\[\d+\] — ([^']+)'/)[1],
       seconds: 60 * Number(time),
       prompt: prompt.replaceAll("`", ""),
       lab,

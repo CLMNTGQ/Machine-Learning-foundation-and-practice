@@ -8,15 +8,17 @@
   <header>
     <div class="wrap">
       <div class="brand">
-        <svg viewBox="0 0 46 36" fill="#ff723c">
+        <svg viewBox="0 0 50 28" aria-hidden="true">
           <path
-            d="M1 33 16 3h7L8 33zm12 0L28 3h7l-4 30h-8l3-17-6 17zm22 0 2-17 8 17z"
+            fill="#ff4000"
+            d="M0 28L12 0H22L10 28ZM14 28L26 0H36L24 28ZM28 28L40 0H50L38 28Z"
           /></svg
-        ><span>ML <em>ARENA</em></span>
+        >ML Arena
       </div>
+      <div id="chapter"></div>
       <nav id="nav"></nav>
-      <div class="flex">
-        <span class="small"><span id="mode"></span></span
+      <div class="flex status">
+        <span id="mode"></span><span id="teams"></span
         ><button
           class="square"
           id="full"
@@ -25,27 +27,32 @@
       </div>
     </div>
   </header>
-  <main class="wrap shell">
+  <main>
     <section class="hero">
-      <div>
-        <div class="eyebrow" id="eyebrow"></div>
-        <h1 id="title"></h1>
-        <button class="brief" onclick="brief()">
-          Challenge brief &amp; lab ↗
-        </button>
-      </div>
-      <div class="time">
-        <div id="state" class="live"></div>
-        <div class="digits" id="time"></div>
-        <div class="track"><div id="line"></div></div>
-        <span class="small" id="count"></span>
+      <div class="wrap banner">
+        <div class="intro">
+          <div class="eyebrow" id="eyebrow"></div>
+          <h1 id="title"></h1>
+          <p id="question"></p>
+          <button class="brief" onclick="brief()">
+            Challenge brief &amp; lab ↗
+          </button>
+        </div>
+        <div id="figure"></div>
+        <div class="time">
+          <div id="state"></div>
+          <div class="digits" id="time"></div>
+          <div class="track"><div id="line"></div></div>
+          <span class="small" id="count"></span>
+        </div>
       </div>
     </section>
-    <div id="body"></div>
-    <div class="spread foot">
+    <div class="wrap" id="body"></div>
+    <footer class="wrap spread foot">
+      <span>Machine learning &nbsp; / &nbsp; Foundations and practice</span>
       <span id="hint"></span
-      ><button onclick="about()">Rules &amp; credits</button>
-    </div>
+      ><button id="info" onclick="about()">Rules &amp; credits</button>
+    </footer>
   </main>
   <dialog id="modal"></dialog>
   <div id="notice" hidden></div>
@@ -56,5 +63,6 @@
   <script src="peerjs.min.js"></script>
   <script src="classroom.js"></script>
   <script src="cloud.js"></script>
+  <script src="graphics.js"></script>
   <script src="app.js"></script>
 </html>
