@@ -12,6 +12,14 @@ const rounds = slides.flatMap((slide, i) => {
   const [, lab] = slide.match(/\[Lab \d+\]\(([^)]+)\)/);
   if (!slide.includes("arena/?chapter=" + Number(num) + ")"))
     throw Error("Arena mismatch " + num);
+  const activity = (name) =>
+    slides.findIndex((s) => s.includes(num + "   /   " + name + " "));
+  const predict = activity("PREDICT"),
+    debrief = activity("DEBRIEF");
+  const question = (index) =>
+    slides[index].match(/## [^\n]+\n\n([^\n]+)/)[1].replaceAll("`", "");
+  if (!(predict >= 0 && predict < i && debrief > i))
+    throw Error("Invalid sequence " + num);
   return [
     {
       id: Number(num),
@@ -19,6 +27,10 @@ const rounds = slides.flatMap((slide, i) => {
       prompt: prompt.replaceAll("`", ""),
       lab,
       slide: i + 1,
+      predict: question(predict),
+      debrief: question(debrief),
+      predictSlide: predict + 1,
+      debriefSlide: debrief + 1,
     },
   ];
 });

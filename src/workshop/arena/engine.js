@@ -1,4 +1,3 @@
-// One submission is a snapshot of the lab results. Only the instructor awards points.
 globalThis.arena = (() => {
   const specs = [
     [
@@ -66,6 +65,193 @@ globalThis.arena = (() => {
     dataset,
     fields: fields.split("|"),
   }));
+  // Each check compares reported evidence with a decision, then checks two concepts.
+  // Free-form notebook evidence remains available for instructor review.
+  const quizzes = [
+    [
+      "70|30|0|100",
+      "Which passenger changes class?",
+      "0 → 1|1 → 0",
+      "Which metric counts recovered survivors?|Recall|Accuracy|Specificity",
+      "Where should the split be learned?|Validation|Training|Test",
+      0,
+      1,
+    ],
+    [
+      "Yes|No|Unsure",
+      "Which AP is higher?",
+      "Leaky|Clean|Tie",
+      "Which rows fit the imputer?|All|Training|Validation",
+      "Which column gives away the answer?|fare|pclass|survived",
+      1,
+      2,
+    ],
+    [
+      "Overshoot the ceiling|Stay below it|Always match it",
+      "Which MAE is lower?",
+      "My run|Linear baseline|Tie",
+      "Which rate diverges here?|0.01|0.1|1.1",
+      "How is MAE expressed after conversion?|Dollars|Squared dollars|Percent",
+      2,
+      0,
+    ],
+    [
+      "0|10|990|1,000",
+      "Which queue catches more frauds?",
+      "Default|Balanced|Tie",
+      "Two more frauds in 20 change precision by…|2 percentage points|10 percentage points|20 percentage points",
+      "Recall divides hits by…|All actual frauds|20|All payments",
+      1,
+      0,
+    ],
+    [
+      "Sex|Class|Age|Fare|Other",
+      "Which has the highest validation AP?",
+      "Shallow|Full|Forest|Boosting",
+      "What follows a path through a tree?|A weight vector|An average of scores|Successive feature tests",
+      "A large positive train minus validation gap suggests…|Underfitting|Overfitting|Perfect calibration",
+      2,
+      1,
+    ],
+    [
+      "Always|It can change|Never",
+      "How does test accuracy compare to the fold mean?",
+      "Higher|Lower|Equal",
+      "What describes fold variability?|Standard deviation|Test accuracy|Mean",
+      "When should the test set influence selection?|Every fold|After every run|Never",
+      0,
+      2,
+    ],
+    [
+      "Alcohol|Proline|Neither",
+      "Noise at 0.70 compared with 0.30",
+      "Less|Same|More",
+      "What label denotes DBSCAN noise in sklearn?|-1|0|1",
+      "Which method assigns every point here?|DBSCAN|K-means|Neither",
+      0,
+      1,
+    ],
+    [
+      "Flag|Do not flag|Need context",
+      "Which queue leads at 100?",
+      "PCA|Isolation Forest|Tie",
+      "What does precision at 100 measure?|Share of all frauds found|Frauds among the first 100 divided by 100|Average rank",
+      "Can AP rank the queues differently?|Yes|No|Only for ties",
+      1,
+      0,
+    ],
+    [
+      "Continue|Stop and investigate|Unsure",
+      "Training falls and validation rises. Which curve warns of poor generalization?",
+      "Training|Validation|Neither",
+      "Which setting takes smaller Adam steps, all else equal?|1e-3|1e-6|Identical",
+      "Why invert target scaling?|Report MAE in dollars|Increase sample size|Remove outliers",
+      1,
+      0,
+    ],
+    [
+      "Original both|Frozen both|Original then frozen|Frozen then original",
+      "Lower MAE at 25 and 100 labels, respectively (prefer original on ties)",
+      "Original / original|Frozen / frozen|Original / frozen|Frozen / original",
+      "Where is the target scaler fitted?|Northern source|Southern validation|Southern training subset",
+      "What stays frozen?|Northern network weights|Ridge coefficients|Target labels",
+      2,
+      0,
+    ],
+    [
+      "Yes|No|Unsure",
+      "How did the absolute TPR gap change?",
+      "Shrank|Grew|Unchanged",
+      "What is the TPR denominator?|Entire group|Actual positives in group|Predicted positives",
+      "Can other features proxy for recorded sex?|Never|Only if identical|Yes",
+      1,
+      2,
+    ],
+    [
+      "Accept both|Reject both|Accept null age only|Accept text fare only",
+      "Did all three tests pass (score tolerance 0.000001)?",
+      "Yes|No",
+      "Which status for nonnumeric fare in this lab?|200|422|500",
+      "What checks prediction parity?|HTTP success|Service uptime|Compare scores on the same row",
+      1,
+      2,
+    ],
+  ].map(([vote, label, options, method, why, m, w]) => ({
+    vote: vote.split("|"),
+    questions: [
+      [label, ...options.split("|")],
+      method.split("|"),
+      why.split("|"),
+    ],
+    m,
+    w,
+  }));
+  function autoGrade(id, v, answers) {
+    const q = quizzes[id - 1];
+    check(
+      Array.isArray(answers) &&
+        answers.length === 3 &&
+        answers.every(
+          (a, i) =>
+            Number.isInteger(a) && a >= 0 && a < q.questions[i].length - 1,
+        ),
+      "Answer all three checks.",
+    );
+    const [a, b, c, d] = v.map(Number);
+    const higher = (x, y) => (Math.abs(x - y) < 1e-10 ? 2 : x > y ? 0 : 1);
+    let choice;
+    switch (id) {
+      case 1:
+        check(
+          [0, 1].includes(b) && [0, 1].includes(c),
+          "Use 0 or 1 for both predictions.",
+        );
+        choice = b === c ? -1 : b;
+        break;
+      case 2:
+        choice = higher(a, b);
+        break;
+      case 3:
+        choice = [0.01, 0.1].includes(a) ? higher(c, b) : -1;
+        break;
+      case 4:
+        choice = higher(a, b);
+        break;
+      case 5:
+        choice = +v[answers[0]] === Math.max(a, b, c, d) ? answers[0] : -1;
+        break;
+      case 6:
+        choice = higher(d, b);
+        break;
+      case 7:
+        choice = a >= b && b >= c ? (a === c ? 1 : 0) : -1;
+        break;
+      case 8:
+        choice = [a, b].every(
+          (n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-8,
+        )
+          ? higher(a, b)
+          : -1;
+        break;
+      case 9:
+        choice = 1;
+        break;
+      case 10:
+        choice = a <= b ? (c <= d ? 0 : 2) : c <= d ? 3 : 1;
+        break;
+      case 11:
+        choice = higher(Math.abs(a - b), Math.abs(c - d));
+        break;
+      case 12:
+        choice = Math.abs(a - b) <= 1e-6 && c === 200 && d === 422 ? 0 : 1;
+        break;
+    }
+    return [
+      choice === answers[0] ? 60 : 0,
+      q.m === answers[1] ? 20 : 0,
+      q.w === answers[2] ? 20 : 0,
+    ];
+  }
   const fresh = () => ({
     teams: [],
     current: 1,
@@ -138,6 +324,24 @@ globalThis.arena = (() => {
       s.teams.push({ name, key: who });
       return;
     }
+    if (a.op === "vote") {
+      const t = s.teams.findIndex((x) => x.key === who);
+      check(
+        who &&
+          s.current === a.id &&
+          r.phase === "predict" &&
+          Number.isInteger(a.vote) &&
+          quizzes[a.id - 1].vote[a.vote],
+        "Voting closed",
+      );
+      const voters = (r.votes ??= {});
+      check(
+        Object.hasOwn(voters, who) || Object.keys(voters).length < 120,
+        "Voting capacity reached",
+      );
+      voters[who] = a.vote;
+      return;
+    }
     if (a.op === "lock" || a.op === "submit") {
       const t = s.teams.findIndex((x) => x.key === who);
       check(
@@ -159,12 +363,28 @@ globalThis.arena = (() => {
         );
       const runs = (r.entries[t] ??= []);
       check(runs.length < 3, "Three attempts already used.");
-      runs.push({ values, reason: clean(a.reason, 800), time: Date.now() });
+      const grade = autoGrade(a.id, values, a.answers);
+      runs.push({
+        values,
+        answers: a.answers,
+        grade,
+        reason: clean(a.reason, 800),
+        time: Date.now(),
+      });
       return;
     }
     check(host, "Instructor access required.");
     switch (a.op) {
+      case "predict":
+      case "debrief":
+        check(s.current === a.id);
+        r.left = left(r);
+        r.end = 0;
+        r.phase = a.op;
+        if (a.op === "debrief") r.frozen = null;
+        break;
       case "launch":
+        r.phase = "challenge";
       case "select": {
         if (s.current !== a.id) {
           const prev = s.rounds[s.current - 1];
@@ -177,6 +397,7 @@ globalThis.arena = (() => {
         break;
       }
       case "start":
+        r.phase = "challenge";
         check(a.id === s.current && left(r) > 0 && !r.end);
         r.end = Date.now() + r.left;
         break;
@@ -227,18 +448,37 @@ globalThis.arena = (() => {
     const teams = s.teams.map((t, i) => {
       const runs = (r.frozen || r.entries)[i] || [],
         points = score(best(runs));
-      const total = s.rounds.reduce(
-        (sum, x) => sum + (score(best((x.frozen || x.entries)[i])) || 0),
-        0,
+      const history = s.rounds.map((x) =>
+        score(best((x.frozen || x.entries)[i])),
       );
-      return { i, name: t.name, points, total, attempts: runs.length };
+      const total = history
+        .filter((n) => n !== null)
+        .sort((a, b) => b - a)
+        .slice(0, 9)
+        .reduce((a, b) => a + b, 0);
+      const improved = runs.length > 1 && points > score(runs[0]);
+      return {
+        i,
+        name: t.name,
+        points,
+        total,
+        attempts: r.entries[i]?.length || 0,
+        improved,
+        history: host || i === me ? history : undefined,
+      };
     });
+    const votes = Object.values(r.votes || {});
     return {
       id,
       current: s.current,
       teams,
       host,
       me,
+      phase: r.phase || "challenge",
+      vote: r.votes?.[who],
+      poll: quizzes[id - 1].vote.map(
+        (_, i) => votes.filter((x) => x === i).length,
+      ),
       now: Date.now(),
       end: r.end,
       left: r.left,
@@ -246,11 +486,10 @@ globalThis.arena = (() => {
       frozen: !!r.frozen,
       lock: r.locks[me],
       runs: (r.entries[me] || []).map((e) => ({
-        ...e,
         grade: r.frozen ? undefined : e.grade,
       })),
       reviews: host ? r.entries : null,
     };
   }
-  return { specs, fresh, apply, view, score, left };
+  return { quizzes, specs, fresh, apply, view, score, left };
 })();

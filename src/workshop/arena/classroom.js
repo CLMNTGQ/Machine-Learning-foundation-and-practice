@@ -20,14 +20,25 @@ globalThis.classroom = (() => {
   const pending = new Map();
   const code = () => (guest ? room : roomId);
   const link = () =>
-    location.origin + location.pathname + "?v=live1#room=" + roomId;
+    location.origin + location.pathname + "?v=live2#room=" + roomId;
   const teamKey = () => {
     const k = "ml-arena-team-" + room;
     if (!localStorage.getItem(k)) localStorage.setItem(k, token());
     return localStorage.getItem(k);
   };
+  let revision = 0,
+    lastRevision = null,
+    cache;
   function persist(next) {
-    localStorage.setItem(storageKey, JSON.stringify(next));
+    // Limit writes to changed chapters. A full class can exceed localStorage if duplicated.
+    const bucket = (next.bucket ||= token());
+    for (const [i, r] of next.rounds.entries()) {
+      if (session?.rounds[i] !== r)
+        localStorage.setItem(storageKey + bucket + i, JSON.stringify(r));
+    }
+    next.roomId = roomId;
+    revision++;
+    localStorage.setItem(storageKey, JSON.stringify({ ...next, rounds: null }));
     session = next;
   }
   function processRequest(packet, host) {
@@ -36,11 +47,24 @@ globalThis.classroom = (() => {
     if (!host && (!/^[a-f0-9]{32}$/.test(key) || typeof key !== "string"))
       throw Error("Invalid team key");
     if (action) {
-      if (!host && !["join", "submit", "lock"].includes(action.op))
+      if (!host && !["join", "submit", "lock", "vote"].includes(action.op))
         throw Error("Instructor access required.");
       if (!host && action.op !== "join" && id !== session.current)
         throw Error("The active round has changed.");
-      const next = structuredClone(session);
+      const next = {
+        ...session,
+        teams: session.teams.slice(),
+        rounds: session.rounds.slice(),
+      };
+      for (const i of new Set([
+        session.current,
+        id,
+        action.op === "select" ? action.id : id,
+      ])) {
+        if (!Number.isInteger(i) || !rounds[i - 1])
+          throw Error("Invalid round");
+        next.rounds[i - 1] = structuredClone(session.rounds[i - 1]);
+      }
       arena.apply(
         next,
         { ...action, id: host && action.op === "select" ? action.id : id },
@@ -49,6 +73,7 @@ globalThis.classroom = (() => {
       );
       persist(next);
     }
+    if (!host && !action && packet.revision === revision) return null;
     const result = arena.view(session, session.current, host, key);
     if (host) result.links = [link()];
     return result;
@@ -58,6 +83,7 @@ globalThis.classroom = (() => {
       c.close();
       return;
     }
+    const replies = new Map();
     c.on("data", (raw) => {
       let seq;
       try {
@@ -66,8 +92,17 @@ globalThis.classroom = (() => {
         const packet = JSON.parse(raw);
         if (!Number.isSafeInteger(packet.seq)) return;
         seq = packet.seq;
+        if (replies.has(seq)) return c.send(replies.get(seq));
         const value = processRequest(packet, false);
-        c.send(JSON.stringify({ seq, value }));
+        const response = JSON.stringify({
+          seq,
+          value,
+          revision,
+          now: Date.now(),
+        });
+        replies.set(seq, response);
+        if (replies.size > 4) replies.delete(replies.keys().next().value);
+        c.send(response);
       } catch (e) {
         if (c.open) c.send(JSON.stringify({ seq, error: e.message }));
       }
@@ -101,15 +136,19 @@ globalThis.classroom = (() => {
       joining = false;
       if (conn !== c) return c.close();
       ready = true;
+      lastRevision = null;
       sync();
     });
+    const replies = new Map();
     c.on("data", (raw) => {
       try {
-        const { seq, value, error } = JSON.parse(raw);
+        const { seq, value, error, revision: rev, now } = JSON.parse(raw);
         const req = pending.get(seq);
         if (!req) return;
         pending.delete(seq);
         if (error) return req.reject(Error(error));
+        if (value === null && cache && rev === lastRevision)
+          return req.resolve({ ...cache, now: Number(now) });
         // Never enable instructor controls or render arbitrary HTML from a peer.
         if (
           !rounds[value.current - 1] ||
@@ -124,6 +163,10 @@ globalThis.classroom = (() => {
         value.teams = value.teams.map((t, i) => ({
           i,
           name: String(t.name),
+          improved: Boolean(t.improved),
+          history: Array.isArray(t.history)
+            ? t.history.map((x) => (x === null ? null : Number(x)))
+            : undefined,
           attempts: Number(t.attempts),
           total: Number(t.total),
           points: t.points === null ? null : Number(t.points),
@@ -131,6 +174,8 @@ globalThis.classroom = (() => {
         value.runs = value.runs.map((e) => ({
           grade: Array.isArray(e.grade) ? e.grade.map(Number) : undefined,
         }));
+        lastRevision = rev;
+        cache = value;
         req.resolve(value);
       } catch {
         c.close();
@@ -200,12 +245,22 @@ globalThis.classroom = (() => {
   function host(chapter, resume, onReady, onFailure) {
     const old = resume && localStorage.getItem(storageKey);
     const next = old ? JSON.parse(old) : arena.fresh();
+    if (!next.rounds)
+      next.rounds = rounds.map((_, i) =>
+        JSON.parse(localStorage.getItem(storageKey + next.bucket + i)),
+      );
     if (!old) next.current = chapter;
-    roomId = (resume && sessionStorage.getItem(hostKey)) || token();
+    roomId =
+      (resume && (next.roomId || sessionStorage.getItem(hostKey))) || token();
     start(
       true,
       () => {
+        const before = JSON.parse(localStorage.getItem(storageKey));
         persist(next);
+        if (before?.bucket && before.bucket !== next.bucket)
+          rounds.forEach((_, i) =>
+            localStorage.removeItem(storageKey + before.bucket + i),
+          );
         sessionStorage.setItem(hostKey, roomId);
         onReady();
       },
@@ -237,7 +292,15 @@ globalThis.classroom = (() => {
           reject(e);
         },
       });
-      conn.send(JSON.stringify({ key: teamKey(), action, id, seq }));
+      conn.send(
+        JSON.stringify({
+          key: teamKey(),
+          revision: lastRevision,
+          action,
+          id,
+          seq,
+        }),
+      );
     });
   }
   function stop() {

@@ -60,6 +60,8 @@
   // The classroom kit opens the shared arena in this instructor tab.
   // Use browser Back to return to the same slide. The server owns the round clock.
   const classroom = document.querySelector('meta[name="arena-classroom"]');
+  const arenaKey=new URLSearchParams(location.search).get("arenaSync")
+  const channel=arenaKey&&window.BroadcastChannel?new BroadcastChannel(arenaKey):null
   const saved = new Map();
   let current = -1, remaining = 0, deadline = 0;
   function draw() {
@@ -101,6 +103,7 @@
         saved.set(current, deadline ? Math.max(0, deadline - now) : remaining);
       }
       current = index;
+      if(!panel.hidden)channel?.postMessage(index+1)
       remaining = saved.get(index) ?? durations[index] * 1000;
       deadline = remaining ? now + remaining : 0;
       if (remaining || durations[index]) draw();
