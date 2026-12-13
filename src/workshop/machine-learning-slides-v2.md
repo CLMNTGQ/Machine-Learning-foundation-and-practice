@@ -4,7 +4,6 @@ theme: deftech3
 size: 16:9
 paginate: true
 class: compact
-header: 'Machine Learning — Foundations and Practice'
 footer: '43.1240° N · 5.9280° E'
 style: |
   section { --frame-right:calc(30% + 44px); --deftech-author:""; }
@@ -33,6 +32,7 @@ style: |
 
 ---
 
+<!-- header: '[0] — Course Roadmap & Learning Objectives' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
@@ -104,6 +104,7 @@ A predicts a numerical amount. B predicts membership in one of two classes.
 
 ---
 
+<!-- header: '[1] — What Is Machine Learning?' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
@@ -195,6 +196,7 @@ Which rule would you keep? Give the score and the number of survivors it missed.
 
 ---
 
+<!-- header: '[2] — Data and Preprocessing' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/type/type1.png)
@@ -286,6 +288,7 @@ Which columns survive your audit? Where did the imputer learn its median?
 
 ---
 
+<!-- header: '[3] — Linear Models and Gradient Descent' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
@@ -377,6 +380,7 @@ Where did the line miss on the housing plot? Compare your MAE in dollars with th
 
 ---
 
+<!-- header: '[4] — Evaluating a Model' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
@@ -468,6 +472,7 @@ Report the fraud count in each top-20 queue. How much would recall increase if y
 
 ---
 
+<!-- header: '[5] — Decision Trees and Ensembles' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
@@ -559,6 +564,7 @@ Which tree had the larger train–validation gap? Did the extra depth help on va
 
 ---
 
+<!-- header: '[6] — k-Nearest Neighbours, Support Vector Machines, and Model Selection' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
@@ -641,6 +647,7 @@ Did scaling change the nearest neighbour? Find the most frequent mistake in the 
 
 ---
 
+<!-- header: 'Day 2 — Review of Chapters 1–6' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
@@ -755,6 +762,7 @@ A. Using test scores to select the winner makes that test set part of model sele
 
 ---
 
+<!-- header: '[7] — Clustering' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
@@ -846,6 +854,7 @@ Point to one group that survives a change of settings. What would make you doubt
 
 ---
 
+<!-- header: '[8] — Dimensionality Reduction and Anomaly Detection' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
@@ -937,6 +946,7 @@ Did the two metrics agree? Use the fraud rate to explain how much the ranking he
 
 ---
 
+<!-- header: '[9] — Neural Networks' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
@@ -1028,6 +1038,7 @@ Compare your MAE in dollars with the reference. Which observation would contradi
 
 ---
 
+<!-- header: '[10] — Representations and Transfer Learning' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
@@ -1119,6 +1130,7 @@ Did more labels change your choice? How does the geographic split limit your con
 
 ---
 
+<!-- header: '[11] — Trustworthy Machine Learning' -->
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
@@ -1210,6 +1222,7 @@ Show the group counts alongside the rates. What can you conclude about this hist
 
 ---
 
+<!-- header: '[12] — From Notebook to Product' -->
 <!-- _class: concept image-right -->
 
 ![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
