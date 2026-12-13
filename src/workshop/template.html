@@ -1,13 +1,33 @@
 <style>
 #activity-clock {
-  position: fixed; right: 1rem; top: 1rem; z-index: 20;
-  background: #111211; color: white; padding: 6px 10px;
-  font: 16px monospace; border-radius: 5px;
+  position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 20;
+  background: #111211; color: white; padding: 2px 4px;
+  font: 13px monospace; border-radius: 5px;
 }
-#activity-clock button { color: inherit; background: none; border: 0; cursor: pointer; font: inherit }
+#activity-clock button { color: inherit; background: none; border: 0; cursor: pointer; font: inherit; padding: 4px }
 #activity-clock.warning { background: #ff8000; color: #111211 }
 #activity-clock.expired { background: #c01829 }
 @media print { #activity-clock { display: none } }
+/* Keep the Marp controls discoverable until fullscreen starts. */
+@media screen {
+  body[data-bespoke-view=""] .bespoke-marp-parent > .bespoke-marp-osc {
+    bottom: max(5px, env(safe-area-inset-bottom));
+    transform: translateX(-50%) scale(.78);
+    transform-origin: bottom center;
+  }
+  html:not(:fullscreen) body[data-bespoke-view=""] .bespoke-marp-parent:not(:fullscreen) > .bespoke-marp-osc {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: auto;
+  }
+}
+@media screen and (max-width: 520px) {
+  body[data-bespoke-view=""] .bespoke-marp-parent > .bespoke-marp-osc {
+    left: max(4px, env(safe-area-inset-left));
+    transform: scale(.65);
+    transform-origin: bottom left;
+  }
+}
 </style>
 <div id="activity-clock" hidden>
   <button type="button" title="Start or pause (T)"></button>
@@ -18,6 +38,24 @@
   const durations = {{seconds}};
   const panel = document.getElementById('activity-clock');
   const [toggle, reset] = panel.querySelectorAll('button');
+  // Marp hides its button when the browser blocks the Fullscreen API.
+  // Keep the native control in place and explain how to open the deck directly.
+  function checkFullscreen() {
+    const button = document.querySelector('button[data-bespoke-marp-osc="fullscreen"]');
+    if (!button || document.fullscreenEnabled || document.webkitFullscreenEnabled) return;
+    button.style.removeProperty('display');
+    button.title = 'Fullscreen unavailable in this browser';
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', event => {
+      event.stopImmediatePropagation();
+      if (window.self !== window.top) {
+        window.open(location.href, '_blank', 'noopener');
+      } else {
+        alert('This browser does not allow fullscreen for slides. Open this page in a browser with fullscreen support. On iPhone, try landscape mode and hide the browser toolbar.');
+      }
+    }, true);
+  }
+  window.addEventListener('load', () => setTimeout(checkFullscreen, 0));
   const slides = Array.from(document.querySelectorAll('svg[data-marpit-svg]'));
   const saved = new Map();
   let current = -1, remaining = 0, deadline = 0;
