@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="286" viewBox="0 0 1190 286" font-family="Inter, Arial, sans-serif" text-anchor="middle" fill="#111211">
+  <title>Five steps from prediction to evidence</title>
+  <path d="M149 55h170m-12 -9 12 9-12 9" stroke="#ff4000" stroke-width="3" fill="none"/>
+  <g transform="translate(115 55)">
+    <circle r="26" fill="#111211"/>
+    <text y="7" font-size="21" font-weight="bold" fill="white">01</text>
+    <text y="72" font-size="25" font-weight="bold">PREDICT</text>
+    <text y="116" font-size="23">Write down what</text>
+    <text y="145" font-size="23">you expect</text>
+    <text y="174" font-size="23">and why.</text>
+  </g>
+  <path d="M389 55h170m-12 -9 12 9-12 9" stroke="#ff4000" stroke-width="3" fill="none"/>
+  <g transform="translate(355 55)">
+    <circle r="26" fill="#111211"/>
+    <text y="7" font-size="21" font-weight="bold" fill="white">02</text>
+    <text y="72" font-size="25" font-weight="bold">COURSE</text>
+    <text y="116" font-size="23">Find a concept</text>
+    <text y="145" font-size="23">that helps explain</text>
+    <text y="174" font-size="23">your prediction.</text>
+  </g>
+  <path d="M629 55h170m-12 -9 12 9-12 9" stroke="#ff4000" stroke-width="3" fill="none"/>
+  <g transform="translate(595 55)">
+    <circle r="26" fill="#111211"/>
+    <text y="7" font-size="21" font-weight="bold" fill="white">03</text>
+    <text y="72" font-size="25" font-weight="bold">EXPERIMENT</text>
+    <text y="116" font-size="23">Run the lab in</text>
+    <text y="145" font-size="23">pairs and record</text>
+    <text y="174" font-size="23">what happens.</text>
+  </g>
+  <path d="M869 55h170m-12 -9 12 9-12 9" stroke="#ff4000" stroke-width="3" fill="none"/>
+  <g transform="translate(835 55)">
+    <circle r="26" fill="#111211"/>
+    <text y="7" font-size="21" font-weight="bold" fill="white">04</text>
+    <text y="72" font-size="25" font-weight="bold">CHALLENGE</text>
+    <text y="116" font-size="23">Make a decision</text>
+    <text y="145" font-size="23">and back it up</text>
+    <text y="174" font-size="23">with one result.</text>
+  </g>
+  <g transform="translate(1075 55)">
+    <circle r="26" fill="#111211"/>
+    <text y="7" font-size="21" font-weight="bold" fill="white">05</text>
+    <text y="72" font-size="25" font-weight="bold">DEBRIEF</text>
+    <text y="116" font-size="23">Compare your</text>
+    <text y="145" font-size="23">prediction with</text>
+    <text y="174" font-size="23">the evidence.</text>
+  </g>
+</svg>

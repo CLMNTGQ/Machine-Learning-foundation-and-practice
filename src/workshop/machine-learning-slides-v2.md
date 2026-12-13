@@ -57,6 +57,18 @@ style: |
 
 ---
 
+<!-- _class: full-width -->
+
+## How each chapter works
+
+Start with a prediction. By the end, you’ll use evidence from your own experiment to defend or revise it.
+
+![w:1190 PREDICT → COURSE → EXPERIMENT → CHALLENGE → DEBRIEF](images/ml/workshop-sequence.svg)
+
+> **Why predict first?** Once you know the result, it can seem obvious. Your first answer shows what you actually expected.
+
+---
+
 <!-- _class: transition-chapitre -->
 <!-- _paginate: false -->
 <!-- _header: "" -->
