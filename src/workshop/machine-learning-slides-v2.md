@@ -188,7 +188,7 @@ Imagine 70 of 100 passengers died. How many predictions will an always-negative 
 
 ![](images/ml/workshop/01.webp)
 
-**01   /   COURSE   ·   12 min**
+**01   /   COURSE   ·   25 min**
 
 ## Beat a hand-written rule
 
@@ -289,7 +289,7 @@ A Titanic model gets a perfect score. You find `survived` among its inputs. Woul
 
 ![](images/ml/workshop/02.webp)
 
-**02   /   COURSE   ·   12 min**
+**02   /   COURSE   ·   25 min**
 
 ## Catch a leak
 
@@ -390,7 +390,7 @@ Sketch price against income. What happens to your prediction if recorded prices 
 
 ![](images/ml/workshop/03.webp)
 
-**03   /   COURSE   ·   12 min**
+**03   /   COURSE   ·   25 min**
 
 ## Train a linear baseline
 
@@ -491,7 +491,7 @@ Imagine 10 fraudulent payments in 1,000. A model clears every payment. How many 
 
 ![](images/ml/workshop/04.webp)
 
-**04   /   COURSE   ·   12 min**
+**04   /   COURSE   ·   25 min**
 
 ## Work with a review budget
 
@@ -592,7 +592,7 @@ Choose the first split you expect a shallow Titanic tree to make. Write down a r
 
 ![](images/ml/workshop/05.webp)
 
-**05   /   COURSE   ·   12 min**
+**05   /   COURSE   ·   25 min**
 
 ## Compare a tree, a forest, and boosting
 
@@ -693,7 +693,7 @@ Multiply one Wine feature by 1,000. Will the closest wine still be the same? Vot
 
 ![](images/ml/workshop/06.webp)
 
-**06   /   COURSE   ·   12 min**
+**06   /   COURSE   ·   25 min**
 
 ## Run a fair model tournament
 
@@ -794,7 +794,7 @@ Hide the Wine labels. Which feature will dominate raw distances, alcohol or prol
 
 ![](images/ml/workshop/07.webp)
 
-**07   /   COURSE   ·   12 min**
+**07   /   COURSE   ·   25 min**
 
 ## Decide whether groups are useful
 
@@ -895,7 +895,7 @@ A customer makes one unusually large purchase. Give two explanations and vote on
 
 ![](images/ml/workshop/08.webp)
 
-**08   /   COURSE   ·   12 min**
+**08   /   COURSE   ·   25 min**
 
 ## Build an anomaly review queue
 
@@ -996,7 +996,7 @@ Training error keeps falling while validation error rises. Would you keep traini
 
 ![](images/ml/workshop/09.webp)
 
-**09   /   COURSE   ·   12 min**
+**09   /   COURSE   ·   25 min**
 
 ## Debug a network that plateaus
 
@@ -1097,7 +1097,7 @@ Ridge can use eight original features or 32 frozen features from a northern mode
 
 ![](images/ml/workshop/10.webp)
 
-**10   /   COURSE   ·   12 min**
+**10   /   COURSE   ·   25 min**
 
 ## Test whether a representation transfers
 
@@ -1198,7 +1198,7 @@ Two models have the same accuracy. Could one miss twice as many positive cases i
 
 ![](images/ml/workshop/11.webp)
 
-**11   /   COURSE   ·   12 min**
+**11   /   COURSE   ·   25 min**
 
 ## Audit the model across groups
 
@@ -1299,7 +1299,7 @@ One passenger has a missing age. Another has text in the fare field. Write the r
 
 ![](images/ml/workshop/12.webp)
 
-**12   /   COURSE   ·   12 min**
+**12   /   COURSE   ·   25 min**
 
 ## Turn the model into a local service
 
