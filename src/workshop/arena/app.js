@@ -550,7 +550,16 @@ function heading() {
         : round().prompt;
   document.title = spec().title + " · ML Arena";
   if ($("figure").dataset.id !== String(id)) {
-    $("figure").innerHTML = chapterFigure(id);
+    const art = new Image();
+    art.alt = "";
+    art.onerror = () => {
+      if (!$("figure").contains(art)) return;
+      $("figure").classList.remove("illustrated");
+      $("figure").innerHTML = chapterFigure(id);
+    };
+    art.src = "../images/ml/workshop/" + num(id) + ".webp";
+    $("figure").replaceChildren(art);
+    $("figure").classList.add("illustrated");
     $("figure").dataset.id = id;
   }
   if (projected) {

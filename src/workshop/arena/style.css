@@ -213,6 +213,8 @@ th,
   white-space: nowrap;
 }
 .hero {
+  position: relative;
+  isolation: isolate;
   background: var(--ink);
   color: #fff;
 }
@@ -257,16 +259,46 @@ h1 {
   color: #ff793e;
 }
 #figure {
-  position: relative;
-  align-self: stretch;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+#figure img {
+  width: 78%;
+  margin-left: 22%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 53%;
+}
+#figure.illustrated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #111211 22%,
+    #111211db 38%,
+    #11121130 54%,
+    #11121138 65%,
+    #111211dc 79%,
+    #111211fa 95%
+  );
 }
 #figure svg {
   position: absolute;
-  width: 100%;
+  left: 43%;
+  width: 30%;
   height: 100%;
 }
+.hero .intro,
 .time {
+  text-shadow: 0 1px 5px #000b;
+}
+.time {
+  grid-column: -2 / -1;
   border-left: 1px solid #535451;
   padding: 1.34em 0 1.34em 14.5%;
 }
@@ -805,7 +837,14 @@ details code {
   .banner {
     grid-template-columns: 65% 35%;
   }
-  #figure {
+  #figure img {
+    width: 100%;
+    margin-left: 0;
+  }
+  #figure.illustrated::after {
+    background: linear-gradient(90deg, #10141eee, #10141e99 55%, #10141ed9);
+  }
+  #figure svg {
     display: none;
   }
   .time {
@@ -824,6 +863,11 @@ details code {
   }
 }
 @media (max-width: 620px) {
+  #figure.illustrated::after {
+    background:
+      linear-gradient(90deg, #10141edb, #10141e82 58%, #10141ebd),
+      linear-gradient(0deg, #10141e96, #10141e25 56%, #10141e30);
+  }
   .brand {
     font-size: 21px;
   }
