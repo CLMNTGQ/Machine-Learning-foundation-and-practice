@@ -851,3 +851,34 @@ form label {
     padding-bottom: 22px;
   }
 }
+.room-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #171c26;
+  border: 1px solid #343946;
+  border-radius: 10px;
+  margin-top: 18px;
+}
+.room-bar span {
+  color: #bdc6d6;
+  margin-left: 6px;
+}
+button[hidden] {
+  display: none;
+}
+@media (max-width: 740px) {
+  .room-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .room-bar span {
+    display: block;
+    margin: 4px 0;
+  }
+  .room-bar .btn {
+    font-size: 13px;
+  }
+}
