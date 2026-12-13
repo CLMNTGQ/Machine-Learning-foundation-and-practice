@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><title>Machine Learning V2</title><style>
+{{theme}}
+section.concept{justify-content:center;padding-top:90px}
+section.concept h2:first-of-type{font-size:48px;line-height:1.04;margin:22px 0}
+section.concept article{font:400 27px/1.28 var(--deftech-sans)}
+aside{font:700 19px var(--deftech-mono);color:#ff4000}
+section.concept div{margin-top:24px;padding-top:16px;border-top:1px solid #bbb;font-size:23px}
+section.concept a{display:inline-block;margin-top:22px;color:#111;font-size:23px;text-decoration:underline;text-decoration-color:#ff4000;text-underline-offset:6px}
+
+body{margin:0;background:#111}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--z,1))}
+section.concept[hidden]{display:none}nav{position:fixed;bottom:0;right:0;background:#111;color:white;padding:6px;font:16px monospace}button,select{background:#111;color:white;border:0;font:inherit;cursor:pointer}button:hover{color:coral}
+@media print{nav{display:none}main{position:static;transform:none}section.concept[hidden]{display:flex}section{break-after:page}}@page{size:1280px 720px;margin:0}
+</style><main>{{slides}}</main><nav><select style="width:185px" onchange="go(+this.value);this.blur()">{{options}}</select> <button onclick="go(n-1)">←</button> <button id="clock" onclick="toggle()"></button> <button onclick="go(n+1)">→</button></nav>
+<script>
+const clock=document.getElementById('clock')
+let a=[...document.querySelectorAll('section')],n,secs,end=0
+function fit(){document.documentElement.style.setProperty('--z',Math.min(innerWidth/1280,innerHeight/720))}
+onresize=fit;fit()
+function go(j){j=Number.isInteger(j)?j:1;n=Math.max(1,Math.min(j,a.length));a.forEach((s,i)=>s.hidden=i!=n-1);secs=60*a[n-1].dataset.time;end=0;history.replaceState(null,'','#'+n);document.querySelector('select').value=[...document.querySelectorAll('option')].filter(o=>+o.value<=n).pop().value;tick()}
+function toggle(){end=end?0:Date.now()+1000*secs;tick()}
+function tick(){if(end)secs=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=(end?'Ⅱ ':'▶ ')+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');clock.style.color=secs?'white':'coral'}
+setInterval(tick,250);go(+location.hash.slice(1)||1)
+onkeydown=e=>{if(e.target.tagName==="SELECT")return;if(e.key=='ArrowRight'||e.key=='PageDown')go(n+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(n-1);if(e.key==' '){e.preventDefault();toggle()}if(e.key=='r')go(n);if(e.key=='f')document.documentElement.requestFullscreen()}
+</script>

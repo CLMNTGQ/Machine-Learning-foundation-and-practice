@@ -5,6 +5,8 @@
 **[Open the hands-on labs](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/)**
 
 **[Open the presentation in your browser](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/machine-learning.html)**
+**[Open the interactive workshop slides (V2)](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/machine-learning-v2.html)**
+
 
 A hands-on introduction to machine learning for engineering students. Start by framing a problem and preparing data, then train, compare, and evaluate models on examples such as Titanic survival and California housing prices.
 
@@ -22,5 +24,6 @@ The course combines explanations, guided Python exercises, and a team project. B
 - [Full course notes](machine-learning-course.md)
 - [Hands-on labs (Markdown)](src/content/docs/labs.md)
 - [Slide source](machine-learning-slides.md)
+- [Workshop slide source (V2)](src/workshop/machine-learning-slides-v2.md)
 - [HTML slide file](machine-learning.html)
 - [Marp theme](deftech3.css)

@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/prepare-course.mjs",
     "build": "astro build",
+    "postbuild": "node src/workshop/build.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
