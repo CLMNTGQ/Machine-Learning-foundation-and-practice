@@ -27,3 +27,16 @@ writeFileSync(output, html.replace('</body>', () => timer + '</body>'));
 console.log('Workshop slides including chapter covers:', durations.length);
 await import("../../scripts/arena-build.mjs");
 await import('../../scripts/arena-kit.mjs');
+
+// Validate the exact output that Pages will archive, including the offline kit.
+const { statSync, existsSync } = await import('node:fs');
+for (const name of ['app.js', 'engine.js', 'rounds.js', 'marks.js', 'qrcode.js', 'style.css', 'index.html']) {
+  if (statSync('dist/arena/' + name).size < 1000) throw Error('Incomplete Arena asset: ' + name);
+}
+const deck = read(output);
+if ((deck.match(/>Open ML Arena<\/a>/g) || []).length !== 12) throw Error('Missing CHALLENGE links');
+if (existsSync('dist/ML-Arena-classroom.zip')) {
+  execFileSync('unzip', ['-tq', 'dist/ML-Arena-classroom.zip']);
+  console.log('Verified classroom ZIP bytes:', statSync('dist/ML-Arena-classroom.zip').size);
+}
+console.log('Verified V2 deck bytes:', statSync(output).size);
