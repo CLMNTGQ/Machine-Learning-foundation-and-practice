@@ -129,6 +129,10 @@ Imagine 70 of 100 passengers died. How many predictions will an always-negative 
 
 How do accuracy and recall describe the same rule when it misses every survivor?
 
+- Learning task, experience and performance measure
+- Features and labels, training and inference
+- Baseline rules, accuracy and recall
+
 > Write down one check to run in the lab.
 
 [Open chapter 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#1-what-is-machine-learning)
@@ -215,6 +219,10 @@ A Titanic model gets a perfect score. You find `survived` among its inputs. Woul
 ## Catch a leak
 
 Which information is available at prediction time? Which statistics must come from training rows alone?
+
+- Data quality and missing values
+- Train, validation and test splits
+- Leakage prevention in imputation, encoding and scaling
 
 > Write down one check to run in the lab.
 
@@ -303,6 +311,10 @@ Sketch price against income. What happens to your prediction if recorded prices 
 
 How does the learning rate change the loss curve? How would you express a housing error in dollars?
 
+- Linear and logistic regression, regularization
+- Loss functions, gradient descent and learning rate
+- Mean absolute error (MAE) in the target’s units
+
 > Write down one check to run in the lab.
 
 [Open chapter 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#3-linear-models-and-gradient-descent)
@@ -389,6 +401,10 @@ Imagine 10 fraudulent payments in 1,000. A model clears every payment. How many 
 ## Work with a review budget
 
 Which metric tells you how many frauds you catch when reviewers can check only 20 payments?
+
+- Training and validation loss, underfitting and overfitting
+- Confusion matrix, precision and recall
+- Decision thresholds and precision at a fixed review budget
 
 > Write down one check to run in the lab.
 
@@ -477,6 +493,10 @@ Choose the first split you expect a shallow Titanic tree to make. Write down a r
 
 How does a tree choose its first split? What might happen to validation average precision as the tree grows?
 
+- Split quality and impurity reduction
+- Tree depth and generalization
+- Random forests and boosting
+
 > Write down one check to run in the lab.
 
 [Open chapter 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#5-decision-trees-and-ensembles)
@@ -563,6 +583,10 @@ Multiply one Wine feature by 1,000. Will the closest wine still be the same? Vot
 ## Run a fair model tournament
 
 Why can changing units change a neighbour? Where should you fit the scaler during cross-validation?
+
+- Feature scaling and nearest neighbours
+- SVM margins and kernels
+- Cross-validation and hyperparameter selection
 
 > Write down one check to run in the lab.
 
@@ -756,6 +780,10 @@ Hide the Wine labels. Which feature will dominate raw distances, alcohol or prol
 
 How do feature scales and the neighbourhood radius affect which wines belong together?
 
+- Feature scales and distance
+- Centroids in k-means and density in DBSCAN
+- Soft assignments in Gaussian mixture models
+
 > Write down one check to run in the lab.
 
 [Open chapter 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#7-clustering)
@@ -842,6 +870,10 @@ A customer makes one unusually large purchase. Give two explanations and vote on
 ## Build an anomaly review queue
 
 What does PCA preserve? Why might a large reconstruction error flag a legitimate payment?
+
+- Principal components and explained variance
+- Reconstruction error and anomaly scores
+- Isolation Forest and precision at 100
 
 > Write down one check to run in the lab.
 
@@ -930,6 +962,10 @@ Training error keeps falling while validation error rises. Would you keep traini
 
 Which pattern in the training and validation curves would suggest slow learning? Which would suggest overfitting?
 
+- Layers and nonlinear activations
+- Backpropagation and gradient updates
+- Learning curves, learning rate and overfitting
+
 > Write down one check to run in the lab.
 
 [Open chapter 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#9-neural-networks)
@@ -1016,6 +1052,10 @@ Ridge can use eight original features or 32 frozen features from a northern mode
 ## Test whether a representation transfers
 
 What does a frozen network pass to Ridge? Which rows can you use to fit each scaler?
+
+- Embeddings and domain shift
+- Frozen features and fine-tuning
+- Transfer gains at different label budgets
 
 > Write down one check to run in the lab.
 
@@ -1104,6 +1144,10 @@ Two models have the same accuracy. Could one miss twice as many positive cases i
 
 Who counts in the denominator of each group’s selection rate and true-positive rate?
 
+- Global and local explanations
+- Group selection rates and true-positive rates
+- Robustness checks and uncertainty in small groups
+
 > Write down one check to run in the lab.
 
 [Open chapter 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#11-trustworthy-machine-learning)
@@ -1190,6 +1234,10 @@ One passenger has a missing age. Another has text in the fare field. Write the r
 ## Turn the model into a local service
 
 Which input errors should the API reject? Which missing values can the fitted pipeline handle?
+
+- Reproducible pipelines and model versions
+- Input validation and API consistency tests
+- Monitoring, data drift and rollback
 
 > Write down one check to run in the lab.
 
