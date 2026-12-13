@@ -90,7 +90,7 @@ Start with a prediction. By the end, you’ll use evidence from your own experim
 <!-- header: '[0] — Course Roadmap & Learning Objectives' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/00.webp)
 
 **00   /   WORKSHOP   ·   2 min**
 
@@ -106,7 +106,7 @@ Work in pairs. One person codes while the other checks the data and the split. S
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/00.webp)
 
 **00   /   EXPERIMENT   ·   15 min**
 
@@ -122,7 +122,7 @@ Load and split Titanic. Display five rows from `t_train[TITANIC_X]`. Identify on
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/00.webp)
 
 **00   /   QUIZ   ·   2 min**
 
@@ -137,7 +137,7 @@ A. Predict the sale price in euros.   B. Predict whether the price exceeds €30
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/00.webp)
 
 **00   /   DEBRIEF   ·   2 min**
 
@@ -171,7 +171,7 @@ A predicts a numerical amount. B predicts membership in one of two classes.
 <!-- header: '[1] — What Is Machine Learning?' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/01.webp)
 
 **01   /   PREDICT   ·   3 min**
 
@@ -186,7 +186,7 @@ Imagine 70 of 100 passengers died. How many predictions will an always-negative 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/01.webp)
 
 **01   /   COURSE   ·   12 min**
 
@@ -206,7 +206,7 @@ How do accuracy and recall describe the same rule when it misses every survivor?
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/01.webp)
 
 **01   /   EXPERIMENT   ·   15 min**
 
@@ -222,7 +222,7 @@ Load and split Titanic. Display five rows from `t_train[TITANIC_X]`. Identify on
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/01.webp)
 
 **01   /   CHALLENGE   ·   10 min**
 
@@ -238,7 +238,7 @@ Find one passenger where your tree and your rule disagree. Which input explains 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
+![](images/ml/workshop/01.webp)
 
 **01   /   DEBRIEF   ·   5 min**
 
@@ -272,7 +272,7 @@ Which rule would you keep? Give the score and the number of survivors it missed.
 <!-- header: '[2] — Data and Preprocessing' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/type/type1.png)
+![](images/ml/workshop/02.webp)
 
 **02   /   PREDICT   ·   3 min**
 
@@ -287,7 +287,7 @@ A Titanic model gets a perfect score. You find `survived` among its inputs. Woul
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/type/type1.png)
+![](images/ml/workshop/02.webp)
 
 **02   /   COURSE   ·   12 min**
 
@@ -307,7 +307,7 @@ Which information is available at prediction time? Which statistics must come fr
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/type/type1.png)
+![](images/ml/workshop/02.webp)
 
 **02   /   EXPERIMENT   ·   25 min**
 
@@ -323,7 +323,7 @@ Predict “did not survive” for every validation passenger. Print accuracy and
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/type/type1.png)
+![](images/ml/workshop/02.webp)
 
 **02   /   CHALLENGE   ·   10 min**
 
@@ -339,7 +339,7 @@ Remove `survived` from the inputs and refit the pipeline. Compare both scores on
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/type/type1.png)
+![](images/ml/workshop/02.webp)
 
 **02   /   DEBRIEF   ·   5 min**
 
@@ -373,7 +373,7 @@ Which columns survive your audit? Where did the imputer learn its median?
 <!-- header: '[3] — Linear Models and Gradient Descent' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
+![](images/ml/workshop/03.webp)
 
 **03   /   PREDICT   ·   3 min**
 
@@ -388,7 +388,7 @@ Sketch price against income. What happens to your prediction if recorded prices 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
+![](images/ml/workshop/03.webp)
 
 **03   /   COURSE   ·   12 min**
 
@@ -408,7 +408,7 @@ How does the learning rate change the loss curve? How would you express a housin
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
+![](images/ml/workshop/03.webp)
 
 **03   /   EXPERIMENT   ·   30 min**
 
@@ -424,7 +424,7 @@ Print Titanic's training missing rates for `TITANIC_X`. Identify which inputs ne
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
+![](images/ml/workshop/03.webp)
 
 **03   /   CHALLENGE   ·   10 min**
 
@@ -440,7 +440,7 @@ Pick a learning rate from the three curves. Compare your housing error in dollar
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/descente-de-gradient/portraits-spatiaux--24-descente-de-gradient--e7644df4335e.jpg)
+![](images/ml/workshop/03.webp)
 
 **03   /   DEBRIEF   ·   5 min**
 
@@ -474,7 +474,7 @@ Where did the line miss on the housing plot? Compare your MAE in dollars with th
 <!-- header: '[4] — Evaluating a Model' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
+![](images/ml/workshop/04.webp)
 
 **04   /   PREDICT   ·   3 min**
 
@@ -489,7 +489,7 @@ Imagine 10 fraudulent payments in 1,000. A model clears every payment. How many 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
+![](images/ml/workshop/04.webp)
 
 **04   /   COURSE   ·   12 min**
 
@@ -509,7 +509,7 @@ Which metric tells you how many frauds you catch when reviewers can check only 2
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
+![](images/ml/workshop/04.webp)
 
 **04   /   EXPERIMENT   ·   25 min**
 
@@ -525,7 +525,7 @@ Plot California Housing's training `MedInc` against `MedHouseVal`. Mark the visi
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
+![](images/ml/workshop/04.webp)
 
 **04   /   CHALLENGE   ·   10 min**
 
@@ -541,7 +541,7 @@ You can review only 20 payments. Choose between the two queues using the number 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
+![](images/ml/workshop/04.webp)
 
 **04   /   DEBRIEF   ·   5 min**
 
@@ -575,7 +575,7 @@ Report the fraud count in each top-20 queue. How much would recall increase if y
 <!-- header: '[5] — Decision Trees and Ensembles' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
+![](images/ml/workshop/05.webp)
 
 **05   /   PREDICT   ·   3 min**
 
@@ -590,7 +590,7 @@ Choose the first split you expect a shallow Titanic tree to make. Write down a r
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
+![](images/ml/workshop/05.webp)
 
 **05   /   COURSE   ·   12 min**
 
@@ -610,7 +610,7 @@ How does a tree choose its first split? What might happen to validation average 
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
+![](images/ml/workshop/05.webp)
 
 **05   /   EXPERIMENT   ·   25 min**
 
@@ -626,7 +626,7 @@ Load the published FinBench validation split with `X_val, y_val, meta = load_fin
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
+![](images/ml/workshop/05.webp)
 
 **05   /   CHALLENGE   ·   10 min**
 
@@ -642,7 +642,7 @@ Compare the two trees, forest and boosting. Pick a model and trace one passenger
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
+![](images/ml/workshop/05.webp)
 
 **05   /   DEBRIEF   ·   5 min**
 
@@ -676,7 +676,7 @@ Which tree had the larger train–validation gap? Did the extra depth help on va
 <!-- header: '[6] — k-Nearest Neighbours, Support Vector Machines, and Model Selection' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+![](images/ml/workshop/06.webp)
 
 **06   /   PREDICT   ·   3 min**
 
@@ -691,7 +691,7 @@ Multiply one Wine feature by 1,000. Will the closest wine still be the same? Vot
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+![](images/ml/workshop/06.webp)
 
 **06   /   COURSE   ·   12 min**
 
@@ -711,7 +711,7 @@ Why can changing units change a neighbour? Where should you fit the scaler durin
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+![](images/ml/workshop/06.webp)
 
 **06   /   EXPERIMENT   ·   30 min**
 
@@ -727,7 +727,7 @@ Predict which feature a depth-two Titanic tree will split on first. Fit it and c
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+![](images/ml/workshop/06.webp)
 
 **06   /   CHALLENGE   ·   10 min**
 
@@ -743,7 +743,7 @@ Choose a candidate using fold means and variability. Lock the choice before chec
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/curse-of-dimensionality/star-neighbours.jpg)
+![](images/ml/workshop/06.webp)
 
 **06   /   DEBRIEF   ·   5 min**
 
@@ -777,7 +777,7 @@ Did scaling change the nearest neighbour? Find the most frequent mistake in the 
 <!-- header: '[7] — Clustering' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
+![](images/ml/workshop/07.webp)
 
 **07   /   PREDICT   ·   3 min**
 
@@ -792,7 +792,7 @@ Hide the Wine labels. Which feature will dominate raw distances, alcohol or prol
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
+![](images/ml/workshop/07.webp)
 
 **07   /   COURSE   ·   12 min**
 
@@ -812,7 +812,7 @@ How do feature scales and the neighbourhood radius affect which wines belong tog
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
+![](images/ml/workshop/07.webp)
 
 **07   /   EXPERIMENT   ·   25 min**
 
@@ -828,7 +828,7 @@ Load Wine with `load_wine(as_frame=True)`. Make a stratified 80/20 split using `
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
+![](images/ml/workshop/07.webp)
 
 **07   /   CHALLENGE   ·   10 min**
 
@@ -844,7 +844,7 @@ Compare the assignment plots. Change DBSCAN’s radius and count how many sample
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
+![](images/ml/workshop/07.webp)
 
 **07   /   DEBRIEF   ·   5 min**
 
@@ -878,7 +878,7 @@ Point to one group that survives a change of settings. What would make you doubt
 <!-- header: '[8] — Dimensionality Reduction and Anomaly Detection' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
+![](images/ml/workshop/08.webp)
 
 **08   /   PREDICT   ·   3 min**
 
@@ -893,7 +893,7 @@ A customer makes one unusually large purchase. Give two explanations and vote on
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
+![](images/ml/workshop/08.webp)
 
 **08   /   COURSE   ·   12 min**
 
@@ -913,7 +913,7 @@ What does PCA preserve? Why might a large reconstruction error flag a legitimate
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
+![](images/ml/workshop/08.webp)
 
 **08   /   EXPERIMENT   ·   30 min**
 
@@ -929,7 +929,7 @@ Load `load_wine(as_frame=True)` from scikit-learn. Use only its `.data` for clus
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
+![](images/ml/workshop/08.webp)
 
 **08   /   CHALLENGE   ·   10 min**
 
@@ -945,7 +945,7 @@ You have 100 review slots. Pick a FinBench queue using precision at 100. Check t
 
 <!-- _class: concept image-right -->
 
-![](images/ml/exemples/vignoble/slides--wine--2a891c02a013.jpg)
+![](images/ml/workshop/08.webp)
 
 **08   /   DEBRIEF   ·   5 min**
 
@@ -979,7 +979,7 @@ Did the two metrics agree? Use the fraud rate to explain how much the ranking he
 <!-- header: '[9] — Neural Networks' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
+![](images/ml/workshop/09.webp)
 
 **09   /   PREDICT   ·   3 min**
 
@@ -994,7 +994,7 @@ Training error keeps falling while validation error rises. Would you keep traini
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
+![](images/ml/workshop/09.webp)
 
 **09   /   COURSE   ·   12 min**
 
@@ -1014,7 +1014,7 @@ Which pattern in the training and validation curves would suggest slow learning?
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
+![](images/ml/workshop/09.webp)
 
 **09   /   EXPERIMENT   ·   30 min**
 
@@ -1030,7 +1030,7 @@ Fit standardized PCA on Wine features. Plot cumulative explained variance and id
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
+![](images/ml/workshop/09.webp)
 
 **09   /   CHALLENGE   ·   10 min**
 
@@ -1046,7 +1046,7 @@ Use both curves to choose one change. State which curve should move and in which
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
+![](images/ml/workshop/09.webp)
 
 **09   /   DEBRIEF   ·   5 min**
 
@@ -1080,7 +1080,7 @@ Compare your MAE in dollars with the reference. Which observation would contradi
 <!-- header: '[10] — Representations and Transfer Learning' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
+![](images/ml/workshop/10.webp)
 
 **10   /   PREDICT   ·   3 min**
 
@@ -1095,7 +1095,7 @@ Ridge can use eight original features or 32 frozen features from a northern mode
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
+![](images/ml/workshop/10.webp)
 
 **10   /   COURSE   ·   12 min**
 
@@ -1115,7 +1115,7 @@ What does a frozen network pass to Ridge? Which rows can you use to fit each sca
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
+![](images/ml/workshop/10.webp)
 
 **10   /   EXPERIMENT   ·   35 min**
 
@@ -1131,7 +1131,7 @@ Report the shapes of the California Housing training features and target. Sketch
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
+![](images/ml/workshop/10.webp)
 
 **10   /   CHALLENGE   ·   10 min**
 
@@ -1147,7 +1147,7 @@ Fill the four MAE cells. Choose a method for each budget and find one district w
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/transfer-learning/deftech--28-transfer-learning--9ea134a20002.jpg)
+![](images/ml/workshop/10.webp)
 
 **10   /   DEBRIEF   ·   5 min**
 
@@ -1181,7 +1181,7 @@ Did more labels change your choice? How does the geographic split limit your con
 <!-- header: '[11] — Trustworthy Machine Learning' -->
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+![](images/ml/workshop/11.webp)
 
 **11   /   PREDICT   ·   3 min**
 
@@ -1196,7 +1196,7 @@ Two models have the same accuracy. Could one miss twice as many positive cases i
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+![](images/ml/workshop/11.webp)
 
 **11   /   COURSE   ·   12 min**
 
@@ -1216,7 +1216,7 @@ Who counts in the denominator of each group’s selection rate and true-positive
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+![](images/ml/workshop/11.webp)
 
 **11   /   EXPERIMENT   ·   30 min**
 
@@ -1232,7 +1232,7 @@ Using California Housing training rows, count the districts north and south of l
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+![](images/ml/workshop/11.webp)
 
 **11   /   CHALLENGE   ·   10 min**
 
@@ -1248,7 +1248,7 @@ Compare true-positive rates by recorded sex. Refit without `sex` and measure the
 
 <!-- _class: concept image-right -->
 
-![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
+![](images/ml/workshop/11.webp)
 
 **11   /   DEBRIEF   ·   5 min**
 
@@ -1282,7 +1282,7 @@ Show the group counts alongside the rates. What can you conclude about this hist
 <!-- header: '[12] — From Notebook to Product' -->
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   PREDICT   ·   3 min**
 
@@ -1297,7 +1297,7 @@ One passenger has a missing age. Another has text in the fare field. Write the r
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   COURSE   ·   12 min**
 
@@ -1317,7 +1317,7 @@ Which input errors should the API reject? Which missing values can the fitted pi
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   EXPERIMENT   ·   35 min**
 
@@ -1333,7 +1333,7 @@ Load `adult = fetch_openml("adult", version=2, as_frame=True, parser="auto")`. D
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   CHALLENGE   ·   10 min**
 
@@ -1349,7 +1349,7 @@ Demonstrate three API tests. Check a normal prediction against the notebook and 
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   DEBRIEF   ·   5 min**
 
@@ -1364,7 +1364,7 @@ Which failure would a running server hide? Name one signal you would monitor.
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   QUIZ   ·   2 min**
 
@@ -1379,7 +1379,7 @@ The service returns HTTP 200 for a valid row. Is that enough to prove the notebo
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   DEBRIEF   ·   2 min**
 
@@ -1394,7 +1394,7 @@ No. Send the same row to both and compare their predictions. A successful respon
 
 <!-- _class: concept image-right -->
 
-![](images/mlops/illustrations/git-and-dvc/deftech--04-git-and-dvc--e7244570c8a1.jpg)
+![](images/ml/workshop/12.webp)
 
 **12   /   EXIT TICKET   ·   4 min**
 
