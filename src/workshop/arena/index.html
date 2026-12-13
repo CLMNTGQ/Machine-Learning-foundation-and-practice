@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ML Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 46 36" fill="#ff723c">
+          <path
+            d="M1 33 16 3h7L8 33zm12 0L28 3h7l-4 30h-8l3-17-6 17zm22 0 2-17 8 17z"
+          /></svg
+        ><span>ML <em>ARENA</em></span>
+      </div>
+      <nav id="nav"></nav>
+      <div class="flex">
+        <span class="small"><span id="mode"></span></span
+        ><button
+          class="square"
+          id="full"
+          aria-label="Toggle fullscreen"
+        ></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="title"></h1>
+        <button class="brief" onclick="brief()">
+          Challenge brief &amp; lab ↗
+        </button>
+      </div>
+      <div class="time">
+        <div id="state" class="live"></div>
+        <div class="digits" id="time"></div>
+        <div class="track"><div id="line"></div></div>
+        <span class="small" id="count"></span>
+      </div>
+    </section>
+    <div id="body"></div>
+    <div class="spread foot">
+      <span id="hint"></span
+      ><button onclick="about()">Rules &amp; credits</button>
+    </div>
+  </main>
+  <dialog id="modal"></dialog>
+  <div id="notice" hidden></div>
+  <script src="qrcode.js"></script>
+  <script src="marks.js"></script>
+  <script src="rounds.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</html>

@@ -232,7 +232,7 @@ Find one passenger where your tree and your rule disagree. Which input explains 
 
 > Prepare one result you can show another team.
 
-[Lab 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-1--beat-a-hand-written-rule--25-min)
+[Lab 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-1--beat-a-hand-written-rule--25-min) · [Open ML Arena](./arena/?chapter=1)
 
 ---
 
@@ -333,7 +333,7 @@ Remove `survived` from the inputs and refit the pipeline. Compare both scores on
 
 > Prepare one result you can show another team.
 
-[Lab 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-2--catch-a-leak--35-min)
+[Lab 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-2--catch-a-leak--35-min) · [Open ML Arena](./arena/?chapter=2)
 
 ---
 
@@ -434,7 +434,7 @@ Pick a learning rate from the three curves. Compare your housing error in dollar
 
 > Prepare one result you can show another team.
 
-[Lab 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-3--train-a-linear-baseline--40-min)
+[Lab 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-3--train-a-linear-baseline--40-min) · [Open ML Arena](./arena/?chapter=3)
 
 ---
 
@@ -535,7 +535,7 @@ You can review only 20 payments. Choose between the two queues using the number 
 
 > Prepare one result you can show another team.
 
-[Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min)
+[Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min) · [Open ML Arena](./arena/?chapter=4)
 
 ---
 
@@ -636,7 +636,7 @@ Compare the two trees, forest and boosting. Pick a model and trace one passenger
 
 > Prepare one result you can show another team.
 
-[Lab 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-5--compare-a-tree-a-forest-and-boosting--35-min)
+[Lab 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-5--compare-a-tree-a-forest-and-boosting--35-min) · [Open ML Arena](./arena/?chapter=5)
 
 ---
 
@@ -737,7 +737,7 @@ Choose a candidate using fold means and variability. Lock the choice before chec
 
 > Prepare one result you can show another team.
 
-[Lab 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-6--run-a-fair-model-tournament--40-min)
+[Lab 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-6--run-a-fair-model-tournament--40-min) · [Open ML Arena](./arena/?chapter=6)
 
 ---
 
@@ -838,7 +838,7 @@ Compare the assignment plots. Change DBSCAN’s radius and count how many sample
 
 > Prepare one result you can show another team.
 
-[Lab 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-7--decide-whether-groups-are-useful--35-min)
+[Lab 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-7--decide-whether-groups-are-useful--35-min) · [Open ML Arena](./arena/?chapter=7)
 
 ---
 
@@ -939,7 +939,7 @@ You have 100 review slots. Pick a FinBench queue using precision at 100. Check t
 
 > Prepare one result you can show another team.
 
-[Lab 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-8--build-an-anomaly-review-queue--40-min)
+[Lab 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-8--build-an-anomaly-review-queue--40-min) · [Open ML Arena](./arena/?chapter=8)
 
 ---
 
@@ -1040,7 +1040,7 @@ Use both curves to choose one change. State which curve should move and in which
 
 > Prepare one result you can show another team.
 
-[Lab 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-9--debug-a-network-that-plateaus--40-min)
+[Lab 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-9--debug-a-network-that-plateaus--40-min) · [Open ML Arena](./arena/?chapter=9)
 
 ---
 
@@ -1141,7 +1141,7 @@ Fill the four MAE cells. Choose a method for each budget and find one district w
 
 > Prepare one result you can show another team.
 
-[Lab 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-10--test-whether-a-representation-transfers--45-min)
+[Lab 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-10--test-whether-a-representation-transfers--45-min) · [Open ML Arena](./arena/?chapter=10)
 
 ---
 
@@ -1242,7 +1242,7 @@ Compare true-positive rates by recorded sex. Refit without `sex` and measure the
 
 > Prepare one result you can show another team.
 
-[Lab 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-11--audit-the-model-across-groups--40-min)
+[Lab 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-11--audit-the-model-across-groups--40-min) · [Open ML Arena](./arena/?chapter=11)
 
 ---
 
@@ -1343,7 +1343,7 @@ Demonstrate three API tests. Check a normal prediction against the notebook and 
 
 > Prepare one result you can show another team.
 
-[Lab 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-12--turn-the-model-into-a-local-service--45-min)
+[Lab 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-12--turn-the-model-into-a-local-service--45-min) · [Open ML Arena](./arena/?chapter=12)
 
 ---
 

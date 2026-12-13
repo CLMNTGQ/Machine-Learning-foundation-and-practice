@@ -6,5 +6,6 @@ A hands-on introduction to machine learning for engineering students. Start by f
 
 - [Read the full course](./course/)
 - [Start the hands-on labs](./labs/)
+- [ML Arena challenges](./arena/)
 - [Open the presentation](./machine-learning.html)
 - [Open the interactive workshop slides (V2)](./machine-learning-v2.html)

@@ -25,3 +25,5 @@ if ((html.match(/<svg data-marpit-svg=/g) || []).length !== durations.length ||
 const timer = read('src/workshop/template.html').replace('{{seconds}}', JSON.stringify(durations));
 writeFileSync(output, html.replace('</body>', () => timer + '</body>'));
 console.log('Workshop slides including chapter covers:', durations.length);
+await import("../../scripts/arena-build.mjs");
+await import('../../scripts/arena-kit.mjs');

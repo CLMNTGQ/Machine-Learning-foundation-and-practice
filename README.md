@@ -6,6 +6,7 @@
 
 **[Open the presentation in your browser](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/machine-learning.html)**
 **[Open the interactive workshop slides (V2)](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/machine-learning-v2.html)**
+**[ML Arena](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/arena/) · [Classroom setup](ARENA.md)**
 
 
 A hands-on introduction to machine learning for engineering students. Start by framing a problem and preparing data, then train, compare, and evaluate models on examples such as Titanic survival and California housing prices.

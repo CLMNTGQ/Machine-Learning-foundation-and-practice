@@ -57,6 +57,9 @@
   }
   window.addEventListener('load', () => setTimeout(checkFullscreen, 0));
   const slides = Array.from(document.querySelectorAll('svg[data-marpit-svg]'));
+  // The classroom kit opens the shared arena in this instructor tab.
+  // Use browser Back to return to the same slide. The server owns the round clock.
+  const classroom = document.querySelector('meta[name="arena-classroom"]');
   const saved = new Map();
   let current = -1, remaining = 0, deadline = 0;
   function draw() {
@@ -89,7 +92,7 @@
   });
   function sync() {
     const index = slides.findIndex(slide => slide.classList.contains('bespoke-marp-active'));
-    panel.hidden = !durations[index] || document.body.dataset.bespokeView === 'overview' ||
+    panel.hidden = (classroom && !!slides[index]?.querySelector('a[href*="arena/?chapter="]')) || !durations[index] || document.body.dataset.bespokeView === 'overview' ||
       !!document.querySelector('.bespoke-marp-overview[data-open="1"]');
     if (index !== current && index >= 0) {
       // Charge only the time spent on this slide, including when revisiting it.
