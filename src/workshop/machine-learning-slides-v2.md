@@ -12,9 +12,9 @@ style: |
   section.full-width > :is(h1,h2,h3):first-of-type { margin-top:0; }
   section.concept > h2:first-of-type { margin:0 0 16px; font-size:40px; }
   section.concept.image-right > p:first-of-type:has(> img:only-child) { inset:0 0 0 auto; height:100%; margin:0; }
-  section.concept > header, section.full-width > header { top:36px; height:33px; left:44px; right:var(--frame-right); border:0; padding:0; font:400 16px/1.25 var(--deftech-sans); }
+  section.concept > header, section.full-width > header { top:36px; height:33px; left:44px; right:var(--frame-right); border:0; padding:0; color:var(--deftech-ink); font:700 21px/1.25 var(--deftech-sans); }
   section.concept > footer, section.full-width > footer { bottom:20px; height:32px; left:0; right:0; border:0; font-size:12px; text-align:center; }
-  section.concept > footer::before, section.full-width > footer::before { left:128px; font-size:12px; }
+  section.concept > footer::before, section.full-width > footer::before { display:none; content:none; }
   section > footer::after { display:none; content:none; }
   section.concept::after, section.full-width::after { top:auto; bottom:23px; left:44px; right:auto; width:68px; border:0; padding:0; text-align:right; font:400 12px/17px var(--deftech-mono); content:attr(data-marpit-pagination); }
   section.concept[data-marpit-pagination-total]::after, section.full-width[data-marpit-pagination-total]::after { content:attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total); }
@@ -23,12 +23,55 @@ style: |
   section.concept.watermark > :is(p,ul,ol,h1,h2,h3,blockquote), section.concept.watermark strong { color:#fff; }
 ---
 
+<!-- _class: full-width -->
+<!-- _paginate: false -->
+
+# Machine Learning
+# Foundations and Practice
+
+16 hours · CPU only · open-source tools
+
+**Clément Gicquel** · AI Solution Architect
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Course access QR code on the flight deck](images/course-access-flight-deck.jpg)
+
+---
+
+<!-- _class: full-width -->
+## Course map
+
+1. Roadmap & objectives [0]
+2. Foundations and data preparation [1–2]
+3. Linear models and honest evaluation [3–4]
+4. Trees, ensembles and model selection [5–6]
+5. Clustering, reduction and anomaly detection [7–8]
+6. Neural networks and transferable representations [9–10]
+7. Trustworthy ML and productization [11–12]
+
+---
+
 <!-- _class: transition-chapitre -->
 <!-- _paginate: false -->
 <!-- _header: "" -->
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 00](images/generic/transitions-chapitre/introduction/transitions-centrees--00-introduction.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[0] — Course Roadmap & Learning Objectives' -->
+
+# 0. Course Roadmap & Learning Objectives
+
+### Format, objectives, assessment
 
 ---
 
@@ -101,6 +144,15 @@ A predicts a numerical amount. B predicts membership in one of two classes.
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 01](images/generic/transitions-chapitre/laboratoire-robotique/transitions-centrees--01-laboratoire-robotique--6e06a0b2d3ce.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[1] — What Is Machine Learning?' -->
+
+# 1. What is machine learning?
+
+### Paradigms, vocabulary and the learning problem
 
 ---
 
@@ -196,6 +248,15 @@ Which rule would you keep? Give the score and the number of survivors it missed.
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[2] — Data and Preprocessing' -->
+
+# 2. Data and preprocessing
+
+### Exploration, transformations and leakage-safe pipelines
+
+---
+
 <!-- header: '[2] — Data and Preprocessing' -->
 <!-- _class: concept image-right -->
 
@@ -285,6 +346,15 @@ Which columns survive your audit? Where did the imputer learn its median?
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 03](images/generic/transitions-chapitre/puce-electronique/transitions-centrees--03-puce-electronique--a052890f91c0.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[3] — Linear Models and Gradient Descent' -->
+
+# 3. Linear models and gradient descent
+
+### Regression, optimisation and regularisation
 
 ---
 
@@ -380,6 +450,15 @@ Where did the line miss on the housing plot? Compare your MAE in dollars with th
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[4] — Evaluating a Model' -->
+
+# 4. Evaluating a model
+
+### Generalisation, validation and decision metrics
+
+---
+
 <!-- header: '[4] — Evaluating a Model' -->
 <!-- _class: concept image-right -->
 
@@ -472,6 +551,15 @@ Report the fraud count in each top-20 queue. How much would recall increase if y
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[5] — Decision Trees and Ensembles' -->
+
+# 5. Decision trees and ensembles
+
+### Splits, bagging and boosting
+
+---
+
 <!-- header: '[5] — Decision Trees and Ensembles' -->
 <!-- _class: concept image-right -->
 
@@ -561,6 +649,15 @@ Which tree had the larger train–validation gap? Did the extra depth help on va
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 06](images/generic/transitions-chapitre/ecran-pixels/transitions-centrees--06-ecran-pixels--3fda77f3bd17.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[6] — k-Nearest Neighbours, Support Vector Machines, and Model Selection' -->
+
+# 6. k-NN, SVM and model selection
+
+### Distance, margins and leakage-safe comparison
 
 ---
 
@@ -762,6 +859,15 @@ A. Using test scores to select the winner makes that test set part of model sele
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[7] — Clustering' -->
+
+# 7. Clustering
+
+### Structure, geometry and validation without labels
+
+---
+
 <!-- header: '[7] — Clustering' -->
 <!-- _class: concept image-right -->
 
@@ -851,6 +957,15 @@ Point to one group that survives a change of settings. What would make you doubt
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 08](images/generic/transitions-chapitre/soufflerie/transitions-centrees--08-soufflerie--cb2fac332158.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[8] — Dimensionality Reduction and Anomaly Detection' -->
+
+# 8. Dimensionality reduction and anomaly detection
+
+### Compression, visualisation and unusual observations
 
 ---
 
@@ -946,6 +1061,15 @@ Did the two metrics agree? Use the fraud rate to explain how much the ranking he
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[9] — Neural Networks' -->
+
+# 9. Neural networks
+
+### Representations, backpropagation and training control
+
+---
+
 <!-- header: '[9] — Neural Networks' -->
 <!-- _class: concept image-right -->
 
@@ -1035,6 +1159,15 @@ Compare your MAE in dollars with the reference. Which observation would contradi
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 10](images/generic/transitions-chapitre/piste-dessais/transitions-centrees--10-piste-dessais--5e68963ec9af.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[10] — Representations and Transfer Learning' -->
+
+# 10. Representations and transfer learning
+
+### Embeddings, pre-trained models and measured escalation
 
 ---
 
@@ -1130,6 +1263,15 @@ Did more labels change your choice? How does the geographic split limit your con
 
 ---
 
+<!-- _class: full-width -->
+<!-- header: '[11] — Trustworthy Machine Learning' -->
+
+# 11. Trustworthy machine learning
+
+### Explainability, fairness, robustness and accountability
+
+---
+
 <!-- header: '[11] — Trustworthy Machine Learning' -->
 <!-- _class: concept image-right -->
 
@@ -1219,6 +1361,15 @@ Show the group counts alongside the rates. What can you conclude about this hist
 <!-- _footer: "" -->
 
 ![bg cover Chapitre 12](images/generic/transitions-chapitre/satellite/transitions-centrees--12-satellite--3ceb2d5f2be5.jpg)
+
+---
+
+<!-- _class: full-width -->
+<!-- header: '[12] — From Notebook to Product' -->
+
+# 12. From notebook to product
+
+### Reproducibility, packaging, serving and monitoring
 
 ---
 

@@ -13,7 +13,7 @@ execFileSync('npx', ['--yes', '@marp-team/marp-cli@4.4.0', '--html',
 
 const html = read(output);
 const durations = read(source).split(/^---\s*$/m).slice(2).map(slide => {
-  if (slide.includes('_class: transition-chapitre')) return 0;
+  if (/_class: (transition-chapitre|full-width)\s*-->/.test(slide)) return 0;
   const minutes = slide.match(/·\s+(\d+) min/);
   if (!minutes) throw Error('Missing activity duration: ' + slide.slice(0, 120));
   return Number(minutes[1]) * 60;
