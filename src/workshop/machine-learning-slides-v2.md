@@ -127,9 +127,9 @@ Imagine 70 of 100 passengers died. How many predictions will an always-negative 
 
 ## Beat a hand-written rule
 
-Bring your prediction to the course discussion.
+How do accuracy and recall describe the same rule when it misses every survivor?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#1-what-is-machine-learning)
 
@@ -145,7 +145,7 @@ Bring your prediction to the course discussion.
 
 Load and split Titanic. Display five rows from `t_train[TITANIC_X]`. Identify one field that is missing or could be missing.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 1](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-1--beat-a-hand-written-rule--25-min)
 
@@ -199,7 +199,7 @@ Which rule would you keep? Give the score and the number of survivors it missed.
 
 ## Would you trust a perfect score?
 
-A rescue record gives you the lifeboat number. Vote on whether you could use it before the ship leaves.
+A Titanic model gets a perfect score. You find `survived` among its inputs. Would that column be available at departure?
 
 > Commit to one answer and give a reason. Keep it for the debrief.
 
@@ -214,9 +214,9 @@ A rescue record gives you the lifeboat number. Vote on whether you could use it 
 
 ## Catch a leak
 
-Bring your prediction to the course discussion.
+Which information is available at prediction time? Which statistics must come from training rows alone?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#2-data-and-preprocessing)
 
@@ -232,7 +232,7 @@ Bring your prediction to the course discussion.
 
 Predict “did not survive” for every validation passenger. Print accuracy and count how many survivors the rule misses.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 2](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-2--catch-a-leak--35-min)
 
@@ -246,7 +246,7 @@ Predict “did not survive” for every validation passenger. Print accuracy and
 
 ## What will you recommend?
 
-Remove the suspect feature. Compare both scores on exactly the same passengers.
+Remove `survived` from the inputs and refit the pipeline. Compare both scores on exactly the same passengers.
 
 > Prepare one result you can show another team.
 
@@ -301,9 +301,9 @@ Sketch price against income. What happens to your prediction if recorded prices 
 
 ## Train a linear baseline
 
-Bring your prediction to the course discussion.
+How does the learning rate change the loss curve? How would you express a housing error in dollars?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#3-linear-models-and-gradient-descent)
 
@@ -319,7 +319,7 @@ Bring your prediction to the course discussion.
 
 Print Titanic's training missing rates for `TITANIC_X`. Identify which inputs need numeric imputation, category imputation, and encoding.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 3](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-3--train-a-linear-baseline--40-min)
 
@@ -349,7 +349,7 @@ Pick a learning rate from the three curves. Compare your housing error in dollar
 
 ## Did your prediction hold?
 
-Show the part of the curve that guided you. How would you report an individual Titanic prediction instead?
+Where did the line miss on the housing plot? Compare your MAE in dollars with the baseline.
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
@@ -388,9 +388,9 @@ Imagine 10 fraudulent payments in 1,000. A model clears every payment. How many 
 
 ## Work with a review budget
 
-Bring your prediction to the course discussion.
+Which metric tells you how many frauds you catch when reviewers can check only 20 payments?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#4-evaluating-a-model)
 
@@ -406,7 +406,7 @@ Bring your prediction to the course discussion.
 
 Plot California Housing's training `MedInc` against `MedHouseVal`. Mark the visible ceiling and predict one region where a straight line will fit poorly.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 4](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-4--work-with-a-review-budget--35-min)
 
@@ -436,7 +436,7 @@ You can review only 20 payments. Choose between the two queues using the number 
 
 ## Did your prediction hold?
 
-Show your top 20. How much would recall increase if you caught one more fraud?
+Report the fraud count in each top-20 queue. How much would recall increase if you caught one more fraud?
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
@@ -475,9 +475,9 @@ Choose the first split you expect a shallow Titanic tree to make. Write down a r
 
 ## Compare a tree, a forest, and boosting
 
-Bring your prediction to the course discussion.
+How does a tree choose its first split? What might happen to validation average precision as the tree grows?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#5-decision-trees-and-ensembles)
 
@@ -493,7 +493,7 @@ Bring your prediction to the course discussion.
 
 Load the published FinBench validation split with `X_val, y_val, meta = load_finbench_cf1("validation")`. Calculate the accuracy of predicting “legitimate” every time and count how many frauds this misses.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 5](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-5--compare-a-tree-a-forest-and-boosting--35-min)
 
@@ -562,9 +562,9 @@ Multiply one Wine feature by 1,000. Will the closest wine still be the same? Vot
 
 ## Run a fair model tournament
 
-Bring your prediction to the course discussion.
+Why can changing units change a neighbour? Where should you fit the scaler during cross-validation?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#6-k-nearest-neighbours-support-vector-machines-and-model-selection)
 
@@ -580,7 +580,7 @@ Bring your prediction to the course discussion.
 
 Predict which feature a depth-two Titanic tree will split on first. Fit it and check using `export_text` and the fitted preprocessor's `get_feature_names_out()`.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 6](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-6--run-a-fair-model-tournament--40-min)
 
@@ -610,7 +610,7 @@ Choose a candidate using fold means and variability. Lock the choice before chec
 
 ## Did your prediction hold?
 
-Did scaling change the winner? Find the most frequent mistake in the confusion matrix.
+Did scaling change the nearest neighbour? Find the most frequent mistake in the confusion matrix.
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
@@ -621,13 +621,13 @@ Did scaling change the winner? Find the most frequent mistake in the confusion m
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   RESTART   ·   2 min**
+**DAY 2   /   RESTART   ·   2 min**
 
 ## What do you remember?
 
 Close your notebook. Write down one mistake from the last session and the check that exposed it.
 
-> Compare notes with someone who worked on a different model.
+> Compare notes with another pair.
 
 
 ---
@@ -636,7 +636,7 @@ Close your notebook. Write down one mistake from the last session and the check 
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   QUIZ   ·   2 min**
+**DAY 2   /   QUIZ   ·   2 min**
 
 ## Which median fills a missing age?
 
@@ -651,7 +651,7 @@ A. The median of all rows.   B. The median of the training fold.   C. The median
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   DEBRIEF   ·   2 min**
+**DAY 2   /   DEBRIEF   ·   2 min**
 
 ## Which median fills a missing age?
 
@@ -666,7 +666,7 @@ B. Fit the imputer on each training fold and reuse it on its validation fold.
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   QUIZ   ·   2 min**
+**DAY 2   /   QUIZ   ·   2 min**
 
 ## Can 98% accuracy hide zero recall?
 
@@ -681,7 +681,7 @@ There are 20 positives in 1,000 cases. A model predicts negative every time. Vot
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   DEBRIEF   ·   2 min**
+**DAY 2   /   DEBRIEF   ·   2 min**
 
 ## Can 98% accuracy hide zero recall?
 
@@ -696,7 +696,7 @@ Yes. The model gets 980 cases right and finds 0 of the 20 positives.
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   QUIZ   ·   2 min**
+**DAY 2   /   QUIZ   ·   2 min**
 
 ## Which model goes forward?
 
@@ -711,7 +711,7 @@ Validation scores are 0.84 and 0.86. A. Select using validation, then test once.
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
 
-**07   /   DEBRIEF   ·   2 min**
+**DAY 2   /   DEBRIEF   ·   2 min**
 
 ## Which model goes forward?
 
@@ -737,7 +737,7 @@ A. Using test scores to select the winner makes that test set part of model sele
 
 **07   /   PREDICT   ·   3 min**
 
-## How many groups will you find?
+## Which feature will shape the groups?
 
 Hide the Wine labels. Which feature will dominate raw distances, alcohol or proline?
 
@@ -754,9 +754,9 @@ Hide the Wine labels. Which feature will dominate raw distances, alcohol or prol
 
 ## Decide whether groups are useful
 
-Bring your prediction to the course discussion.
+How do feature scales and the neighbourhood radius affect which wines belong together?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#7-clustering)
 
@@ -772,7 +772,7 @@ Bring your prediction to the course discussion.
 
 Load Wine with `load_wine(as_frame=True)`. Make a stratified 80/20 split using `random_state=SEED`. For one held-out sample, compare its closest training sample in the alcohol/proline plane before and after scaling fitted on training data.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 7](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-7--decide-whether-groups-are-useful--35-min)
 
@@ -841,9 +841,9 @@ A customer makes one unusually large purchase. Give two explanations and vote on
 
 ## Build an anomaly review queue
 
-Bring your prediction to the course discussion.
+What does PCA preserve? Why might a large reconstruction error flag a legitimate payment?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#8-dimensionality-reduction-and-anomaly-detection)
 
@@ -859,7 +859,7 @@ Bring your prediction to the course discussion.
 
 Load `load_wine(as_frame=True)` from scikit-learn. Use only its `.data` for clustering. Print the ranges of alcohol and proline. Predict how their scales affect Euclidean distance.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 8](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-8--build-an-anomaly-review-queue--40-min)
 
@@ -928,9 +928,9 @@ Training error keeps falling while validation error rises. Would you keep traini
 
 ## Debug a network that plateaus
 
-Bring your prediction to the course discussion.
+Which pattern in the training and validation curves would suggest slow learning? Which would suggest overfitting?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#9-neural-networks)
 
@@ -946,7 +946,7 @@ Bring your prediction to the course discussion.
 
 Fit standardized PCA on Wine features. Plot cumulative explained variance and identify how many components retain at least 90%. Keep the Wine labels hidden during this step.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 9](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-9--debug-a-network-that-plateaus--40-min)
 
@@ -1000,7 +1000,7 @@ Compare your MAE in dollars with the reference. Which observation would contradi
 
 ## Would you reuse a model from the north?
 
-You have 25 labelled southern districts. Vote for transfer or training from scratch. Vote again with 100 labels.
+Ridge can use eight original features or 32 frozen features from a northern model. Which will give lower MAE with 25 labelled southern districts? Vote again for 100.
 
 > Commit to one answer and give a reason. Keep it for the debrief.
 
@@ -1015,9 +1015,9 @@ You have 25 labelled southern districts. Vote for transfer or training from scra
 
 ## Test whether a representation transfers
 
-Bring your prediction to the course discussion.
+What does a frozen network pass to Ridge? Which rows can you use to fit each scaler?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#10-representations-and-transfer-learning)
 
@@ -1033,7 +1033,7 @@ Bring your prediction to the course discussion.
 
 Report the shapes of the California Housing training features and target. Sketch the flow from eight features to a hidden layer of width 32 and one predicted median home value.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 10](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-10--test-whether-a-representation-transfers--45-min)
 
@@ -1102,9 +1102,9 @@ Two models have the same accuracy. Could one miss twice as many positive cases i
 
 ## Audit the model across groups
 
-Bring your prediction to the course discussion.
+Who counts in the denominator of each group’s selection rate and true-positive rate?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#11-trustworthy-machine-learning)
 
@@ -1120,7 +1120,7 @@ Bring your prediction to the course discussion.
 
 Using California Housing training rows, count the districts north and south of latitude 36°N and compare their median target values. Predict whether a model trained in the north will learn features that help in the south.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 11](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-11--audit-the-model-across-groups--40-min)
 
@@ -1134,7 +1134,7 @@ Using California Housing training rows, count the districts north and south of l
 
 ## What will you recommend?
 
-Choose one subgroup gap. Remove the feature specified in the lab and measure the gap again.
+Compare true-positive rates by recorded sex. Refit without `sex` and measure the gap again on the same rows.
 
 > Prepare one result you can show another team.
 
@@ -1189,9 +1189,9 @@ One passenger has a missing age. Another has text in the fare field. Write the r
 
 ## Turn the model into a local service
 
-Bring your prediction to the course discussion.
+Which input errors should the API reject? Which missing values can the fitted pipeline handle?
 
-> Which idea from the chapter would help you check it?
+> Write down one check to run in the lab.
 
 [Open chapter 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#12-from-notebook-to-product)
 
@@ -1207,7 +1207,7 @@ Bring your prediction to the course discussion.
 
 Load `adult = fetch_openml("adult", version=2, as_frame=True, parser="auto")`. Define the target with `adult.target.astype(str).str.strip().eq(">50K")`. Count rows and positive labels by recorded sex. Predict which group's recall estimate will be less stable based on its positive count.
 
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
+> Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
 [Open Lab 12](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-12--turn-the-model-into-a-local-service--45-min)
 
@@ -1285,91 +1285,3 @@ No. Send the same row to both and compare their predictions. A successful respon
 Write down one prediction you revised, the result that changed it and one question you still have.
 
 > Hand in your answer individually before leaving.
-
-
----
-
-<!-- _class: transition-chapitre -->
-<!-- _paginate: false -->
-<!-- _header: "" -->
-<!-- _footer: "" -->
-
-![bg cover Chapitre 13](images/generic/transitions-chapitre/bassin-houle/transitions-centrees--13-bassin-houle--c9b347e7117f.jpg)
-
----
-
-<!-- _class: concept image-right -->
-
-![](images/generic/port-industriel/uuv-fusion-capteurs/port-industriel--02-uuv-fusion-capteurs--ce39a406c4e9.jpg)
-
-**13   /   PREDICT   ·   3 min   ·   OPTIONAL**
-
-## Would you sign off on the model?
-
-Revisit a result from today. Write down the strongest reason another team might reject it.
-
-> Commit to one answer and give a reason. Keep it for the debrief.
-
-
----
-
-<!-- _class: concept image-right -->
-
-![](images/generic/port-industriel/uuv-fusion-capteurs/port-industriel--02-uuv-fusion-capteurs--ce39a406c4e9.jpg)
-
-**13   /   COURSE   ·   12 min   ·   OPTIONAL**
-
-## Defend the final decision
-
-Bring your prediction to the course discussion.
-
-> Which idea from the chapter would help you check it?
-
-[Open chapter 13](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/course/#13-group-project-from-evidence-to-decision)
-
----
-
-<!-- _class: concept image-right -->
-
-![](images/generic/port-industriel/uuv-fusion-capteurs/port-industriel--02-uuv-fusion-capteurs--ce39a406c4e9.jpg)
-
-**13   /   EXPERIMENT   ·   35 min   ·   OPTIONAL**
-
-## Defend the final decision
-
-Copy one Titanic validation row with complete `TITANIC_X` into a dictionary. Pair up and decide what the API should return for a missing age and a nonnumeric fare.
-
-> After five minutes, swap roles and continue the lab. Save the last ten minutes for the decision.
-
-[Open Lab 13](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-13--defend-the-final-decision--45-min)
-
----
-
-<!-- _class: concept image-right -->
-
-![](images/generic/port-industriel/uuv-fusion-capteurs/port-industriel--02-uuv-fusion-capteurs--ce39a406c4e9.jpg)
-
-**13   /   CHALLENGE   ·   10 min   ·   OPTIONAL**
-
-## What will you recommend?
-
-Trade briefs. Find one claim the other team cannot reproduce and ask for the missing evidence.
-
-> Prepare one result you can show another team.
-
-[Lab 13](https://clmntgq.github.io/Machine-Learning-foundation-and-practice/labs/#lab-13--defend-the-final-decision--45-min)
-
----
-
-<!-- _class: concept image-right -->
-
-![](images/generic/port-industriel/uuv-fusion-capteurs/port-industriel--02-uuv-fusion-capteurs--ce39a406c4e9.jpg)
-
-**13   /   DEBRIEF   ·   5 min   ·   OPTIONAL**
-
-## Did your prediction hold?
-
-Keep the baseline, evaluate the candidate further or collect more evidence. Which result drove your decision?
-
-> Compare your initial answer with the evidence. Invite another pair to challenge it.
-
