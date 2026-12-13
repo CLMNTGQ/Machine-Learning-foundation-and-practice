@@ -30,7 +30,7 @@ await import('../../scripts/arena-kit.mjs');
 
 // Validate the exact output that Pages will archive, including the offline kit.
 const { statSync, existsSync } = await import('node:fs');
-for (const name of ['app.js', 'engine.js', 'rounds.js', 'marks.js', 'qrcode.js', 'style.css', 'index.html']) {
+for (const name of ['app.js', 'engine.js', 'graphics.js', 'cloud.js', 'rounds.js', 'marks.js', 'qrcode.js', 'style.css', 'index.html']) {
   if (statSync('dist/arena/' + name).size < 1000) throw Error('Incomplete Arena asset: ' + name);
 }
 const deck = read(output);

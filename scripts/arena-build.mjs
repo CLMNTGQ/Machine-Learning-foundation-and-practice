@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, cpSync } from "node:fs";
 const slides = readFileSync(
   "src/workshop/machine-learning-slides-v2.md",
@@ -46,3 +47,17 @@ writeFileSync(
   "dist/arena/rounds.js",
   "globalThis.rounds=" + JSON.stringify(rounds, null, 2) + ";\n",
 );
+
+// Prevent a cached classroom client or stylesheet from mixing two UI versions.
+const page = "dist/arena/index.html";
+const html = readFileSync(page, "utf8").replace(
+  /(src|href)="([a-z0-9.-]+\.(?:js|css))"/g,
+  (_, attr, file) => {
+    const digest = createHash("sha256")
+      .update(readFileSync("dist/arena/" + file))
+      .digest("hex")
+      .slice(0, 12);
+    return `${attr}="${file}?v=${digest}"`;
+  },
+);
+writeFileSync(page, html);
