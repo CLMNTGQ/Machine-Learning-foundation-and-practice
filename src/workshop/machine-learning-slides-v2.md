@@ -24,6 +24,15 @@ style: |
   section.concept.watermark > :is(p,ul,ol,h1,h2,h3,blockquote), section.concept.watermark strong { color:#fff; }
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 00](images/generic/transitions-chapitre/introduction/transitions-centrees--00-introduction.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/exemples/titanic/recadrages-verticaux--titanic--54cce2768819.jpg)
@@ -83,6 +92,15 @@ A predicts a numerical amount. B predicts membership in one of two classes.
 
 > What made the other answer tempting?
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 01](images/generic/transitions-chapitre/laboratoire-robotique/transitions-centrees--01-laboratoire-robotique--6e06a0b2d3ce.jpg)
 
 ---
 
@@ -164,6 +182,15 @@ Which rule would you keep? Give the score and the number of survivors it missed.
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 02](images/generic/transitions-chapitre/conteneur-suspendu/transitions-centrees--02-conteneur-suspendu--9bc32c12124d.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/type/type1.png)
@@ -239,6 +266,15 @@ Which columns survive your audit? Where did the imputer learn its median?
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 03](images/generic/transitions-chapitre/puce-electronique/transitions-centrees--03-puce-electronique--a052890f91c0.jpg)
 
 ---
 
@@ -320,6 +356,15 @@ Show the part of the curve that guided you. How would you report an individual T
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 04](images/generic/transitions-chapitre/drone-sous-marin/transitions-centrees--04-drone-sous-marin--d1567aee0402.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/cout-des-erreurs/portraits-spatiaux-essais--08-cout-des-erreurs--0f8d50e16575.jpg)
@@ -398,6 +443,15 @@ Show your top 20. How much would recall increase if you caught one more fraud?
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 05](images/generic/transitions-chapitre/decollage/transitions-centrees--05-decollage--f2674f72d02b.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/83-gini-split.jpg)
@@ -473,6 +527,15 @@ Which tree had the larger train–validation gap? Did the extra depth help on va
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 06](images/generic/transitions-chapitre/ecran-pixels/transitions-centrees--06-ecran-pixels--3fda77f3bd17.jpg)
 
 ---
 
@@ -659,6 +722,15 @@ A. Using test scores to select the winner makes that test set part of model sele
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 07](images/generic/transitions-chapitre/assemblage-robot/transitions-centrees--07-assemblage-robot--3f7a852e7d1e.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/121-which-clustering-algorithm.jpg)
@@ -734,6 +806,15 @@ Point to one group that survives a change of settings. What would make you doubt
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 08](images/generic/transitions-chapitre/soufflerie/transitions-centrees--08-soufflerie--cb2fac332158.jpg)
 
 ---
 
@@ -815,6 +896,15 @@ Did the two metrics agree? Use the fraud rate to explain how much the ranking he
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 09](images/generic/transitions-chapitre/antenne-polaire/transitions-centrees--09-antenne-polaire--5c3ed38bb697.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/slide-artwork/143-why-nonlinearity.jpg)
@@ -890,6 +980,15 @@ Compare your MAE in dollars with the reference. Which observation would contradi
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 10](images/generic/transitions-chapitre/piste-dessais/transitions-centrees--10-piste-dessais--5e68963ec9af.jpg)
 
 ---
 
@@ -971,6 +1070,15 @@ Did more labels change your choice? How does the geographic split limit your con
 
 ---
 
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 11](images/generic/transitions-chapitre/baie-de-calcul/transitions-centrees--11-baie-de-calcul--f49416172d0a.jpg)
+
+---
+
 <!-- _class: concept image-right -->
 
 ![](images/ml/illustrations/equite-et-taux-d-erreur/portraits-travail--54-equite-et-taux-d-erreur--2bd1e2a65e01.jpg)
@@ -1046,6 +1154,15 @@ Show the group counts alongside the rates. What can you conclude about this hist
 
 > Compare your initial answer with the evidence. Invite another pair to challenge it.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 12](images/generic/transitions-chapitre/satellite/transitions-centrees--12-satellite--3ceb2d5f2be5.jpg)
 
 ---
 
@@ -1169,6 +1286,15 @@ Write down one prediction you revised, the result that changed it and one questi
 
 > Hand in your answer individually before leaving.
 
+
+---
+
+<!-- _class: transition-chapitre -->
+<!-- _paginate: false -->
+<!-- _header: "" -->
+<!-- _footer: "" -->
+
+![bg cover Chapitre 13](images/generic/transitions-chapitre/bassin-houle/transitions-centrees--13-bassin-houle--c9b347e7117f.jpg)
 
 ---
 

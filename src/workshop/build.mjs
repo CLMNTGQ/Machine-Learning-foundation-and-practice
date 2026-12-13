@@ -1,45 +1,27 @@
-import { readFileSync, writeFileSync, accessSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const read = path => readFileSync(path, 'utf8');
-const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const [, front, ...slides] = read('src/workshop/machine-learning-slides-v2.md').split(/^---\s*$/m);
-const theme = read('deftech3.css') + '\n' + front.split('style: |')[1];
-const options = [];
-
-// Render the workshop's fixed Markdown layout with a chapter menu and timer.
-const content = slides.map((slide, index) => {
-  const n = index + 1;
-  const [, picture, badge, heading, body, prompt, link] = slide.trim().split(/\n\s*\n/);
-  const image = picture.match(/^!\[.*?\]\((images\/[^)]+)\)$/)?.[1];
-  const timing = badge.match(/^\*\*(\d+)\s+\/\s+([A-Z ]+?)\s+·\s+(\d+) min/);
-  if (!image || !timing || !heading.startsWith('## ') || !prompt.startsWith('> ')) {
-    throw Error('Invalid workshop slide ' + n);
-  }
-  accessSync(image);
-  const [, chapter, activity, minutes] = timing;
-  const title = escape(heading.slice(3));
-  if (['WORKSHOP', 'RESTART', 'PREDICT', 'EXIT TICKET'].includes(activity)) {
-    options.push(`<option value="${n}">${chapter} · ${title}</option>`);
-  }
-  let action = '';
-  if (link) {
-    const [, label, href] = link.match(/^\[(.+?)\]\((https:\/\/.+)\)$/);
-    action = `<a target="_blank" rel="noopener" href="${escape(href)}">${escape(label)} ↗</a>`;
-  }
-  return `<section hidden class="concept image-right" data-time="${minutes}"
-    data-marpit-pagination="${n}" data-marpit-pagination-total="${slides.length}">
-    <header>Machine Learning — Foundations and Practice</header>
-    <p><img alt="" src="${escape(image)}"></p>
-    <aside>${escape(badge.slice(2,-2))}</aside>
-    <h2>${title}</h2><article>${escape(body)}</article>
-    <div>${escape(prompt.slice(2))}</div>${action}
-    <footer>43.1240° N · 5.9280° E</footer>
-  </section>`;
-});
-const output = read('src/workshop/template.html')
-  .replace('{{theme}}', () => theme)
-  .replace('{{slides}}', () => content.join('\n'))
-  .replace('{{options}}', () => options.join('\n'));
+const source = 'src/workshop/machine-learning-slides-v2.md';
+const output = 'dist/machine-learning-v2.html';
 mkdirSync('dist', { recursive: true });
-writeFileSync('dist/machine-learning-v2.html', output);
-console.log('Generated workshop slides:', slides.length);
+
+// Use the same Marp version, theme and default player as the original deck.
+execFileSync('npx', ['--yes', '@marp-team/marp-cli@4.4.0', '--html',
+  '--theme-set', 'deftech3.css', '--output', output, '--', source],
+  { stdio: 'inherit' });
+
+const html = read(output);
+const durations = read(source).split(/^---\s*$/m).slice(2).map(slide => {
+  if (slide.includes('_class: transition-chapitre')) return 0;
+  const minutes = slide.match(/·\s+(\d+) min/);
+  if (!minutes) throw Error('Missing activity duration: ' + slide.slice(0, 120));
+  return Number(minutes[1]) * 60;
+});
+if ((html.match(/<svg data-marpit-svg=/g) || []).length !== durations.length ||
+    !html.includes('bespoke-marp-osc') || !html.includes('</body>')) {
+  throw Error('Unexpected Marp player markup or slide count');
+}
+const timer = read('src/workshop/template.html').replace('{{seconds}}', JSON.stringify(durations));
+writeFileSync(output, html.replace('</body>', () => timer + '</body>'));
+console.log('Workshop slides including chapter covers:', durations.length);
