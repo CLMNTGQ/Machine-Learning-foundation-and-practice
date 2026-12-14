@@ -208,7 +208,7 @@ How do accuracy and recall describe the same rule when it misses every survivor?
 
 ![](images/ml/workshop/01.webp)
 
-**01   /   EXPERIMENT   ·   15 min**
+**01   /   EXPERIMENT   ·   25 min**
 
 ## Beat a hand-written rule
 
@@ -309,7 +309,7 @@ Which information is available at prediction time? Which statistics must come fr
 
 ![](images/ml/workshop/02.webp)
 
-**02   /   EXPERIMENT   ·   25 min**
+**02   /   EXPERIMENT   ·   35 min**
 
 ## Catch a leak
 
@@ -410,7 +410,7 @@ How does the learning rate change the loss curve? How would you express a housin
 
 ![](images/ml/workshop/03.webp)
 
-**03   /   EXPERIMENT   ·   30 min**
+**03   /   EXPERIMENT   ·   40 min**
 
 ## Train a linear baseline
 
@@ -511,7 +511,7 @@ Which metric tells you how many frauds you catch when reviewers can check only 2
 
 ![](images/ml/workshop/04.webp)
 
-**04   /   EXPERIMENT   ·   25 min**
+**04   /   EXPERIMENT   ·   35 min**
 
 ## Work with a review budget
 
@@ -612,7 +612,7 @@ How does a tree choose its first split? What might happen to validation average 
 
 ![](images/ml/workshop/05.webp)
 
-**05   /   EXPERIMENT   ·   25 min**
+**05   /   EXPERIMENT   ·   35 min**
 
 ## Compare a tree, a forest, and boosting
 
@@ -713,7 +713,7 @@ Why can changing units change a neighbour? Where should you fit the scaler durin
 
 ![](images/ml/workshop/06.webp)
 
-**06   /   EXPERIMENT   ·   30 min**
+**06   /   EXPERIMENT   ·   40 min**
 
 ## Run a fair model tournament
 
@@ -814,7 +814,7 @@ How do feature scales and the neighbourhood radius affect which wines belong tog
 
 ![](images/ml/workshop/07.webp)
 
-**07   /   EXPERIMENT   ·   25 min**
+**07   /   EXPERIMENT   ·   35 min**
 
 ## Decide whether groups are useful
 
@@ -915,7 +915,7 @@ What does PCA preserve? Why might a large reconstruction error flag a legitimate
 
 ![](images/ml/workshop/08.webp)
 
-**08   /   EXPERIMENT   ·   30 min**
+**08   /   EXPERIMENT   ·   40 min**
 
 ## Build an anomaly review queue
 
@@ -1016,7 +1016,7 @@ Which pattern in the training and validation curves would suggest slow learning?
 
 ![](images/ml/workshop/09.webp)
 
-**09   /   EXPERIMENT   ·   30 min**
+**09   /   EXPERIMENT   ·   40 min**
 
 ## Debug a network that plateaus
 
@@ -1117,7 +1117,7 @@ What does a frozen network pass to Ridge? Which rows can you use to fit each sca
 
 ![](images/ml/workshop/10.webp)
 
-**10   /   EXPERIMENT   ·   35 min**
+**10   /   EXPERIMENT   ·   45 min**
 
 ## Test whether a representation transfers
 
@@ -1218,7 +1218,7 @@ Who counts in the denominator of each group’s selection rate and true-positive
 
 ![](images/ml/workshop/11.webp)
 
-**11   /   EXPERIMENT   ·   30 min**
+**11   /   EXPERIMENT   ·   40 min**
 
 ## Audit the model across groups
 
@@ -1319,7 +1319,7 @@ Which input errors should the API reject? Which missing values can the fitted pi
 
 ![](images/ml/workshop/12.webp)
 
-**12   /   EXPERIMENT   ·   35 min**
+**12   /   EXPERIMENT   ·   45 min**
 
 ## Turn the model into a local service
 
