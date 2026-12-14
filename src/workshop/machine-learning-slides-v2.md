@@ -616,7 +616,7 @@ How does a tree choose its first split? What might happen to validation average 
 
 ## Compare a tree, a forest, and boosting
 
-Load the published FinBench validation split with `X_val, y_val, meta = load_finbench_cf1("validation")`. Calculate the accuracy of predicting “legitimate” every time and count how many frauds this misses.
+Fit a depth-2 tree on Titanic. Check its first split, then train an unrestricted tree, a random forest and a gradient boosting model on the same rows and features. Compare average precision on the training and validation sets.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
