@@ -212,7 +212,7 @@ How do accuracy and recall describe the same rule when it misses every survivor?
 
 ## Beat a hand-written rule
 
-Load and split Titanic. Display five rows from `t_train[TITANIC_X]`. Identify one field that is missing or could be missing.
+On Titanic, compare two survival rules based on class or fare. Choose the rule with higher training F1. Compare it with a depth-1 tree and an always-negative baseline using validation accuracy and recall.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -313,7 +313,7 @@ Which information is available at prediction time? Which statistics must come fr
 
 ## Catch a leak
 
-Predict “did not survive” for every validation passenger. Print accuracy and count how many survivors the rule misses.
+On Titanic, check for missing values. Fit logistic regression with and without `survived` as an input. Compare average precision on the same validation passengers, then discard the model with leakage.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -414,7 +414,7 @@ How does the learning rate change the loss curve? How would you express a housin
 
 ## Train a linear baseline
 
-Print Titanic's training missing rates for `TITANIC_X`. Identify which inputs need numeric imputation, category imputation, and encoding.
+On California Housing, plot loss for three learning rates. Compare validation MAE in dollars with linear regression. Then use logistic regression on Titanic to estimate two passengers’ survival probabilities.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -515,7 +515,7 @@ Which metric tells you how many frauds you catch when reviewers can check only 2
 
 ## Work with a review budget
 
-Plot California Housing's training `MedInc` against `MedHouseVal`. Mark the visible ceiling and predict one region where a straight line will fit poorly.
+On FinBench CF1, fit logistic regression with default and balanced class weights. Rank validation payments by fraud probability. Compare average precision and count frauds in each top 20.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -717,7 +717,7 @@ Why can changing units change a neighbour? Where should you fit the scaler durin
 
 ## Run a fair model tournament
 
-Predict which feature a depth-two Titanic tree will split on first. Fit it and check using `export_text` and the fitted preprocessor's `get_feature_names_out()`.
+On Wine, check how scaling changes the nearest neighbour. Compare k-NN and an RBF SVM using four-fold cross-validation. Choose by balanced accuracy before evaluating once on the test set.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -818,7 +818,7 @@ How do feature scales and the neighbourhood radius affect which wines belong tog
 
 ## Decide whether groups are useful
 
-Load Wine with `load_wine(as_frame=True)`. Make a stratified 80/20 split using `random_state=SEED`. For one held-out sample, compare its closest training sample in the alcohol/proline plane before and after scaling fitted on training data.
+Hide the Wine labels and standardize the features. Compare k-means and DBSCAN on the same PCA plot axes. Count noise points at ε = 0.30, 0.50 and 0.70.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -919,7 +919,7 @@ What does PCA preserve? Why might a large reconstruction error flag a legitimate
 
 ## Build an anomaly review queue
 
-Load `load_wine(as_frame=True)` from scikit-learn. Use only its `.data` for clustering. Print the ranges of alcohol and proline. Predict how their scales affect Euclidean distance.
+On Wine, find how many PCA components retain 90% of the variance. On FinBench CF1, rank anomalies by PCA reconstruction error and Isolation Forest. Fix both top 100 lists before checking labels.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -1020,7 +1020,7 @@ Which pattern in the training and validation curves would suggest slow learning?
 
 ## Debug a network that plateaus
 
-Fit standardized PCA on Wine features. Plot cumulative explained variance and identify how many components retain at least 90%. Keep the Wine labels hidden during this step.
+On California Housing, train two neural networks for 25 epochs at learning rates of 1e-6 and 1e-3. Plot training and validation MAE for each and compare with linear regression.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -1121,7 +1121,7 @@ What does a frozen network pass to Ridge? Which rows can you use to fit each sca
 
 ## Test whether a representation transfers
 
-Report the shapes of the California Housing training features and target. Sketch the flow from eight features to a hidden layer of width 32 and one predicted median home value.
+On California Housing, train a network on northern districts and freeze it. With 25 and then 100 labelled southern districts, compare Ridge regression on original and frozen features using validation MAE in dollars.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -1222,7 +1222,7 @@ Who counts in the denominator of each group’s selection rate and true-positive
 
 ## Audit the model across groups
 
-Using California Housing training rows, count the districts north and south of latitude 36°N and compare their median target values. Predict whether a model trained in the north will learn features that help in the south.
+On Adult Census v2, predict income above $50K. Compare selection rates and recall by recorded sex. Remove `sex` from the inputs, refit and measure both gaps on the same held-out rows.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
@@ -1323,7 +1323,7 @@ Which input errors should the API reject? Which missing values can the fitted pi
 
 ## Turn the model into a local service
 
-Load `adult = fetch_openml("adult", version=2, as_frame=True, parser="auto")`. Define the target with `adult.target.astype(str).str.strip().eq(">50K")`. Count rows and positive labels by recorded sex. Predict which group's recall estimate will be less stable based on its positive count.
+Save and reload a Titanic survival model. Serve it with FastAPI. Compare the notebook and API scores for one passenger, then test a missing age and a nonnumeric fare.
 
 > Swap roles after five minutes. Finish the build before the ten-minute challenge.
 
